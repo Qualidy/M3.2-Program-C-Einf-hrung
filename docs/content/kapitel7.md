@@ -1,123 +1,170 @@
-# Kapitel 7 – Tarifrecht und Arbeitszeit
+# Kapitel 7 – Verzweigungen
 
-<div class="kurs-progress">
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step active"></div>
-  <div class="step"></div>
-  <div class="step"></div>
-  <div class="step"></div>
-</div>
+{{ fortschritt(7) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Was ein Tarifvertrag ist und wie er Arbeitsverhältnisse beeinflusst
-- Welche Regelungen das Arbeitszeitgesetz (ArbZG) vorsieht
-- Wie Überstunden, Gleitzeit und tarifliche Sonderregelungen zusammenwirken
+- Mit **`if`**, **`else`** und **`else if`** Entscheidungen programmieren
+- Bedingungen **kombinieren** und typische Fehler vermeiden
+- Mit **`switch`** zwischen festen Werten unterscheiden
+- Aus den Pfaden einer Verzweigung **Testfälle** ableiten
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und unterscheide gesetzliche und tarifliche Regelungen.
+1. Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren.
 2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
+
+!!! plenum "Gemeinsamer Einstieg"
+    Bisher liefen unsere Programme stur von oben nach unten. Wo muss ein Programm **entscheiden**?
+    Schreibt je ein Alltagsbeispiel als Satz mit **„Wenn …, dann …, sonst …"** in den Chat (Geldautomat, Online-Shop, Login …).
 
 ---
 
-## 7.1 Tarifvertrag – Grundlagen
+## 7.1 `if` und `else`
 
-Ein **Tarifvertrag** ist eine Vereinbarung zwischen **Arbeitgeberverbänden** (oder einzelnen Arbeitgebern) und **Gewerkschaften**. Er gilt für die **tarifgebundenen** Arbeitnehmer eines Betriebs oder einer Branche.
+Mit `if` wird ein Block nur ausgeführt, **wenn eine Bedingung wahr ist**. Der optionale `else`-Block läuft, wenn sie **nicht** zutrifft – es wird also immer genau einer der beiden Blöcke ausgeführt. Das Muster kennst du aus dem Pseudocode:
 
-**Typische Inhalte:**
+=== "Pseudocode"
 
-| Inhalt | Beispiel |
-|---|---|
-| Entgelt | Gehaltsstufen, Ausbildungsvergütung über BBiG-Minimum |
-| Arbeitszeit | Wochenarbeitszeit, Gleitzeit, Schichtmodelle |
-| Urlaub | Urlaubstage über gesetzliches Minimum |
-| Zusatzleistungen | Weihnachtsgeld, VWL, betriebliche Altersvorsorge |
-| Kündigungsfristen | Oft länger als gesetzlich |
+    ```text
+    WENN alter >= 18 DANN
+        Ausgabe "Du bist volljährig."
+    SONST
+        Ausgabe "Du bist minderjährig."
+    ENDE WENN
+    ```
 
-**Geltungsbereich:**
+=== "C#"
 
-- **Allgemeinverbindlich** erklärte Tarifverträge gelten für alle Betriebe der Branche
-- Im Betrieb: Tarifbindung durch **Tarifvertrag**, **Betriebsvereinbarung** oder **Einzelvertrag** mit Verweis auf Tarif
+    ```csharp
+    if (alter >= 18)
+    {
+        Console.WriteLine("Du bist volljährig.");
+    }
+    else
+    {
+        Console.WriteLine("Du bist minderjährig.");
+    }
+    ```
 
-!!! info "IT-Branche"
-    In der IT gibt es verschiedene Tariflandschaften – öffentlicher Dienst (TVöD/TV-L), Metall/Elektro (IG Metall), oder **ohne Tarif** in vielen IT-Dienstleistungsbetrieben. Dann gilt individueller Vertrag + Gesetze.
+Die **Bedingung** steht in runden Klammern, der **Block** in geschweiften. Als Bedingung eignet sich alles aus Kapitel 6, was einen Wahrheitswert liefert: ein Vergleich, eine Verknüpfung mit `&&` oder `||`, eine `bool`-Variable.
+
+!!! warning "Nur `bool` ist erlaubt"
+    C# akzeptiert **keine Zahlen** als Bedingung. `if (anzahl)` ist ein Compilerfehler – schreibe, was du meinst: `if (anzahl > 0)`.
 
 ---
 
-## 7.2 Arbeitszeitgesetz (ArbZG)
+## 7.2 Mehrere Fälle: `else if`
 
-Das **Arbeitszeitgesetz** schützt die **Gesundheit** der Arbeitnehmer durch Höchstarbeitszeiten und Pausenregelungen.
+Gibt es mehr als zwei Möglichkeiten, hängst du weitere Bedingungen mit `else if` an. C# prüft **von oben nach unten** und führt den **ersten** Block aus, dessen Bedingung zutrifft – alle weiteren werden übersprungen. Geh den Notenrechner mit 73 Punkten Schritt für Schritt durch:
 
-| Regelung | Inhalt (vereinfacht) |
-|---|---|
-| Tägliche Arbeitszeit | Max. 8 Stunden, in Ausnahmen 10 Stunden |
-| Wochenarbeitszeit | In der Regel max. 48 Stunden inkl. Überstunden (6 Monate Durchschnitt) |
-| Ruhezeit | Mindestens 11 Stunden zwischen Arbeitstagen |
-| Pausen | Ab 6 Std.: 30 Min., ab 9 Std.: 45 Min. Pause |
-| Sonn- und Feiertagsarbeit | Grundsätzlich verboten, Ausnahmen geregelt |
-| Nachtarbeit | Besondere Schutzvorschriften (22–6 Uhr) |
+{{ widget("k7", "notenrechner") }}
 
-```mermaid
-flowchart TD
-    A([Arbeitstag]) --> B{Arbeitszeit\n> 6 Std.?}
-    B -->|Ja| C[Pause mind. 30 Min.]
-    B -->|Nein| D([Weiterarbeiten])
-    A --> E[Ruhezeit 11 Std.\nvor nächstem Tag]
+!!! warning "Die Reihenfolge zählt"
+    Stünde `punkte >= 60` ganz oben, bekäme auch jemand mit 95 Punkten nur „befriedigend" – die erste passende Bedingung gewinnt. Sortiere **vom speziellsten zum allgemeinsten Fall**.
+
+---
+
+## 7.3 Bedingungen kombinieren – und typische Fehler
+
+Hängt eine Entscheidung von mehreren Dingen ab, kannst du Bedingungen mit `&&` und `||` **kombinieren** (`if (alter >= 18 && hatTicket)`) oder `if`-Anweisungen **verschachteln**. Verschachteln lohnt sich, wenn jeder Fall eine eigene Meldung braucht; mehr als zwei bis drei Ebenen werden aber schnell unlesbar.
+
+Die folgenden Fehler sind tückisch, weil das Programm meist **trotzdem startet** – es tut nur nicht, was du wolltest:
+
+| Fehler | Beispiel | Was passiert |
+|---|---|---|
+| Semikolon nach der Bedingung | `if (alter >= 18);` | Das `if` endet am Semikolon, der Block dahinter läuft **immer**. |
+| `=` statt `==` | `if (istAktiv = false)` | Bei `bool` wird **zugewiesen** statt verglichen. |
+| Fehlende Klammern | zwei eingerückte Zeilen ohne `{ }` | Nur die **erste** Anweisung gehört zum `if` – Einrückung zählt nicht. |
+| Überlappende Bereiche | erst `>= 60`, dann `>= 90` | Der speziellere Fall wird nie erreicht. |
+
+Setze deshalb **immer** geschweifte Klammern, auch bei nur einer Anweisung – und lies die Warnungen des Compilers.
+
+{{ widget("k7", "typische_fehler") }}
+
+---
+
+## 7.4 Die `switch`-Anweisung
+
+Vergleichst du **eine** Variable mit mehreren **festen Werten** (Menüpunkte, Wochentage, Rechenzeichen), ist `switch` übersichtlicher als eine lange `else if`-Kette:
+
+```csharp
+switch (auswahl)
+{
+    case 1:                                   // "Falls auswahl 1 ist ..."
+        Console.WriteLine("Neues Spiel");
+        break;                                // beendet den Fall
+    case 2:
+    case 3:                                   // zwei Werte, ein Block
+        Console.WriteLine("Spiel laden");
+        break;
+    default:                                  // kein case passt – wie else
+        Console.WriteLine("Ungültige Auswahl");
+        break;
+}
 ```
 
----
+`switch` funktioniert unter anderem mit `int`, `char` und `string`. Für **Bereiche** (`>= 60`), **Kombinationen** (`&&`) oder **verschiedene Variablen** brauchst du weiterhin `if` – jedes `switch` lässt sich als `else if`-Kette schreiben, umgekehrt nicht.
 
-## 7.3 Überstunden und Gleitzeit
+!!! warning "Kein stilles Durchfallen"
+    Enthält ein `case` Anweisungen, **muss** er mit `break` enden – sonst meldet der Compiler einen Fehler. Nur leere `case`-Marken dürfen direkt aufeinander folgen.
 
-| Begriff | Erklärung |
-|---|---|
-| Überstunden | Arbeitszeit über die vertraglich vereinbarte Zeit |
-| Mehrarbeit | Über die tariflich/gesetzlich geregelte Höchstarbeitszeit |
-| Gleitzeit | Flexible Beginn-/Endzeiten innerhalb eines Rahmens |
-| Kernarbeitszeit | Zeit, in der Anwesenheit verpflichtend ist |
-
-**Vergütung Überstunden:**
-
-- Tarifvertrag oder Arbeitsvertrag regelt: Auszahlung oder Freizeitausgleich
-- Ohne Regelung: oft Anspruch auf Vergütung (BGB)
-
-!!! warning "Auszubildende"
-    Auszubildende dürfen **nicht** wie Vollzeitkräfte belastet werden. Jugendarbeitsschutz und BBiG begrenzen Belastung. Überstunden nur in engen Grenzen und mit Zustimmung.
+{{ widget("k7", "switch_ausgabe") }}
 
 ---
 
-## 7.4 Arbeitszeit in der IT
+## 7.5 Verzweigungen testen
 
-| Szenario | Typische Regelung |
-|---|---|
-| Entwicklung mit Deadlines | Gleitzeit, gelegentliche Überstunden – tariflich geregelt |
-| Support / On-Call | Bereitschaftsdienst, Zuschläge im Tarif |
-| Rechenzentrum | Schichtarbeit, Nachtzuschläge |
-| Homeoffice | Arbeitszeiterfassung seit Rechtsprechung/ Gesetz wichtiger |
+Jede Verzweigung schafft zusätzliche **Pfade** durch dein Programm – ein einzelner Testlauf reicht nicht mehr. So leitest du Testfälle ab:
+
+1. **Jeder Pfad einmal:** ein Testfall pro `if`-, `else if`-, `else`- und `case`-Block.
+2. **Grenzwerte:** der Grenzwert selbst sowie der Wert direkt **darunter** und **darüber** – dort versteckt sich `>` statt `>=`.
+3. **Ungültige Eingaben:** Text statt Zahl, negative Werte, leere Eingabe.
+
+Beispiel für `if (alter >= 18)`:
+
+| Nr. | Eingabe | Warum dieser Fall? | Erwartete Ausgabe | Tatsächlich |
+|---|---|---|---|---|
+| 1 | `30` | Normalfall „true" | volljährig | |
+| 2 | `17` | direkt unter der Grenze | minderjährig | |
+| 3 | `18` | genau die Grenze | volljährig | |
+| 4 | `19` | direkt über der Grenze | volljährig | |
+| 5 | `abc` | ungültige Eingabe | Fehlermeldung, kein Absturz | |
+
+Trage die **erwartete Ausgabe** ein, **bevor** du das Programm startest. Diese Tabellenform brauchst du in den Praxis-Teilen immer wieder.
+
+{{ widget("k7", "testfaelle") }}
+
+!!! live "Live-Coding"
+    Bei geteiltem Bildschirm bauen wir einen **Mini-Taschenrechner**:
+
+    1. Zwei ganze Zahlen und ein Rechenzeichen einlesen, mit `switch` auswerten.
+    2. `default` ergänzen und im `case "/"` die Division durch 0 mit `if` abfangen.
+    3. Ein `break` löschen – die Fehlermeldung gemeinsam lesen. Testfälle sammeln wir im Chat.
 
 ---
 
 ## Kurzübungen
 
-{{ task(file="tasks/tag7_01.yaml") }}
+{{ task(file="tasks/k7_01.yaml") }}
 
-{{ task(file="tasks/tag7_02.yaml") }}
+{{ task(file="tasks/k7_02.yaml") }}
 
-{{ task(file="tasks/tag7_03.yaml") }}
+{{ task(file="tasks/k7_03.yaml") }}
 
 ---
 
-## Workshop
+## Praxis-Teil
 
-{{ task(file="tasks/workshop_k7.yaml") }}
+{{ praxis("k7") }}
+
+---
+
+## Kapitel-Quiz
+
+{{ widget("k7", "abschlussquiz") }}

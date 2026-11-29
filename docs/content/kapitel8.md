@@ -1,142 +1,185 @@
-# Kapitel 8 – Entgeltabrechnung
+# Kapitel 8 – Schleifen
 
-<div class="kurs-progress">
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step active"></div>
-  <div class="step"></div>
-  <div class="step"></div>
-</div>
+{{ fortschritt(8) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Wie eine Entgeltabrechnung aufgebaut ist und welche Positionen sie enthält
-- Was Brutto und Netto bedeuten und welche Abzüge typisch sind
-- Welche rechtlichen und wirtschaftlichen Zusammenhänge ein Beschäftigungsverhältnis hat – in Unterrichts- und Praktikumsphase
+- Wiederholte Abläufe mit **`while`**, **`do-while`**, **`for`** und **`foreach`** programmieren
+- Schleifen mit **`break`** vorzeitig beenden und mit **`continue`** einen Durchlauf überspringen
+- Entscheiden, **welche Schleife** zu welcher Aufgabe passt, und typische Fehler vermeiden
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und studiere das Beispiel einer Abrechnung.
+1. Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren.
 2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
+
+!!! plenum "Gemeinsamer Einstieg"
+    Die Zahlen von 1 bis 5 gibst du mit fünf `Console.WriteLine` aus. **Und wenn es 5.000 sein sollen – oder so viele, wie der Benutzer eingibt?**
+    Schreib in den Chat: Wo begegnet dir im Alltag das Muster „Wiederhole, bis …" oder „Für jedes … tue …"?
 
 ---
 
-## 8.1 Aufbau der Entgeltabrechnung
+## 8.1 `while` und `do-while`
 
-Die **Entgeltabrechnung** (Lohn- oder Gehaltsabrechnung) zeigt, wie sich das **Nettoentgelt** aus dem **Bruttoentgelt** ergibt. Arbeitgeber müssen monatlich eine Abrechnung erstellen.
+Eine **Schleife** wiederholt einen Block von Anweisungen, **solange** eine Bedingung wahr ist. Bei `while` steht die Bedingung am Anfang (**kopfgesteuert**): Ist sie sofort falsch, läuft der Rumpf kein einziges Mal. Bei `do-while` steht sie am Ende (**fußgesteuert**): Der Rumpf läuft **mindestens einmal** – ideal für Eingaben, denn du musst erst fragen, bevor du prüfen kannst.
 
-```mermaid
-flowchart TD
-    B([Bruttoentgelt]) --> S[Sozialversicherungs-\nbeiträge AN-Anteil]
-    B --> L[Lohnsteuer]
-    B --> SOL[Solidaritätszuschlag]
-    B --> KiSt[Kirchensteuer\noptional]
-    S --> N([Nettoentgelt])
-    L --> N
-    SOL --> N
-    KiSt --> N
+=== "while"
+
+    ```csharp
+    int zahl = 3;
+    while (zahl > 0)            // Prüfung VOR jedem Durchlauf
+    {
+        Console.WriteLine(zahl);
+        zahl--;                 // ohne diese Zeile: Endlosschleife!
+    }
+    Console.WriteLine("Start!");
+    ```
+
+=== "do-while: Eingabe absichern"
+
+    ```csharp
+    int alter;
+    bool gueltig;
+    do
+    {
+        Console.Write("Wie alt bist du? ");
+        gueltig = int.TryParse(Console.ReadLine(), out alter);
+        if (!gueltig)
+        {
+            Console.WriteLine("Das war keine ganze Zahl.");
+        }
+    } while (!gueltig);         // Achtung: hier steht ein Semikolon
+    ```
+
+Jede Schleife braucht drei Dinge: einen **Startwert**, eine **Bedingung** und eine **Veränderung**, die die Bedingung irgendwann falsch macht.
+
+!!! live "Live-Coding"
+    1. Start mit `int.Parse(Console.ReadLine())` – mit der Eingabe `abc` zum Absturz bringen.
+    2. Auf `int.TryParse` umstellen und `do-while` darum legen.
+    3. Erweitern: Die Zahl muss zusätzlich zwischen 0 und 120 liegen.
+
+{{ widget("k8", "while_trace") }}
+
+---
+
+## 8.2 Die `for`-Schleife
+
+Wenn du **vorher weißt, wie oft** wiederholt wird, ist `for` die erste Wahl. Startwert, Bedingung und Veränderung stehen in **einer** Zeile, getrennt durch Semikolons: `for (int i = 1; i <= 5; i++) { ... }`
+
+| Teil | Im Beispiel | Wann wird er ausgeführt? |
+|---|---|---|
+| **Initialisierung** | `int i = 1` | **einmal**, ganz am Anfang |
+| **Bedingung** | `i <= 5` | **vor jedem** Durchlauf – bei `false` ist Schluss |
+| **Schritt** | `i++` | **nach jedem** Durchlauf |
+
+Die Zählvariable heißt traditionell `i` und existiert nur innerhalb der Schleife. Probiere im Labor aus:
+
+1. `0`, `<`, `5`, Schritt `1`: Wie viele Durchläufe – und welchen Wert hat `i` danach?
+2. Ändere nur die Bedingung auf `<=`. Was ändert sich?
+3. Zähle rückwärts von 10 bis 1.
+4. Was passiert bei Schrittweite `0`?
+
+{{ lab("loop", "for-Schleife ausprobieren") }}
+
+---
+
+## 8.3 Die `foreach`-Schleife
+
+Mit `foreach` besuchst du **jedes Element** eines Arrays genau einmal – ohne Zähler und Grenzen. Lies es wie einen Satz: „**Für jede** `zahl` **in** `zahlen` …". Das funktioniert auch mit den Zeichen (`char`) eines `string`.
+
+=== "foreach"
+
+    ```csharp
+    int[] zahlen = { 4, 8, 15 };
+
+    foreach (int zahl in zahlen)
+    {
+        Console.WriteLine(zahl);
+    }
+    ```
+
+=== "for mit Index"
+
+    ```csharp
+    int[] zahlen = { 4, 8, 15 };
+
+    for (int i = 0; i < zahlen.Length; i++)
+    {
+        Console.WriteLine("Position " + i + ": " + zahlen[i]);
+    }
+    ```
+
+Brauchst du die **Position** oder willst du Elemente **ändern**, nimm `for` mit Index. Der Index beginnt bei **0** und endet bei `Length - 1`.
+
+---
+
+## 8.4 `break` und `continue`
+
+`break` beendet die **gesamte Schleife** sofort. `continue` überspringt nur den **Rest des aktuellen Durchlaufs** und macht mit dem nächsten weiter.
+
+```csharp
+int[] werte = { 12, 7, -1, 30, 5 };
+
+foreach (int wert in werte)
+{
+    if (wert < 0)
+    {
+        break;                  // negativer Wert: Schleife ganz abbrechen
+    }
+    if (wert < 10)
+    {
+        continue;               // kleine Werte überspringen
+    }
+    Console.WriteLine(wert);    // gibt nur 12 aus
+}
 ```
 
+!!! warning "Sparsam einsetzen"
+    Viele `break` und `continue` machen eine Schleife schwer lesbar. Nutze sie dort, wo sie den Code **einfacher** machen – z. B. um eine Suche zu beenden, sobald etwas gefunden wurde.
+
+{{ widget("k8", "break_continue_trace") }}
+
 ---
 
-## 8.2 Typische Positionen auf der Abrechnung
+## 8.5 Welche Schleife wann – und typische Fehler
 
-| Position | Erklärung |
+| Situation | Schleife |
 |---|---|
-| Bruttoentgelt / Grundvergütung | Ausbildungsvergütung oder Gehalt vor Abzügen |
-| Zuschläge / Zulagen | z. B. Nachtarbeit, Weihnachtsgeld (brutto) |
-| KV, PV, RV, AV | Arbeitnehmeranteil Sozialversicherung |
-| Lohnsteuer | Einkommensteuer-Vorauszahlung |
-| Solidaritätszuschlag | 5,5 % auf Lohnsteuer (mit Freigrenzen) |
-| Kirchensteuer | Falls Kirchensteuerpflicht |
-| Nettoentgelt | Auszahlungsbetrag |
-| Arbeitgeberanteile | Nicht vom Netto abgezogen, aber auf Abrechnung sichtbar |
+| Anzahl der Durchläufe steht **vorher fest** („10-mal", „von 1 bis n") | `for` |
+| **Jedes Element** eines Arrays oder jedes Zeichen eines Textes | `foreach` |
+| Wiederholen, **solange** etwas gilt – eventuell auch gar nicht | `while` |
+| **Mindestens einmal** ausführen, danach prüfen (Eingaben, Menüs) | `do-while` |
 
----
+Drei Fehler passieren fast jedem: die **Endlosschleife** (Veränderung vergessen oder falsche Richtung – Abbruch mit ++ctrl+c++), der **Off-by-one-Fehler** (`<=` statt `<`: ein Durchlauf zu viel) und das **Semikolon nach dem Schleifenkopf** (`while (i < 5);` – der Block darunter gehört dann nicht mehr zur Schleife).
 
-## 8.3 Ausbildungsvergütung
+!!! info "Grenzfälle prüfen"
+    Frage dich bei jeder Schleife: Was ist der **erste** Wert, was der **letzte**? Bei einem Array mit 3 Elementen sind die Indizes `0`, `1`, `2` – deshalb `i < zahlen.Length`.
 
-Seit der Reform des BBiG gibt es eine **gesetzliche Mindestausbildungsvergütung** (staffelt nach Ausbildungsjahr). Tarifverträge können höhere Beträge vorsehen.
-
-| Ausbildungsjahr | Mindestvergütung (Stand: prüfe aktuelle BBiG-Werte) |
-|---|---|
-| 1. Jahr | Gesetzlicher Mindestbetrag |
-| 2. Jahr | höherer Mindestbetrag |
-| 3. Jahr | höherer Mindestbetrag |
-| 4. Jahr (falls) | höherer Mindestbetrag |
-
-!!! info "Aktuelle Beträge prüfen"
-    Die **Mindestausbildungsvergütung** wird regelmäßig angepasst. Für Prüfungen und deine Planung: aktuelle Werte auf der Website des BMBF oder der IHK nachschlagen.
-
----
-
-## 8.4 Lohnsteuer und Steuerklassen
-
-| Steuerklasse | Typische Situation |
-|---|---|
-| I | Ledig, keine Kinder |
-| II | Alleinerziehend |
-| III / V | Ehepaare (Hauptverdiener / Geringverdiener) |
-| IV | Ehepaare mit ähnlichem Einkommen |
-| VI | Nebenjob, zweiter Job |
-
-**Lohnsteuerabzug** hängt von Steuerklasse, Freibeträgen und Sozialversicherungsbeiträgen ab. Auszubildende mit niedriger Vergütung zahlen oft **wenig oder keine** Lohnsteuer.
-
----
-
-## 8.5 Entgeltabrechnung: Azubi vs. Umschüler
-
-Eine **Entgeltabrechnung** bekommst du nur aus einem **Beschäftigungsverhältnis**. Das trifft auf den **regulären Azubi** zu – nicht auf das unbezahlte Umschüler-Praktikum.
-
-| Konstellation | Einkommen | Abrechnung |
-|---|---|---|
-| Regulärer Azubi (Ausbildungsvertrag) | Ausbildungsvergütung | Monatliche Entgeltabrechnung mit SV und Steuer |
-| Umschüler (Unterricht + unbezahltes Praktikum) | ALG I / Bürgergeld / Übergangsgeld – je nach Fall | Keine Lohn-/Entgeltabrechnung; stattdessen Bescheide der Agentur |
-
-**Wirtschaftliche Zusammenhänge verstehen:**
-
-- Brutto ≠ verfügbares Geld
-- Sozialversicherung = Absicherung für Krankheit, Alter, Arbeitslosigkeit
-- Netto reicht für Miete, Versicherung, Lebenshaltung? → **Haushaltsplanung**
-
----
-
-## 8.6 Beispiel (vereinfacht)
-
-| Position | Betrag |
-|---|---|
-| Brutto Ausbildungsvergütung | 1.000,00 € |
-| − KV AN | − 75,00 € |
-| − PV AN | − 18,00 € |
-| − RV AN | − 93,00 € |
-| − AV AN | − 13,00 € |
-| − Lohnsteuer | − 0,00 € |
-| **Netto** | **801,00 €** |
-
-(Werte illustrativ – individuelle Abrechnung kann abweichen.)
+{{ widget("k8", "schleifen_bughunt") }}
 
 ---
 
 ## Kurzübungen
 
-{{ task(file="tasks/tag8_01.yaml") }}
+{{ task(file="tasks/k8_01.yaml") }}
 
-{{ task(file="tasks/tag8_02.yaml") }}
+{{ task(file="tasks/k8_02.yaml") }}
 
-{{ task(file="tasks/tag8_03.yaml") }}
+{{ task(file="tasks/k8_03.yaml") }}
 
 ---
 
-## Workshop
+## Praxis-Teil
 
-{{ task(file="tasks/workshop_k8.yaml") }}
+{{ praxis("k8") }}
+
+---
+
+## Kapitel-Quiz
+
+{{ widget("k8", "abschlussquiz") }}

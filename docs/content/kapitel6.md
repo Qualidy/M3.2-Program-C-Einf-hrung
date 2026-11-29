@@ -1,131 +1,148 @@
-# Kapitel 6 – Mitbestimmungsrecht
+# Kapitel 6 – Operatoren
 
-<div class="kurs-progress">
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step active"></div>
-  <div class="step"></div>
-  <div class="step"></div>
-  <div class="step"></div>
-  <div class="step"></div>
-</div>
+{{ fortschritt(6) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Was Mitbestimmungsrecht bedeutet und welche Gesetze es regeln
-- Welche Rolle Betriebsrat und Jugend- und Auszubildendenvertretung (JAV) haben
-- Wie du im Praktikum deine Beteiligungs- und Mitbestimmungsmöglichkeiten erkundest
+- Mit **arithmetischen Operatoren** rechnen – inklusive Ganzzahldivision und Modulo
+- Werte mit **Zuweisungsoperatoren** verändern und `++` / `--` richtig einsetzen
+- Mit **Vergleichsoperatoren** und **logischen Operatoren** Bedingungen formulieren
+- **Operator-Prioritäten** in der Übersicht kennen und Ausdrücke sicher lesen
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und unterscheide Beteiligungs- und Mitbestimmungsrechte.
+1. Lies die Abschnitte und bearbeite die interaktiven Bausteine direkt beim Lesen.
 2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das **Kapitel-Quiz**.
+
+!!! plenum "Gemeinsamer Einstieg"
+    Was ergibt `7 / 2`? Und was ergibt `2 + 3 * 4`?
+    Schreibt eure Antworten **in den Chat**, bevor es jemand ausprobiert – wir lösen im Call gemeinsam auf.
 
 ---
 
-## 6.1 Grundlagen des Mitbestimmungsrechts
+## 6.1 Rechnen: arithmetische Operatoren
 
-**Mitbestimmung** bedeutet: Arbeitnehmer haben über den Betriebsrat **Mitwirkungs- oder Mitbestimmungsrechte** bei bestimmten betrieblichen Entscheidungen. Ziel ist die **Ausgewogenheit** zwischen Arbeitgeberinteressen und Arbeitnehmerinteressen.
+Ein **Operator** verknüpft Werte zu einem neuen Wert. C# kennt die vier Grundrechenarten `+`, `-`, `*`, `/` und zusätzlich `%` (**Modulo**), den Rest einer Division. Drei Besonderheiten musst du kennen:
 
-**Zentrale Gesetze:**
+```csharp
+// 1. Ganzzahldivision: int / int ergibt int – Nachkommastellen werden abgeschnitten
+Console.WriteLine(7 / 2);      // 3
+Console.WriteLine(7 / 2.0);    // 3,5 – sobald ein Operand double ist, wird mit Komma gerechnet
 
-| Gesetz | Inhalt |
-|---|---|
-| Betriebsverfassungsgesetz (BetrVG) | Betriebsrat, Mitbestimmung, Beteiligung |
-| Arbeitnehmerüberlassungsgesetz | Zeitarbeit |
-| Montan-Mitbestimmungsgesetz | Besonders in Bergbau und Stahl |
+// 2. Modulo liefert den Rest
+Console.WriteLine(14 % 2);     // 0  → Rest 0 heißt: 14 ist gerade
+Console.WriteLine(135 / 60);   // 2  → 135 Minuten sind 2 volle Stunden ...
+Console.WriteLine(135 % 60);   // 15 → ... und 15 Minuten Rest
 
----
-
-## 6.2 Betriebsrat – Aufgaben und Rechte
-
-Der **Betriebsrat** wird von den **Arbeitnehmern** des Betriebs gewählt. Er vertritt ihre Interessen gegenüber dem Arbeitgeber.
-
-**Aufgaben (Auswahl):**
-
-- Überwachung von Gesetzen, Tarifverträgen und Betriebsvereinbarungen
-- Beteiligung bei Kündigungen, Versetzungen, Einstellungen
-- Mitbestimmung bei sozialen Angelegenheiten (Arbeitszeit, Urlaub, Verhaltensregeln)
-- Förderung der Berufsausbildung im Betrieb
-
-**Arten der Beteiligung:**
-
-| Art | Bedeutung | Beispiel |
-|---|---|---|
-| Informationsrecht | Arbeitgeber muss informieren | Wirtschaftliche Lage |
-| Beratungsrecht | Betriebsrat wird angehört | Personalplanung |
-| Mitbestimmungsrecht | Zustimmung erforderlich | Arbeitszeitregelungen in Betriebsvereinbarung |
-| Mitwirkungsrecht | Betriebsrat kann Vorschläge machen | Ausbildungsförderung |
-
-```mermaid
-flowchart LR
-    AG([Arbeitgeber]) <-->|Abstimmung| BR([Betriebsrat])
-    BR <-->|Vertretung| AN([Arbeitnehmer])
-    JAV([JAV]) --> BR
+// 3. Ist ein Operand ein Text, verkettet + (von links nach rechts)
+Console.WriteLine("1" + 2 + 3);   // 123
+Console.WriteLine(1 + 2 + "3");   // 33
 ```
 
----
+!!! warning "Der häufigste Rechenfehler in C#"
+    `double schnitt = summe / anzahl;` liefert bei zwei `int`-Variablen eine ganze Zahl. Der Typ links spielt für die Rechnung **keine Rolle** – entscheidend sind die Operanden rechts. Abhilfe: `(double)summe / anzahl`.
 
-## 6.3 Jugend- und Auszubildendenvertretung (JAV)
-
-In Betrieben mit einem Betriebsrat und **mindestens 5 jugendlichen oder auszubildenden Beschäftigten** (unter 18 Jahren bzw. Azubis unter 25) kann eine **Jugend- und Auszubildendenvertretung (JAV)** gewählt werden (§ 60 BetrVG).
-
-| Thema | Rolle der JAV |
-|---|---|
-| Interessenvertretung | Anliegen junger und auszubildender Beschäftigter |
-| Ausbildungsqualität | Einfluss auf betriebliche Ausbildung |
-| Ansprechpartner | Für Azubis bei Problemen mit Ausbildung oder Betrieb |
-| Betriebsrat | JAV arbeitet mit Betriebsrat zusammen |
-
-!!! tip "JAV nutzen"
-    Im Praktikum: **JAV kennenlernen**, an Sprechstunden gehen, bei Ausbildungsfragen nachfragen. Die JAV ist dein direkter Ansprechpartner für Azubi-Themen.
+{{ widget("k6", "arithmetik") }}
 
 ---
 
-## 6.4 Mitbestimmung im IT-Betrieb
+## 6.2 Zuweisen und zählen
 
-Typische Themen mit Beteiligung des Betriebsrats:
+`=` ist kein „ist gleich" wie in der Mathematik, sondern eine **Zuweisung**: Erst wird die rechte Seite ausgerechnet, dann das Ergebnis links gespeichert. Für `x = x + 3` und ähnliche Muster gibt es Kurzformen:
 
-| Thema | Relevanz für IT |
-|---|---|
-| Arbeitszeit | Gleitzeit, On-Call, Schichtbetrieb im Rechenzentrum |
-| Homeoffice | Regelungen, Ausstattung, Erreichbarkeit |
-| Einführung von Software | z. B. Zeiterfassung, Monitoring – Mitbestimmung bei personalbezogenen Systemen |
-| Weiterbildung | Betriebliche Qualifizierungsmaßnahmen |
-| Kündigungsschutz | Bei Kündigung Auszubildender Betriebsrat beteiligt |
+| Kurzform | Bedeutet | `x` vorher 10 → nachher |
+|---|---|---|
+| `x += 3` | `x = x + 3` | `13` |
+| `x -= 3` | `x = x - 3` | `7` |
+| `x *= 3` | `x = x * 3` | `30` |
+| `x /= 3` | `x = x / 3` | `3` |
+| `x %= 3` | `x = x % 3` | `1` |
+| `x++` / `x--` | um 1 erhöhen / verringern | `11` / `9` |
+
+Bei `++` und `--` kommt es auf die Position an, sobald der Ausdruck **gleichzeitig weiterverwendet** wird: `b = a++` (Postfix) übergibt erst den alten Wert und erhöht danach, `b = ++a` (Präfix) erhöht zuerst. Schreibe `zaehler++;` am besten als eigene Anweisung – dann stellt sich die Frage nicht.
+
+{{ widget("k6", "zuweisung") }}
 
 ---
 
-## 6.5 Erkundung im Praktikum
+## 6.3 Vergleichen und verknüpfen
 
-**Checkliste für dein Praktikum:**
+**Vergleichsoperatoren** stellen eine Ja/Nein-Frage, das Ergebnis ist immer ein `bool`: `==` (gleich), `!=` (ungleich), `<`, `>`, `<=`, `>=`. Auch Texte lassen sich mit `==` vergleichen – Groß-/Kleinschreibung zählt. Achtung: `=` **weist zu**, `==` **vergleicht**.
 
-1. Gibt es einen **Betriebsrat**? Wie erreichbar?
-2. Gibt es eine **JAV**? Wer sind die Vertreter?
-3. Welche **Betriebsvereinbarungen** gibt es (Arbeitszeit, Homeoffice, IT-Nutzung)?
-4. Wie werden **Azubis** in betriebliche Entscheidungen einbezogen?
-5. Gibt es regelmäßige **Azubi-Runden** oder Feedback mit Ausbildern?
+**Logische Operatoren** verknüpfen mehrere `bool`-Werte:
+
+| `a` | `b` | `a && b` (UND) | <code>a &#124;&#124; b</code> (ODER) | `!a` (NICHT) |
+|---|---|---|---|---|
+| `true` | `true` | `true` | `true` | `false` |
+| `true` | `false` | `false` | `true` | `false` |
+| `false` | `true` | `false` | `true` | `true` |
+| `false` | `false` | `false` | `false` | `true` |
+
+C# wertet von links nach rechts aus und **hört auf, sobald das Ergebnis feststeht** (*Kurzschlussauswertung*): Bei `false && …` und bei `true || …` wird die rechte Seite gar nicht mehr angeschaut.
+
+!!! info "Kurzschluss als Schutz"
+    `nenner != 0 && zahl / nenner > 2` stürzt nie ab: Ist `nenner` gleich 0, wird die Division übersprungen. Schreibe die **Schutzbedingung** deshalb immer zuerst.
+
+{{ widget("k6", "logik") }}
+
+---
+
+## 6.4 Operator-Prioritäten
+
+Stehen mehrere Operatoren in einem Ausdruck, entscheidet die **Priorität**, was zuerst ausgewertet wird – wie „Punkt vor Strich". Von **hoch** (zuerst) nach **niedrig** (zuletzt):
+
+| Rang | Operatoren | Gruppe |
+|---|---|---|
+| 1 | `( )` · `x++` · `x--` | Klammern, Postfix |
+| 2 | `!` · `-x` · `++x` · `--x` | Unär (ein Operand) |
+| 3 | `*` · `/` · `%` | Punktrechnung |
+| 4 | `+` · `-` | Strichrechnung |
+| 5 | `<` · `>` · `<=` · `>=` | Vergleich |
+| 6 | `==` · `!=` | Gleichheit |
+| 7 | `&&` | Logisches UND |
+| 8 | <code>&#124;&#124;</code> | Logisches ODER |
+| 9 | `=` · `+=` · `-=` … | Zuweisung |
+
+Bei gleichem Rang geht es von **links nach rechts**: `10 - 4 - 3` ergibt `3`. Merke dir **„Rechnen vor Vergleichen vor Logik"** und **„UND vor ODER"** – und setze im Zweifel Klammern: Sie kosten nichts und machen deine Absicht sichtbar.
+
+Im Labor siehst du Schritt für Schritt, wie C# rechnet. **Erst vorhersagen, dann eintippen:**
+
+1. `7 / 2 * 2` – warum kommt nicht `7` heraus?
+2. `true || false && false` – setze Klammern so, dass `false` herauskommt.
+3. `false && 1 / 0 == 1` – warum gibt es keinen Fehler? Und bei `true && 1 / 0 == 1`? (In Visual Studio lehnt der Compiler eine Division durch die feste Zahl `0` schon beim Build ab; mit einer Variable als Nenner verhält sich C# wie hier im Labor.)
+
+{{ lab("expr", "Ausdrucks-Labor: Reihenfolge der Auswertung") }}
+
+!!! live "Live-Coding"
+    Bei geteiltem Bildschirm bauen wir einen **Zeit-Umrechner**:
+
+    1. Sekunden mit `Convert.ToInt32(Console.ReadLine())` einlesen.
+    2. Mit `/` und `%` in Stunden, Minuten und Sekunden zerlegen.
+    3. Absichtlich `double anteil = sekunden / 86400;` schreiben – im Chat sammeln, warum immer `0` herauskommt.
 
 ---
 
 ## Kurzübungen
 
-{{ task(file="tasks/tag6_01.yaml") }}
+{{ task(file="tasks/k6_01.yaml") }}
 
-{{ task(file="tasks/tag6_02.yaml") }}
+{{ task(file="tasks/k6_02.yaml") }}
 
-{{ task(file="tasks/tag6_03.yaml") }}
+{{ task(file="tasks/k6_03.yaml") }}
 
 ---
 
-## Workshop
+## Praxis-Teil
 
-{{ task(file="tasks/workshop_k6.yaml") }}
+{{ praxis("k6") }}
+
+---
+
+## Kapitel-Quiz
+
+{{ widget("k6", "abschlussquiz") }}

@@ -1,0 +1,17 @@
+title: Sprachen einordnen
+difficulty: 1
+question: |
+  Erstelle eine Tabelle mit den Spalten **Sprache**, **typischer Einsatzzweck** und **kompiliert oder interpretiert?** für:
+
+  C#, Python, JavaScript, C, PowerShell, SQL
+tip: |
+  Die Tabelle in Abschnitt 1.1 hilft. Bei C# und Python lohnt ein genauer Blick: Beide nutzen Zwischencode.
+solution: |
+  | Sprache | Typischer Einsatzzweck | Kompiliert / interpretiert |
+  |---|---|---|
+  | C# | Geschäftsanwendungen, Web-Backends, Spiele (Unity) | kompiliert (zu IL, dann JIT) |
+  | Python | Datenanalyse, KI, Automatisierung | interpretiert (intern über Bytecode) |
+  | JavaScript | Webseiten im Browser, Web-Backends (Node.js) | interpretiert / JIT im Browser |
+  | C | Betriebssysteme, Treiber, Embedded | kompiliert (direkt zu Maschinencode) |
+  | PowerShell | Systemadministration | interpretiert |
+  | SQL | Datenbankabfragen | wird vom Datenbanksystem ausgewertet |

@@ -1,17 +1,16 @@
-site_name: "M1.1 WISO: Berufsbildung, Arbeits- u. Tarifrecht"
+site_name: "M3.2 Program: C# Einführung"
 
 nav:
   - Übersicht: index.md
-  - "Kapitel 1 – Berufsbildung und Umschulung": content/kapitel1.md
-  - "Kapitel 2 – Ausbildungsvertrag": content/kapitel2.md
-  - "Kapitel 3 – Ausbildungsplan und Ausbildungsordnung": content/kapitel3.md
-  - "Kapitel 4 – Arbeitsrecht Grundlagen": content/kapitel4.md
-  - "Kapitel 5 – Sozialversicherung und Sozialrecht": content/kapitel5.md
-  - "Kapitel 6 – Mitbestimmungsrecht": content/kapitel6.md
-  - "Kapitel 7 – Tarifrecht und Arbeitszeit": content/kapitel7.md
-  - "Kapitel 8 – Entgeltabrechnung": content/kapitel8.md
-  - "Kapitel 9 – Lern- und Arbeitstechniken": content/kapitel9.md
-  - "Kapitel 10 – Lebenslanges Lernen und IT-Karriere": content/kapitel10.md
+  - "Kapitel 1 – Programmiersprachen und C#": content/kapitel1.md
+  - "Kapitel 2 – Vom Pseudocode zum ersten Programm": content/kapitel2.md
+  - "Kapitel 3 – Grundgerüst und Syntax": content/kapitel3.md
+  - "Kapitel 4 – Variablen und Datentypen": content/kapitel4.md
+  - "Kapitel 5 – Konvertierungen und Null-Werte": content/kapitel5.md
+  - "Kapitel 6 – Operatoren": content/kapitel6.md
+  - "Kapitel 7 – Verzweigungen": content/kapitel7.md
+  - "Kapitel 8 – Schleifen": content/kapitel8.md
+  - "Kapitel 9 – Methoden": content/kapitel9.md
 
 theme:
   name: material
@@ -67,8 +66,10 @@ extra_css:
   - stylesheets/logo.css
   - stylesheets/video_admonition.css
   - stylesheets/mermaid.css
+  - stylesheets/interactive.css
 
 extra_javascript:
+  - javascripts/interactive.js
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
@@ -85,5 +86,7 @@ extra:
 
 watch:
   - tasks
+  - interactive
+  - main.py
 
 copyright: Copyright &copy; 2026 Qualidy GmbH

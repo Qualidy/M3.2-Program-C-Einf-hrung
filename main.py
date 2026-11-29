@@ -1,5 +1,9 @@
+import html
+import json
 import os
 import yaml
+
+KAPITEL_ANZAHL = 9
 
 
 def define_env(env):
@@ -17,17 +21,51 @@ def define_env(env):
         return create_task(**params)
 
     @env.macro
+    def widget(file, key):
+        """Interaktiver Baustein aus interactive/<file>.yaml (Schlüssel <key>)."""
+        file_path = os.path.join(env.project_dir, 'interactive', f'{file}.yaml')
+        with open(file_path, 'r', encoding='utf-8') as fh:
+            data = yaml.safe_load(fh)
+        if key not in data:
+            raise KeyError(f'Widget "{key}" fehlt in {file_path}')
+        return ix_div(data[key])
+
+    @env.macro
+    def lab(name, title=""):
+        """Experimentier-Labor: parse | range | expr | loop"""
+        return ix_div({"type": "lab", "lab": name, "title": title})
+
+    @env.macro
+    def praxis(kapitel):
+        """Mehrstündiger Praxis-Teil aus tasks/praxis_<kapitel>.yaml: Einleitung + eine Karte pro Etappe."""
+        file_path = os.path.join(env.project_dir, 'tasks', f'praxis_{kapitel}.yaml')
+        with open(file_path, 'r', encoding='utf-8') as fh:
+            data = yaml.safe_load(fh)
+        parts = [f"**{data['titel']}** · {data['dauer']}", data['intro'].strip()]
+        nummer = 0
+        for etappe in data['etappen']:
+            if etappe.get('bonus'):
+                label = 'Bonus'
+            else:
+                nummer += 1
+                label = f'Etappe {nummer}'
+            title = f"{label} – {etappe['title']} · {etappe['dauer']}"
+            parts.append(create_task(title=title, question=etappe['question'], tip=etappe.get('tip', ''),
+                                     solution=etappe.get('solution', ''), difficulty=4))
+        return '\n\n'.join(parts)
+
+    @env.macro
+    def fortschritt(nummer):
+        steps = []
+        for i in range(1, KAPITEL_ANZAHL + 1):
+            cls = "step done" if i < nummer else "step active" if i == nummer else "step"
+            steps.append(f'<div class="{cls}"></div>')
+        return '<div class="kurs-progress">' + ''.join(steps) + '</div>'
+
+    @env.macro
     def youtube_video(inner_url, title='Video'):
         return youtube_video_admonition(inner_url, title)
 
-    @env.macro
-    def python_tutor(code_string, title="Code im Debugger"):
-        return generate_pythontutor_iframe(code_string, title=title)
-
-    @env.macro
-    def python_tutor_button(code_string, title="Code im Debugger ansehen"):
-        return generate_pythontutor_button(code_string, title=title)
-    
     @env.macro
     def link(text="", url="", new_tab=True, icon=":fontawesome-solid-external-link:"):
         result = f'[{icon} {text}]({url})'
@@ -54,7 +92,7 @@ def create_task(title="Aufgabe",
                 solution_video=None,
                 question_video=None):
 
-    difficulty_labels = {1: "Grundlagen", 2: "Fortgeschritten", 3: "Experte", 4: "Workshop"}
+    difficulty_labels = {1: "Grundlagen", 2: "Fortgeschritten", 3: "Experte", 4: "Praxis"}
     difficulty_label = difficulty_labels.get(difficulty, "")
     level_badge = (
         f'<span class="task-level task-level--{difficulty}">{difficulty_label}</span> '
@@ -85,75 +123,6 @@ def add_tabs(text, tabs=1):
     return ('\n' + text).replace('\n', '\n' + '\t' * tabs)
 
 
-import urllib.parse
-
-
-def generate_pythontutor_iframe(code_string, title='Python Tutor'):
-    base_url = "https://pythontutor.com/iframe-embed.html"
-
-    # Encoding des Codes
-    encoded_code = urllib.parse.quote(code_string)
-
-    # Dynamische Berechnung der Höhe basierend auf der Anzahl der Zeilen im Code
-    line_count = code_string.count('\n') + 1
-    code_div_height = max(line_count * 25, 400)  # Mindestens 400 px, ansonsten 25 px pro Zeile
-
-    # Parameter für den Hash-Teil der URL
-    hash_params = {
-        "code": encoded_code,
-        "cumulative": "false",
-        "curInstr": "0",
-        "heapPrimitives": "nevernest",
-        "origin": "opt-frontend.js",
-        "py": "3",
-        "rawInputLstJSON": "[]",
-        "textReferences": "false",
-        "codeDivHeight": str(code_div_height),
-        "codeDivWidth": "350"  # Feste Breite für den Code-Editor
-    }
-
-    # Hash-String zusammenbauen
-    hash_string = "&".join(f"{key}={value}" for key, value in hash_params.items())
-    full_url = f"{base_url}#{hash_string}"
-
-    # Generieren des iframe-Tags im Container
-    iframe_tag = f'''!!! python_tutor "{title}"
-
-    <div class="python_tutor_container">
-        <iframe src="{full_url}" title="{title}" frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen
-        style="width: 100%; height: {code_div_height}px;">
-        </iframe>
-    </div>
-    '''
-
-    return iframe_tag
-
-
-def generate_pythontutor_button(code_string, title='Python Tutor'):
-    base_url = "https://pythontutor.com/render.html"
-
-    # Encoding des Codes
-    encoded_code = urllib.parse.quote(code_string)
-
-    # Parameter für den Hash-Teil der URL
-    hash_params = {
-        "code": encoded_code,
-        "cumulative": "false",
-        "curInstr": "0",
-        "heapPrimitives": "nevernest",
-        "origin": "opt-frontend.js",
-        "py": "3",
-        "rawInputLstJSON": "[]",
-        "textReferences": "false"
-    }
-
-    # Hash-String zusammenbauen
-    hash_string = "&".join(f"{key}={value}" for key, value in hash_params.items())
-    full_url = f"{base_url}#{hash_string}"
-
-    # Generieren des Button-Tags im Container
-    button_tag = f'<a href="{full_url}" target="_blank" class="md-button" rel="noopener noreferrer">{title}</a>'
-
-    return button_tag
+def ix_div(data):
+    payload = html.escape(json.dumps(data, ensure_ascii=False), quote=True)
+    return f'<div class="ix" data-ix="{payload}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>'

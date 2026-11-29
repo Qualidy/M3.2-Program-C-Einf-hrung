@@ -1,125 +1,195 @@
-# Kapitel 9 – Lern- und Arbeitstechniken
+# Kapitel 9 – Methoden
 
-<div class="kurs-progress">
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step done"></div>
-  <div class="step active"></div>
-  <div class="step"></div>
-</div>
+{{ fortschritt(9) }}
 
 <div class="lernziele" markdown>
 <h3>Was du in diesem Kapitel lernst</h3>
 
-- Welche modernen Lern- und Arbeitstechniken für die Umschulung geeignet sind
-- Wie selbstgesteuertes Lernen im Online-Unterricht funktioniert
-- Welche digitale Werkzeuge und Informationsquellen du beruflich sinnvoll nutzen kannst
+- Programme in überschaubare **Anweisungsfolgen** gliedern und Logik in **Methoden** kapseln
+- Methoden mit **Parametern** und **Rückgabewerten** schreiben und aufrufen
+- Erklären, was eine **Signatur** ist, und **Überladung** im Überblick einordnen
+- Eine kleine Anwendung nach dem Muster **Eingabe → Verarbeitung → Ausgabe** planen, implementieren, **dokumentieren** und **testen**
 </div>
 
 ---
 
 ## So gehst du vor
 
-1. Lies die Kapitelinhalte und probiere mindestens eine neue Methode aus.
-2. Bearbeite die **Kurzübungen** der Reihe nach – von Grundlagen bis Experte.
-3. Arbeite die **Workshop-Aufgabe** durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.
+1. Lies die Abschnitte 9.1 bis 9.4 und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren.
+2. Bearbeite die **Kurzübungen**.
+3. Im **Praxis-Teil** arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe.
+4. Schließe die Woche mit dem **Wochenrückblick-Quiz** ab.
+
+!!! plenum "Gemeinsamer Einstieg"
+    Im Praxis-Teil gestern stand der Block „fragen, prüfen, wiederholen" dreimal fast identisch im Programm.
+    Schreib in den Chat: **Was passiert, wenn darin ein Fehler steckt – oder die Fehlermeldung anders lauten soll?**
 
 ---
 
-## 9.1 Selbstgesteuertes Lernen
+## 9.1 Warum Methoden – und wie sie aufgebaut sind
 
-In der **Umschulung** – besonders in der **Online-Unterrichtsphase** – trägst du die Hauptverantwortung für deinen Lernfortschritt. **Selbstgesteuertes Lernen** bedeutet:
+Eine **Methode** ist ein benannter Block von Anweisungen. Du schreibst ihn **einmal** und rufst ihn über seinen Namen **beliebig oft** auf. Das vermeidet Wiederholungen, macht `Main` lesbar wie ein Inhaltsverzeichnis und erlaubt es, jede Methode einzeln zu testen. Du benutzt Methoden schon seit Montag: `Console.WriteLine(...)`, `int.Parse(...)` und `Main` selbst.
 
-| Element | Praxis |
-|---|---|
-| Zielsetzung | Was muss ich diese Woche / diesen Monat erreichen? |
-| Planung | Lernzeiten blocken, Puffer einplanen |
-| Durchführung | Material lesen, Übungen, Videos, Peer-Learning |
-| Überwachung | Bin ich im Plan? Was fehlt noch? |
-| Anpassung | Methode oder Tempo ändern, wenn nötig |
+```csharp
+internal class Program
+{
+    static void Main(string[] args)
+    {
+        int ergebnis = Addiere(3, 4);       // Aufruf
+        Console.WriteLine(ergebnis);
+    }
 
-```mermaid
-flowchart LR
-    Z([Ziele]) --> P([Planung])
-    P --> D([Durchführung])
-    D --> U([Überwachung])
-    U --> A([Anpassung])
-    A --> P
+    // Methodenkopf: Modifizierer, Rückgabetyp, Name, Parameterliste
+    static int Addiere(int a, int b)
+    {
+        int summe = a + b;                  // Rumpf
+        return summe;                       // Ergebnis zurückgeben
+    }
+}
 ```
 
----
+- **Rückgabetyp** (`int`): Datentyp des Ergebnisses. Liefert die Methode nichts zurück, steht dort `void`.
+- **Name** (`Addiere`): PascalCase, beginnt mit einem Verb – `BerechneSumme`, `ZeigeMenue`, `IstGueltig`.
+- **Parameterliste** (`int a, int b`): welche Werte die Methode erwartet. Leere Klammern `()`, wenn sie nichts braucht.
+- **`static`**: Die Methode lässt sich direkt aus `Main` aufrufen. Die Details folgen im OOP-Modul – bis dahin schreiben wir es immer dazu.
 
-## 9.2 Lernmethoden für Fachinhalte und WISO
+Methoden stehen **in der Klasse neben `Main`** – nie in `Main` hinein. Ihre Reihenfolge ist egal.
 
-| Methode | Beschreibung | Geeignet für |
-|---|---|---|
-| Pomodoro | 25 Min. fokussiert, 5 Min. Pause | Konzentriertes Lesen, Übungen |
-| Active Recall | Selbst abfragen statt nur lesen | Prüfungsvorbereitung |
-| Cornell-Methode | Notizen mit Kernfragen-Spalte | WISO, Fachtheorie |
-| Lerngruppen | Discord, Teams, Präsenz | Erklären, diskutieren, motivieren |
-| Spaced Repetition | Wiederholung in Abständen | Vokabeln, Definitionen, Paragraphen |
-| Praxisprojekte | Kleine IT-Projekte parallel | Programmierung, Netzwerk |
+!!! info "DRY – Don't Repeat Yourself"
+    Wenn du Code **kopierst und leicht anpasst**, fehlt fast immer eine Methode. Was sich zwischen den Kopien unterscheidet, wird zum **Parameter**.
 
-!!! tip "Online-Unterricht"
-    Kamera an (wenn möglich), feste Lernzeiten, Ablenkungen minimieren. **Lernumgebung** wie Arbeitsplatz einrichten – nicht vom Sofa lernen.
+{{ widget("k9", "methodenkopf_cloze") }}
 
 ---
 
-## 9.3 Digitale Werkzeuge
+## 9.2 Aufruf, Parameter und Rückgabewert
 
-| Kategorie | Beispiele | Nutzen |
-|---|---|---|
-| Lernplattform | Moodle, LMS des Trägers | Material, Abgaben, Tests |
-| Notizen | Notion, Obsidian, OneNote | Strukturierte Wissensbasis |
-| Kalender | Google Calendar, Outlook | Lern- und Prüfungsplanung |
-| Code & IT | GitHub, VS Code, Docker | Fachpraxis, Portfolio |
-| Kommunikation | Teams, Slack, Discord | Lerngruppe, Betrieb |
-| Zeiterfassung | Toggl, simple Listen | Selbstreflexion Lernzeit |
+Beim Aufruf `Addiere(3, 4)` stehen in den Klammern die **Argumente** – die konkreten Werte. Die **Parameter** `a` und `b` sind die Platzhalter in der Definition. Anzahl, Reihenfolge und Typen müssen zusammenpassen.
+
+=== "Mit Rückgabewert"
+
+    ```csharp
+    static int Verdopple(int zahl)
+    {
+        return zahl * 2;
+    }
+
+    // Aufruf: Das Ergebnis wird weiterverwendet
+    int doppelt = Verdopple(21);
+    ```
+
+=== "Ohne Rückgabewert (void)"
+
+    ```csharp
+    static void ZeigeTrennlinie()
+    {
+        Console.WriteLine("--------------------");
+    }
+
+    // Aufruf: steht als eigene Anweisung
+    ZeigeTrennlinie();
+    ```
+
+- `return` **beendet** die Methode sofort. Eine Methode mit Rückgabetyp muss auf jedem Weg mit `return wert;` enden.
+- Argumente werden **kopiert**: Ändert die Methode ihren Parameter, bleibt die Variable des Aufrufers unverändert. Ein Ergebnis kommt nur über `return` zurück.
+- Parameter und Variablen einer Methode sind **lokal**: Sie existieren nur, solange die Methode läuft, und sind außerhalb unbekannt.
+
+{{ widget("k9", "aufruf_trace") }}
 
 ---
 
-## 9.4 Beruflich relevante Informationsquellen
+## 9.3 Signatur und Überladung
 
-| Quelle | Inhalt |
-|---|---|
-| IHK / HWK | Ausbildung, Prüfung, Verträge |
-| BIBB | Ausbildungsordnungen, Berufsinfos |
-| Gesetze im Internet (gesetze-im-internet.de) | BBiG, ArbZG, BetrVG |
-| Stack Overflow, DevDocs | Technische Fragen |
-| Heise, Golem, t3n | IT-News, Trends |
-| Fachbücher / Open Textbooks | Tieferes Verständnis |
+Die **Signatur** einer Methode besteht aus ihrem **Namen** und den **Typen ihrer Parameter in ihrer Reihenfolge**. Rückgabetyp und Parameternamen gehören **nicht** dazu.
 
-**Quellen kritisch prüfen:** Aktualität, Autorität, Zweck (Werbung vs. Information).
+Mehrere Methoden dürfen **denselben Namen** tragen, solange sich ihre Signaturen unterscheiden. Das heißt **Überladung** (*Overloading*); der Compiler wählt anhand der Argumente die passende Variante.
+
+```csharp
+static int Addiere(int a, int b)                { return a + b; }
+static int Addiere(int a, int b, int c)         { return a + b + c; }   // andere Anzahl
+static double Addiere(double a, double b)       { return a + b; }       // andere Typen
+
+// Aufrufe:
+Addiere(1, 2);         // erste Variante
+Addiere(1, 2, 3);      // zweite Variante
+Addiere(1.5, 2.5);     // dritte Variante
+```
+
+Du nutzt Überladung längst: `Console.WriteLine` gibt es für `string`, `int`, `double`, `bool` und viele weitere Typen.
+
+!!! warning "Nur der Rückgabetyp reicht nicht"
+    Zwei Methoden, die sich **nur im Rückgabetyp** oder **nur in den Parameternamen** unterscheiden, haben dieselbe Signatur – der Compiler meldet einen Fehler.
+
+{{ widget("k9", "ueberladung_sort") }}
 
 ---
 
-## 9.5 Arbeitstechniken im Betrieb
+## 9.4 Ein Programm mit Methoden strukturieren
 
-| Technik | Beschreibung |
-|---|---|
-| Ticket-Systeme | Jira, Redmine – Aufgaben strukturieren |
-| Dokumentation | Confluence, Wikis – Wissen festhalten |
-| Timeboxing | Feste Zeitfenster für Tasks |
-| Priorisierung | MoSCoW, Eisenhower-Matrix |
-| Berichtsheft digital | Apps oder Vorlagen der Kammer |
+Ein gut gegliedertes Programm zeigt das **EVA-Prinzip** aus Kapitel 2 direkt im Code: `Main` enthält nur die Abfolge der Schritte, die Details stecken in **Eingabe-**, **Verarbeitungs-** und **Ausgabe-Methoden**. Verarbeitungs-Methoden kommen ohne `Console` aus – so kannst du sie mit festen Werten testen.
+
+```csharp
+static void Main(string[] args)
+{
+    int laenge = LiesGanzzahl("Länge in m: ");          // Eingabe
+    int breite = LiesGanzzahl("Breite in m: ");
+    int flaeche = BerechneFlaeche(laenge, breite);      // Verarbeitung
+    Console.WriteLine("Fläche: " + flaeche + " m²");    // Ausgabe
+}
+
+static int BerechneFlaeche(int laenge, int breite)
+{
+    return laenge * breite;
+}
+
+// Fragt so lange, bis eine gültige ganze Zahl eingegeben wurde
+static int LiesGanzzahl(string frage)
+{
+    int zahl;
+    bool gueltig;
+    do
+    {
+        Console.Write(frage);
+        gueltig = int.TryParse(Console.ReadLine(), out zahl);
+        if (!gueltig)
+        {
+            Console.WriteLine("Bitte eine ganze Zahl eingeben.");
+        }
+    } while (!gueltig);
+    return zahl;
+}
+```
+
+`LiesGanzzahl` ist das Muster aus Kapitel 8 – ab jetzt schreibst du es **einmal** und verwendest es in jedem Programm.
+
+!!! live "Live-Coding"
+    1. Ausgangspunkt: Brutto-Berechnung für drei Artikel – dreimal kopierter Code in `Main`.
+    2. Methode `BerechneBrutto(double netto)` herausziehen und dreimal aufrufen.
+    3. Zweiten Parameter `steuersatz` ergänzen – was meldet der Compiler an den Aufrufstellen?
+    4. Mit ++f11++ im Debugger in die Methode hineinspringen und die lokalen Variablen beobachten.
+
+{{ widget("k9", "methoden_bughunt") }}
 
 ---
 
 ## Kurzübungen
 
-{{ task(file="tasks/tag9_01.yaml") }}
+{{ task(file="tasks/k9_01.yaml") }}
 
-{{ task(file="tasks/tag9_02.yaml") }}
+{{ task(file="tasks/k9_02.yaml") }}
 
-{{ task(file="tasks/tag9_03.yaml") }}
+{{ task(file="tasks/k9_03.yaml") }}
 
 ---
 
-## Workshop
+## Praxis-Teil
 
-{{ task(file="tasks/workshop_k9.yaml") }}
+{{ praxis("k9") }}
+
+---
+
+## Kapitel-Quiz
+
+Der Wochenrückblick: Fragen aus der ganzen Woche.
+
+{{ widget("k9", "abschlussquiz") }}
