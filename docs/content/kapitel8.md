@@ -58,6 +58,8 @@ Eine **Schleife** wiederholt einen Block von Anweisungen, **solange** eine Bedin
 
 Jede Schleife braucht drei Dinge: einen **Startwert**, eine **Bedingung** und eine **Veränderung**, die die Bedingung irgendwann falsch macht.
 
+Im `do-while`-Beispiel sind `alter` und `gueltig` **vor** dem `do` deklariert: Die Bedingung hinter `while` steht außerhalb des Blocks und kennt nur Variablen von dort. Soll die Zahl zusätzlich in einem Bereich liegen, hängst du die Prüfung mit `&&` an: `gueltig = int.TryParse(Console.ReadLine(), out alter) && alter >= 0 && alter <= 120;`
+
 !!! live "Live-Coding"
     1. Start mit `int.Parse(Console.ReadLine())` – mit der Eingabe `abc` zum Absturz bringen.
     2. Auf `int.TryParse` umstellen und `do-while` darum legen.
@@ -77,7 +79,9 @@ Wenn du **vorher weißt, wie oft** wiederholt wird, ist `for` die erste Wahl. St
 | **Bedingung** | `i <= 5` | **vor jedem** Durchlauf – bei `false` ist Schluss |
 | **Schritt** | `i++` | **nach jedem** Durchlauf |
 
-Die Zählvariable heißt traditionell `i` und existiert nur innerhalb der Schleife. Probiere im Labor aus:
+Die Zählvariable heißt traditionell `i` und existiert nur innerhalb der Schleife. Schleifen lassen sich auch **verschachteln**: Steht eine Schleife im Rumpf einer anderen, läuft die innere bei **jedem** Durchlauf der äußeren komplett durch – bei 3 äußeren und 4 inneren Durchläufen also 12-mal. Die beiden Zählvariablen brauchen dann verschiedene Namen (z. B. `zeile` und `spalte`).
+
+Probiere im Labor aus:
 
 1. `0`, `<`, `5`, Schritt `1`: Wie viele Durchläufe – und welchen Wert hat `i` danach?
 2. Ändere nur die Bedingung auf `<=`. Was ändert sich?

@@ -5,16 +5,16 @@ casts:
     double preis = 3.99;
     int euro = (int)preis;
     int negativ = (int)-2.7;
-    int schnitt = (int)(7 / 2.0);
+    int summe = (int)(2.5 + 2.4);
     Console.WriteLine(euro);
     Console.WriteLine(negativ);
-    Console.WriteLine(schnitt);
+    Console.WriteLine(summe);
   answer: |
     3
     -2
-    3
+    4
   hint: "Ein Cast rundet nicht – er schneidet die Nachkommastellen ab."
-  explain: "`(int)3.99` → 3 und `(int)-2.7` → −2: Abgeschnitten wird immer **in Richtung 0**. In Zeile 4 wird zuerst `7 / 2.0` = 3.5 berechnet, dann abgeschnitten."
+  explain: "`(int)3.99` → 3 und `(int)-2.7` → −2: Abgeschnitten wird immer **in Richtung 0**. In Zeile 4 wird zuerst die Klammer berechnet (`2.5 + 2.4` = 4.9), dann abgeschnitten: 4."
 
 tryparse_ablauf:
   type: trace

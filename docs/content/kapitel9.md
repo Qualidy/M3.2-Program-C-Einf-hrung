@@ -53,7 +53,7 @@ internal class Program
 - **Parameterliste** (`int a, int b`): welche Werte die Methode erwartet. Leere Klammern `()`, wenn sie nichts braucht.
 - **`static`**: Die Methode lässt sich direkt aus `Main` aufrufen. Die Details folgen im OOP-Modul – bis dahin schreiben wir es immer dazu.
 
-Methoden stehen **in der Klasse neben `Main`** – nie in `Main` hinein. Ihre Reihenfolge ist egal.
+Methoden stehen **in der Klasse neben `Main`** – nie in `Main` hinein. Ihre Reihenfolge ist egal, und jede Methode darf selbst weitere Methoden aufrufen.
 
 !!! info "DRY – Don't Repeat Yourself"
     Wenn du Code **kopierst und leicht anpasst**, fehlt fast immer eine Methode. Was sich zwischen den Kopien unterscheidet, wird zum **Parameter**.

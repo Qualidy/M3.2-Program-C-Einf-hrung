@@ -14,11 +14,11 @@ etappen:
       2. Lösche den **gesamten** Inhalt von `Program.cs` und tippe das Grundgerüst **ohne nachzuschauen** neu: `using`-Direktive, Namensraum, Klasse, `Main` und eine Ausgabe `=== Getränkekasse ===`.
       3. Erstelle das Projekt. Behebe Fehler erst mit der Fehlerliste, dann – falls nötig – mit einem Blick in Abschnitt 3.1.
       4. Experiment: Entferne die Zeile `using System;` und schreibe stattdessen `System.Console.WriteLine(…)`. Läuft das Programm? Stelle danach den alten Zustand wieder her.
-      5. Öffne den Projektordner im Explorer: Wo liegen `.sln`, `.csproj` und `Program.cs`? Wo liegt nach dem Build die Assembly?
+      5. Öffne den Projektordner im Explorer: Rechtsklick auf das Projekt `Getraenkekasse` im Projektmappen-Explorer (die Baumansicht am rechten Rand von Visual Studio) → **„Ordner in Datei-Explorer öffnen"**. Wo liegen `.csproj` und `Program.cs`? Wo liegt nach dem Build die Assembly? Die Projektmappe (`.sln` bzw. `.slnx`) findest du im selben Ordner oder eine Ebene darüber.
 
       **Fertig, wenn:** dein selbst getipptes Gerüst die Überschrift ausgibt und du die vier Dateien im Explorer gefunden hast.
     tip: |
-      Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Jede `{` braucht ihre `}`. Die Assembly liegt tief im Ordner `bin`.
+      Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Jede `{` braucht ihre `}`. Die Assembly liegt im Ordner `bin` – klicke dich dort durch die Unterordner, bis du `Getraenkekasse.dll` siehst.
     solution: |
       ```csharp
       using System;
@@ -37,11 +37,11 @@ etappen:
 
       Zum Experiment: Das Programm läuft in beiden Fällen. Mit dem voll qualifizierten Namen `System.Console` braucht der Compiler die `using`-Direktive nicht – und in neuen Projekten wäre `System` über die impliziten usings ohnehin eingebunden.
 
-      Dateien: `.sln` und der Projektordner liegen im Ordner der Projektmappe, `.csproj` und `Program.cs` im Projektordner, die Assembly (`Getraenkekasse.dll` und `Getraenkekasse.exe`) unter `bin\Debug\net8.0` (oder der Ordner deiner .NET-Version).
+      Dateien: `.sln` (bzw. `.slnx`) und der Projektordner liegen im Ordner der Projektmappe, `.csproj` und `Program.cs` im Projektordner, die Assembly (`Getraenkekasse.dll` und `Getraenkekasse.exe`) unter `bin\Debug\net8.0` (oder der Ordner deiner .NET-Version).
   - title: Compilerfehler mit Fehlerprotokoll beheben
     dauer: 40 min
     question: |
-      Ersetze den Inhalt von `Program.cs` durch den Code deines Kollegen. Tippe ihn **genau so** ab – nicht kopieren und nichts vorab korrigieren:
+      Ersetze den Inhalt von `Program.cs` durch den Code deines Kollegen. Tippe ihn **genau so** ab – nicht kopieren und nichts vorab korrigieren (schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):
 
       ```csharp
       using System
@@ -69,19 +69,19 @@ etappen:
       3. Führe ein Protokoll: Nr., Fehlercode, Meldung (gekürzt), Zeile, Ursache, Behebung.
       4. Ändere nur, was nötig ist, damit sich das Programm erstellen lässt – aufgeräumt wird später.
 
-      **Fertig, wenn:** die Fehlerliste keine Fehler mehr zeigt und dein Protokoll mindestens neun Einträge hat.
+      **Fertig, wenn:** die Fehlerliste keine Fehler mehr zeigt (Warnungen dürfen bleiben) und dein Protokoll mindestens neun Einträge hat.
     tip: |
-      Es sind neun Fehler. Die Zahl der Meldungen schwankt zwischendurch – ein einziger Fehler kann viele Folgemeldungen erzeugen. Steht in der gemeldeten Zeile nichts Auffälliges, schau eine Zeile höher.
+      Es sind neun Fehler. Die Zahl der Meldungen schwankt zwischendurch – ein einziger Fehler kann viele Folgemeldungen erzeugen. Steht in der gemeldeten Zeile nichts Auffälliges, schau eine Zeile höher. Alle Meldungen, die dir hier begegnen, stehen in der Tabelle von Abschnitt 3.4 – eine davon hat keine Zeilenangabe.
     solution: |
       | Nr. | Zeile | Ursache | Behebung | Typische Meldung |
       |---|---|---|---|---|
       | 1 | 1 | Semikolon fehlt | `using System;` | CS1002: ; erwartet |
-      | 2 | 7 | `main` kleingeschrieben | `Main` | kein geeigneter Einstiegspunkt (CS5001) |
+      | 2 | 7 | `main` kleingeschrieben | `Main` | CS5001: kein geeigneter Einstiegspunkt (Meldung ohne Zeilenangabe) |
       | 3 | 10 | Semikolon fehlt | `…Wasser? ");` | CS1002: ; erwartet |
       | 4 | 12 | `console` kleingeschrieben | `Console` | CS0103: Name nicht vorhanden |
-      | 5 | 13 | `Readline` statt `ReadLine` | `ReadLine` | „Console" enthält keine Definition für „Readline" |
+      | 5 | 13 | `Readline` statt `ReadLine` | `ReadLine` | CS0117: „Console" enthält keine Definition für „Readline" |
       | 6 | 15 | Zahl in `string`-Variable | `int summe = x;` | CS0029: Typ kann nicht implizit konvertiert werden |
-      | 7 | 16 | Text in einfachen Anführungszeichen | `"Zu zahlen: "` | zu viele Zeichen im Zeichenliteral |
+      | 7 | 16 | Text in einfachen Anführungszeichen | `"Zu zahlen: "` | CS1012: zu viele Zeichen im Zeichenliteral |
       | 8 | 16 | `Summe` großgeschrieben | `summe` | CS0103: Name nicht vorhanden |
       | 9 | Dateiende | schließende Klammer des Namensraums fehlt | `}` ergänzen | CS1513: } erwartet |
 
@@ -217,7 +217,7 @@ etappen:
       | Nr. | Zeile | Fehler | Behebung | Gefunden durch |
       |---|---|---|---|---|
       | 1 | 13 | Semikolon fehlt (CS1002) | `Console.Write("Wie viele Dosen? ");` | Fehlerliste |
-      | 2 | 14 | `int.parse` – die Methode heißt `Parse` mit großem P | `int.Parse(…)` | Fehlerliste |
+      | 2 | 14 | `int.parse` – die Methode heißt `Parse` mit großem P (CS0117) | `int.Parse(…)` | Fehlerliste |
       | 3 | 19 | Der Name `Pfand` ist nicht vorhanden (CS0103) – die Variable heißt `pfand` | `pfand` | Fehlerliste |
       | 4 | 17 | Logikfehler: Dosen werden **abgezogen** statt addiert | `+` statt `-` | Test |
       | 5 | 7 | Kommentar sagt „Euro", gerechnet und ausgegeben wird in **Cent** | `// Pfand in Cent pro Stück` | Lesen |

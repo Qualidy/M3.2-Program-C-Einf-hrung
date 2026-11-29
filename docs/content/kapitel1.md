@@ -69,7 +69,7 @@ Quellcode muss in etwas übersetzt werden, das der Computer ausführen kann. Daf
 | Fehler | Viele Fehler fallen **vor dem Start** auf | Fehler fallen oft erst auf, **wenn die Zeile erreicht wird** |
 | Geschwindigkeit | Ausführung meist schneller | Ausführung meist langsamer |
 | Komfort | Zusätzlicher Übersetzungsschritt (Build) | Sofort ausprobieren, kein Build |
-| Typische Vertreter | C, C++, Rust | Bash, klassisches JavaScript |
+| Typische Vertreter | C, C++, Rust | Bash, PowerShell, klassisches JavaScript |
 
 **C#** nutzt eine Mischform mit Zwischencode:
 
@@ -150,7 +150,7 @@ Dasselbe Programm in beiden Sprachen – es fragt nach dem Alter und gibt aus, o
 | Fehler finden | Viele schon **beim Build** | Viele erst **zur Laufzeit** |
 | Stärken | Große, langlebige Anwendungen; Performance; Werkzeugunterstützung | Schnelles Ausprobieren; Datenanalyse; KI; Skripte |
 
-Python ist kürzer, C# ist strenger. Die Strenge hilft: Der Compiler findet Tipp- und Typfehler, **bevor** das Programm beim Kunden abstürzt.
+Gemeinsam ist beiden: Sie laufen auf Windows, Linux und macOS und unterstützen mehrere Paradigmen – auch die Objektorientierung. Python ist kürzer, C# ist strenger. Die Strenge hilft: Der Compiler findet Tipp- und Typfehler, **bevor** das Programm beim Kunden abstürzt.
 
 {{ widget("k1", "csharp_vs_python") }}
 

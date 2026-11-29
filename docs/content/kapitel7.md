@@ -52,7 +52,7 @@ Mit `if` wird ein Block nur ausgeführt, **wenn eine Bedingung wahr ist**. Der o
     }
     ```
 
-Die **Bedingung** steht in runden Klammern, der **Block** in geschweiften. Als Bedingung eignet sich alles aus Kapitel 6, was einen Wahrheitswert liefert: ein Vergleich, eine Verknüpfung mit `&&` oder `||`, eine `bool`-Variable.
+Die **Bedingung** steht in runden Klammern, der **Block** in geschweiften. Als Bedingung eignet sich alles aus Kapitel 6, was einen Wahrheitswert liefert: ein Vergleich, eine Verknüpfung mit `&&` oder `||`, eine `bool`-Variable. Eine Variable, die du **in** einem Block deklarierst, gilt nur bis zu dessen schließender Klammer – brauchst du sie danach noch, deklariere sie **vor** dem `if`.
 
 !!! warning "Nur `bool` ist erlaubt"
     C# akzeptiert **keine Zahlen** als Bedingung. `if (anzahl)` ist ein Compilerfehler – schreibe, was du meinst: `if (anzahl > 0)`.
@@ -109,7 +109,7 @@ switch (auswahl)
 }
 ```
 
-`switch` funktioniert unter anderem mit `int`, `char` und `string`. Für **Bereiche** (`>= 60`), **Kombinationen** (`&&`) oder **verschiedene Variablen** brauchst du weiterhin `if` – jedes `switch` lässt sich als `else if`-Kette schreiben, umgekehrt nicht.
+`switch` funktioniert unter anderem mit `int`, `char` und `string`. Bei Text stehen die Werte in Anführungszeichen (`case "DE":`), und wie bei `==` zählt die Groß-/Kleinschreibung. Für **Bereiche** (`>= 60`), **Kombinationen** (`&&`) oder **verschiedene Variablen** brauchst du weiterhin `if` – jedes `switch` lässt sich als `else if`-Kette schreiben, umgekehrt nicht.
 
 !!! warning "Kein stilles Durchfallen"
     Enthält ein `case` Anweisungen, **muss** er mit `break` enden – sonst meldet der Compiler einen Fehler. Nur leere `case`-Marken dürfen direkt aufeinander folgen.

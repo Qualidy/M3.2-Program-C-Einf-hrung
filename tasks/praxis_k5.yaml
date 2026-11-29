@@ -18,13 +18,15 @@ etappen:
 
       Ausgegeben werden: benötigte Liter, Gesamtkosten und Kosten pro Person (Fahrer plus Mitfahrende).
 
+      Die Formeln: Liter = Kilometer × Verbrauch ÷ 100, Gesamtkosten = Liter × Spritpreis, Kosten pro Person = Gesamtkosten ÷ Personenzahl.
+
       1. Schreibe den Ablauf als **Pseudocode** nach dem EVA-Prinzip. Noch kein C#.
       2. Lege für jede Eingabe und jedes Ergebnis **Variablenname und Datentyp** fest und begründe den Typ in einem Halbsatz.
       3. Markiere im Pseudocode jede Stelle, an der **Text in eine Zahl** umgewandelt werden muss.
 
       **Fertig, wenn:** Pseudocode und Typentabelle stehen und jede Umwandlungsstelle markiert ist.
     tip: |
-      Formel: Liter = Kilometer × Verbrauch ÷ 100. Denke bei den Typen an Kapitel 4: Geld gehört in `decimal`, Messwerte in `double`. Und: Welcher Typ kann „keine Angabe" ausdrücken?
+      Denke bei den Typen an Kapitel 4: Geld gehört in `decimal`, Messwerte in `double`. Und: Welcher Typ kann „keine Angabe" ausdrücken?
     solution: |
       ```text
       AUSGABE "Name: "
@@ -88,7 +90,7 @@ etappen:
 
       **Fertig, wenn:** Testfall 1 die erwarteten Werte liefert und du für Testfall 3 die Ausnahme notiert hast.
     tip: |
-      `double` und `decimal` lassen sich nicht direkt miteinander verrechnen. Wandle den `double`-Wert mit `(decimal)` um, bevor du mit dem Preis multiplizierst.
+      `double` und `decimal` lassen sich nicht direkt miteinander verrechnen (Abschnitt 5.1). Wandle den `double`-Wert mit `(decimal)` um, bevor du mit dem Preis multiplizierst.
     solution: |
       ```csharp
       namespace Fahrtkosten
@@ -179,15 +181,15 @@ etappen:
   - title: Optionale Angaben und null
     dauer: 30 min
     question: |
-      1. **Mitfahrende:** Lege `int? mitfahrende = null;` an und frage die Anzahl ab. Nur wenn `TryParse` gelingt, bekommt die Variable einen Wert. Berechne daraus die Personenzahl (Fahrer plus Mitfahrende) – mit `??` kommst du sicher an eine Zahl.
+      1. **Mitfahrende:** Lege `int? mitfahrende = null;` an und frage die Anzahl ab. Nur wenn `TryParse` gelingt, bekommt die Variable einen Wert – hier darfst du den `else`-Teil des Musters einfach weglassen. Berechne daraus die Personenzahl (Fahrer plus Mitfahrende) – mit `??` kommst du sicher an eine Zahl. Setze den `??`-Ausdruck dabei in Klammern: `1 + (mitfahrende ?? 0)`. Ohne Klammern würde C# zuerst addieren und erst danach `??` anwenden.
       2. Gib die Kosten pro Person und die Personenzahl aus, außerdem mit `HasValue`, ob eine Angabe gemacht wurde.
       3. **Name:** Ändere die Namenseingabe so, dass `name` den Typ `string` (ohne Fragezeichen) hat und trotzdem keine Warnung entsteht.
-      4. Untersuche: Liefert `Console.ReadLine()` bei einem einfachen ++enter++ den Wert `null` oder den leeren Text `""`? Gib zur Probe `name.Length` aus.
+      4. Untersuche: Liefert `Console.ReadLine()` bei einem einfachen ++enter++ den Wert `null` oder den leeren Text `""`? Gib zur Probe `name.Length` (die Anzahl der Zeichen) aus.
       5. Führe die Testfälle 4 und 5 durch.
 
       **Fertig, wenn:** das Programm ohne Warnungen baut und bei leerer Mitfahrer-Angabe mit einer Person rechnet.
     tip: |
-      `mitfahrende ?? 0` bedeutet: „der Wert – oder 0, falls keine Angabe". Für den Namen: `Console.ReadLine() ?? "Unbekannt"`.
+      `mitfahrende ?? 0` bedeutet: „der Wert – oder 0, falls keine Angabe". Für den Namen hilft der Kasten zur grünen Wellenlinie in Abschnitt 5.5: `Console.ReadLine() ?? "Unbekannt"`. Die Abfrage der Mitfahrenden gehört in den innersten „hat geklappt"-Block, vor die Berechnung.
     solution: |
       Vollständiges Programm:
 

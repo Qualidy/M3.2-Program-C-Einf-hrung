@@ -128,10 +128,10 @@ abschlussquiz:
         - Sofort losprogrammieren, das klärt sich später
       correct: 1
       explain: Genau dafür leitet man Testfälle früh ab – Lücken im Ablauf fallen auf dem Papier auf und sind dort am billigsten zu schließen.
-    - q: Welche Tastenkombination startet das Programm so, dass das Konsolenfenster am Ende offen bleibt?
+    - q: Welche Tastenkombination erstellt und startet das Programm ohne Debugger?
       options:
         - "Strg + F5"
         - "Strg + Umschalt + B"
         - "Alt + F4"
       correct: 0
-      explain: "Strg + F5 startet ohne Debugger; die Konsole wartet am Ende auf einen Tastendruck."
+      explain: "Strg + F5 erstellt und startet ohne Debugger. Strg + Umschalt + B erstellt nur, Alt + F4 schließt das Fenster."

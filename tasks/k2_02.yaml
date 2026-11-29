@@ -7,13 +7,13 @@ question: |
 
   1. nach dem **Vornamen** fragen und ihn einlesen,
   2. nach dem **Wohnort** fragen und ihn einlesen,
-  3. ausgeben: `Hallo <Vorname> aus <Wohnort> – willkommen im C#-Kurs!`
+  3. ausgeben: `Hallo <Vorname> aus <Wohnort>, willkommen im C#-Kurs!`
 
   Die Fragen sollen so ausgegeben werden, dass der Benutzer **in derselben Zeile** antwortet. Verwende für die Ausgabe **String-Interpolation**.
 
   Starte das Programm mit ++ctrl+f5++ und teste es mit zwei verschiedenen Eingaben.
 tip: |
-  `Console.Write` für die Fragen, `Console.ReadLine()` zum Einlesen. Die Variablen sind vom Typ `string`. Vor dem Anführungszeichen der Ausgabe steht ein `$`.
+  `Console.Write` für die Fragen, `Console.ReadLine()` zum Einlesen (Abschnitt 2.5 zeigt beides am Beispiel `name`). Die Variablen sind vom Typ `string`. Vor dem Anführungszeichen der Ausgabe steht ein `$`.
 solution: |
   ```csharp
   namespace Begruessung
@@ -28,7 +28,7 @@ solution: |
               Console.Write("Wo wohnst du? ");
               string wohnort = Console.ReadLine();
 
-              Console.WriteLine($"Hallo {vorname} aus {wohnort} – willkommen im C#-Kurs!");
+              Console.WriteLine($"Hallo {vorname} aus {wohnort}, willkommen im C#-Kurs!");
           }
       }
   }

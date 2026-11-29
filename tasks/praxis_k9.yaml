@@ -192,11 +192,11 @@ etappen:
     question: |
       Die übrigen Platzhalter werden gefüllt.
 
-      1. `BerechneDurchschnitt` gibt den Durchschnitt als **Kommazahl** zurück. Achtung: `summe / anzahl` wäre eine Ganzzahl-Division.
+      1. `BerechneDurchschnitt` gibt den Durchschnitt als **Kommazahl** zurück. Achtung: `summe / anzahl` wäre eine Ganzzahl-Division – die Abhilfe kennst du aus Abschnitt 6.1.
       2. `IstBestanden` gibt `true` zurück, wenn der Durchschnitt höchstens 4,0 beträgt.
-      3. `ZeigeAuswertung` gibt Durchschnitt (mit `Math.Round(durchschnitt, 2)`), beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür `IstBestanden` auf.
+      3. `ZeigeAuswertung` gibt Durchschnitt, beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür `IstBestanden` auf. Zum Runden nutzt du eine fertige Methode aus .NET: `Math.Round(durchschnitt, 2)` gibt den Wert auf zwei Nachkommastellen gerundet zurück (aus 1,6666… wird 1,67) – du kannst den Aufruf direkt in die Ausgabe einbauen.
       4. Entferne die Kontrollzeile aus Etappe 3.
-      5. Lege um den Inhalt von `Main` eine `do-while`-Schleife: Nach der Auswertung fragt das Programm `Noch einmal? (j/n): ` und läuft bei `j` erneut.
+      5. Lege um den Inhalt von `Main` eine `do-while`-Schleife: Nach der Auswertung fragt das Programm `Noch einmal? (j/n): `, liest die Antwort als Text ein und läuft bei `j` erneut.
 
       **Fertig, wenn:** die Noten 4 und 5 den Durchschnitt `4,5` und `nicht bestanden` liefern und `j` einen neuen Durchgang startet.
     tip: |

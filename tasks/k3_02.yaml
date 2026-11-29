@@ -1,7 +1,7 @@
 title: Fehlerprotokoll führen
 difficulty: 2
 question: |
-  Tippe das folgende Programm **genau so** in Visual Studio ab (nicht kopieren und nicht vorab korrigieren):
+  Lege ein neues Konsolenprojekt `Fehlersuche` an, lösche den gesamten Inhalt von `Program.cs` und tippe das folgende Programm **genau so** ab (nicht kopieren und nicht vorab korrigieren – schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):
 
   ```csharp
   using System;

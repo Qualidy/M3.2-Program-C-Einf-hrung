@@ -17,6 +17,8 @@ question: |
   Console.WriteLine(alter + 1);
   ```
 
+  Gut zu wissen: Python kann einen Text und eine Zahl **nicht** mit `+` verbinden – das führt dort zu einem Fehler (`TypeError`).
+
   1. Was passiert jeweils – und **wann** fällt das Problem auf?
   2. Welchen Vorteil und welchen Nachteil hat das Verhalten von C#?
 tip: |

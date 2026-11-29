@@ -40,6 +40,8 @@ int falsch = preis;           // Fehler CS0266: geht nicht implizit
 int euro = (int)preis;        // explizit (Cast): 3
 ```
 
+Zwischen `double` und `decimal` wandelt C# **nie** automatisch um – hier brauchst du in beide Richtungen einen Cast, etwa `(decimal)liter * literpreis`. Ein Cast gilt nur für den Wert direkt dahinter; soll eine ganze Rechnung umgewandelt werden, klammerst du sie: `(int)(a + b)`.
+
 !!! warning "Ein Cast schneidet ab – er rundet nicht"
     `(int)3.99` ergibt `3`, nicht `4`. Und passt ein Wert gar nicht in den Zieltyp (z. B. 3 Milliarden in ein `int`), entsteht **ohne Fehlermeldung** ein falsches Ergebnis (Überlauf). Die Verantwortung liegt bei dir.
 
@@ -59,7 +61,7 @@ string text = alter.ToString();          // "42"
 int kaputt = int.Parse("zwölf");         // 💥 FormatException – das Programm bricht ab
 ```
 
-Kann der Text nicht als Zahl gelesen werden, wirft `Parse` eine **Ausnahme** (*Exception*): `FormatException` bei ungültigem oder leerem Text, `OverflowException` bei zu großen Zahlen, `ArgumentNullException` bei `null`.
+Kann der Text nicht als Zahl gelesen werden, wirft `Parse` eine **Ausnahme** (*Exception*): `FormatException` bei ungültigem oder leerem Text (für `int.Parse` ist schon `"17,0"` ungültig), `OverflowException` bei zu großen Zahlen, `ArgumentNullException` bei `null`.
 
 !!! warning "Kultur: Komma oder Punkt?"
     Im **Quellcode** schreibst du `1.82`. Bei **Ein- und Ausgabe** gilt die Spracheinstellung des Betriebssystems: Auf einem deutschen Windows ist das **Komma** das Dezimaltrennzeichen und der Punkt das Tausendertrennzeichen. `double.Parse("3.5")` ergibt dort **35**!
@@ -72,7 +74,7 @@ Teste im Labor nacheinander `3.5`, `3,5`, `1.000` und eine leere Eingabe – jew
 
 ## 5.3 Sicher umwandeln: `TryParse`
 
-Ein Programm, das bei einem Tippfehler abstürzt, ist unbrauchbar. `TryParse` **versucht** die Umwandlung und meldet per `bool`, ob es geklappt hat – ganz ohne Ausnahme. Das Ergebnis landet in der `out`-Variable, die dabei gleich deklariert wird; bei Misserfolg steht dort `0`.
+Ein Programm, das bei einem Tippfehler abstürzt, ist unbrauchbar. `TryParse` **versucht** die Umwandlung und meldet per `bool`, ob es geklappt hat – ganz ohne Ausnahme. Das Ergebnis landet in der `out`-Variable, die dabei gleich deklariert wird; bei Misserfolg steht dort `0`. `Parse` und `TryParse` gibt es für jeden Zahlentyp, z. B. `double.TryParse` und `decimal.Parse`.
 
 Das typische Muster nutzt eine Verzweigung. Das `if` lernst du in **Kapitel 7** genau kennen – lies es hier als „wenn … sonst …":
 
@@ -123,7 +125,7 @@ Die Klasse `Convert` wandelt zwischen fast allen Grundtypen um, z. B. `Convert.T
 
 ## 5.5 `null` und Nullable-Typen
 
-Eine Variable eines **Referenztyps** enthält einen Verweis auf ein Objekt. `null` bedeutet: Sie zeigt auf **gar nichts**. Das ist nicht dasselbe wie der leere Text `""` – wer auf `null` zugreift (z. B. `name.Length`), löst eine **`NullReferenceException`** aus, einen der häufigsten Laufzeitfehler.
+Eine Variable eines **Referenztyps** enthält einen Verweis auf ein Objekt. `null` bedeutet: Sie zeigt auf **gar nichts**. Das ist nicht dasselbe wie der leere Text `""` – wer auf `null` zugreift (z. B. mit `name.Length`, der Anzahl der Zeichen eines Textes), löst eine **`NullReferenceException`** aus, einen der häufigsten Laufzeitfehler.
 
 Deshalb unterscheidet C# `string` („hier steht immer ein Text") und `string?` („hier kann `null` stehen"). Mit einem Fragezeichen dürfen auch Werttypen „keine Angabe" enthalten: `int?`.
 
@@ -135,7 +137,7 @@ Console.WriteLine(spitzname?.Length ?? 0);    // ?. = „nur zugreifen, wenn nic
 int? note = null;                             // noch keine Note vergeben
 Console.WriteLine(note.HasValue);             // False
 note = 2;
-Console.WriteLine(note.Value);                // 2
+Console.WriteLine(note.Value);                // 2 – bei null gäbe es hier eine Ausnahme
 ```
 
 !!! info "Die grüne Wellenlinie bei `Console.ReadLine()`"

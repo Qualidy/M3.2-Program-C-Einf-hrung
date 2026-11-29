@@ -17,7 +17,7 @@ question: |
   ```
 
   1. Was wird ausgegeben? Begründe mit den Begriffen **Werttyp**, **Referenztyp** und **Verweis**.
-  2. Zeichne ein Stack/Heap-Bild für den Zustand nach der letzten Zuweisung.
+  2. Zeichne für den Zustand nach der letzten Zuweisung ein Bild mit allen vier Variablen und dem Heap – so wie im Tracer „Array kopieren" in Abschnitt 4.5.
   3. Ändere den Code so, dass `zweites` ein **eigenes, unabhängiges** Array mit denselben Startwerten ist. Welche Ausgabe entsteht dann?
 tip: |
   Zu 3: Du kennst bereits eine Schreibweise, mit der ein **neues** Array entsteht. Die Werte darfst du einzeln aus `original` übernehmen.
@@ -32,9 +32,9 @@ solution: |
   `int` ist ein **Werttyp**: `kopie = startwert` kopiert den Wert 10. Die spätere Änderung von `kopie` betrifft `startwert` nicht.
   `int[]` ist ein **Referenztyp**: `zweites = original` kopiert nur den **Verweis**. Beide Variablen zeigen auf dasselbe Array, deshalb ist die Änderung über `zweites` auch über `original` sichtbar.
 
-  **2. Stack/Heap-Bild:**
+  **2. Bild mit Variablen und Heap:**
 
-  | Stack | | Heap |
+  | Variable | | Heap |
   |---|---|---|
   | `startwert` = 10 | | |
   | `kopie` = 20 | | |

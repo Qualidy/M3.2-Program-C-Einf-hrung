@@ -89,7 +89,7 @@ etappen:
 
       **Fertig, wenn:** deine von Hand berechneten Werte mit der Konsolenausgabe übereinstimmen.
     tip: |
-      Konstanten beginnen mit einem Großbuchstaben und brauchen ihren Wert direkt bei der Deklaration. `decimal` und `int` darfst du miteinander multiplizieren – das Ergebnis ist `decimal`.
+      Konstanten beginnen mit einem Großbuchstaben und brauchen ihren Wert direkt bei der Deklaration. `decimal` und `int` darfst du miteinander multiplizieren – das Ergebnis ist `decimal` (Abschnitt 4.3).
     solution: |
       Neu am Anfang von `Main`:
 
@@ -170,7 +170,7 @@ etappen:
 
       2. Schreibe deine Vorhersage der vier Ausgabezeilen auf und zeichne für die beiden Arrays ein Bild mit Variablen und Heap – so wie im Baustein „Array kopieren" in Abschnitt 4.5.
       3. Starte das Programm und vergleiche.
-      4. Setze einen Haltepunkt (++f9++) auf die Zeile `int nummerNeu = …`, starte mit ++f5++ und gehe mit ++f10++ Zeile für Zeile weiter. Beobachte im Fenster **Lokal**, was sich bei `sicherung[0] = 99;` ändert.
+      4. Sieh dem Programm bei der Arbeit zu: Klicke in die Zeile `int nummerNeu = …` und drücke ++f9++ – der rote Punkt am Rand ist ein **Haltepunkt**. Starte mit ++f5++; das Programm hält an dieser Zeile an. Mit ++f10++ führst du jeweils **eine** Zeile aus. Unten im Fenster **Lokal** siehst du alle Variablen mit ihren aktuellen Werten (falls es fehlt: Menü *Debuggen → Fenster → Lokal*); Arrays klappst du mit dem kleinen Pfeil auf. Beobachte, was sich bei `sicherung[0] = 99;` ändert. Mit ++shift+f5++ beendest du den Durchlauf, ein weiteres ++f9++ entfernt den Haltepunkt.
       5. Berechne mit `teilnahmenProMonat[1]` und `teilnahmenProMonat[2]` die Summe der Monate zwei und drei und gib sie aus.
 
       **Fertig, wenn:** du in einem Satz erklären kannst, warum sich `mitgliedsnummer` nicht geändert hat, `teilnahmenProMonat[0]` aber schon.
@@ -255,15 +255,15 @@ etappen:
     dauer: 15 min
     bonus: true
     question: |
-      1. Ersetze bei allen lokalen Variablen den ausgeschriebenen Typ durch `var`.
+      1. Ersetze bei allen lokalen Variablen den ausgeschriebenen Typ durch `var`. Ausnahme: Die Array-Zeile mit `{ 12, 15, 10 }` behält ihren Typ `int[]` – bei dieser Kurzschreibweise lässt der Compiler `var` nicht zu.
       2. Fahre mit der Maus über jedes `var`: Welchen Typ hat der Compiler abgeleitet?
       3. Entferne jetzt bei `var monatsbeitrag = 12.50m;` das `m`. An welcher Stelle meldet der Compiler jetzt einen Fehler – und warum ist das tückisch?
       4. Versuche, auch die Konstanten mit `var` zu schreiben. Was meldet der Compiler?
 
       **Fertig, wenn:** du erklären kannst, warum `var` bei Geldbeträgen besondere Aufmerksamkeit braucht.
     solution: |
-      Der Compiler leitet genau die Typen ab, die du vorher ausgeschrieben hattest – `var` ändert am Typ nichts. Einzige Ausnahme: `int[] teilnahmenProMonat = { 12, 15, 10 };` muss den ausgeschriebenen Typ behalten – `var` mit der Kurzschreibweise `{ … }` ist ein Compilerfehler (CS0820).
+      Der Compiler leitet genau die Typen ab, die du vorher ausgeschrieben hattest – `var` ändert am Typ nichts. Die Zeile `int[] teilnahmenProMonat = { 12, 15, 10 };` behält den ausgeschriebenen Typ – `var` mit der Kurzschreibweise `{ … }` ist ein Compilerfehler (CS0820).
 
-      Zu 3: Ohne `m` ist `12.50` ein `double`-Literal, also wird `monatsbeitrag` still zu `double` – und `jahresbeitrag` gleich mit. In diesen Zeilen gibt es keinen Fehler mehr, der dich warnt. Erst weiter unten bei `jahresbeitrag + Aufnahmegebuehr` meldet der Compiler einen Fehler, weil `double` und `decimal` nicht gemischt werden dürfen. Mit ausgeschriebenem Typ fällt der Fehler direkt dort auf, wo er entsteht.
+      Zu 3: Ohne `m` ist `12.50` ein `double`-Literal, also wird `monatsbeitrag` still zu `double` – und `jahresbeitrag` gleich mit. In diesen Zeilen gibt es keinen Fehler mehr, der dich warnt. Erst weiter unten bei `jahresbeitrag + Aufnahmegebuehr` meldet der Compiler einen Fehler, weil `double` und `decimal` nicht gemischt werden dürfen (Abschnitt 4.3). Mit ausgeschriebenem Typ fällt der Fehler direkt dort auf, wo er entsteht.
 
       Zu 4: `const var …` ist nicht erlaubt – bei Konstanten muss der Typ ausgeschrieben werden.

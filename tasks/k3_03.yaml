@@ -16,7 +16,7 @@ question: |
   3. Entferne **überflüssige** Kommentare und ergänze **einen hilfreichen**.
   4. Im Programm steckt ein **Logikfehler in der Ausgabe**. Finde und behebe ihn.
 tip: |
-  Namensräume schreibt man in PascalCase, lokale Variablen in camelCase. Lies den Ausgabetext genau: Stimmt das Wort mit der Rechnung überein?
+  Die Schreibweisen stehen in Abschnitt 3.5: Namensräume in PascalCase, lokale Variablen in camelCase. Lies den Ausgabetext genau: Stimmt das Wort mit der Rechnung überein?
 solution: |
   ```csharp
   using System;

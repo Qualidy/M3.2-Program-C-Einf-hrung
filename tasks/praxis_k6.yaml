@@ -77,7 +77,7 @@ etappen:
       2. Lies **Preis** und **eingeworfenen Betrag** in Cent ein und wandle beide in `int` um.
       3. Berechne das Wechselgeld in Cent.
       4. Gib es in Euro und Cent aus, z. B. `Wechselgeld: 3 Euro 85 Cent`. Verwende dafür `/` und `%`.
-      5. Schreibe die Ausgabe als **eine** `WriteLine`-Zeile mit `+`. Erkläre deinem Gegenüber (oder schriftlich), warum hier keine Klammern nötig sind – nutze die Prioritätentabelle aus Abschnitt 6.4.
+      5. Schreibe die Ausgabe als **eine** `WriteLine`-Zeile mit `+`. Notiere in ein bis zwei Sätzen, warum hier keine Klammern nötig sind – nutze die Prioritätentabelle aus Abschnitt 6.4.
       6. Prüfe mit den Testfällen 1 bis 5 die Zeile „Wechselgeld".
 
       **Fertig, wenn:** die Wechselgeld-Zeile für alle fünf Testfälle stimmt.
@@ -218,7 +218,7 @@ etappen:
     dauer: 35 min
     question: |
       1. **Grenzfall (10 min):** Führe Testfall 6 durch (Preis 200, eingeworfen 150). Notiere die komplette Ausgabe. Welche Zeilen sind fachlich unsinnig – und welches Lämpchen zeigt trotzdem zuverlässig an, dass etwas nicht stimmt?
-      2. Erkläre mit den Regeln für `/` und `%`, wie die negative Münzanzahl zustande kommt.
+      2. Erkläre mit den Regeln für `/` und `%` bei negativen Zahlen (Abschnitt 6.1), wie die negative Münzanzahl zustande kommt.
       3. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, prüfe ihn anhand der Checkliste und behebe, was dir auffällt:
          - Wird ausschließlich mit ganzen Zahlen gerechnet?
          - Stimmen in jedem Münzblock **beide** Zahlen überein (z. B. `/ 50` und `%= 50`)?
@@ -263,7 +263,7 @@ etappen:
     question: |
       Kundinnen denken in Euro, nicht in Cent.
 
-      1. Ändere die Eingabe so, dass Preis und eingeworfener Betrag als Kommazahl in Euro eingegeben werden (z. B. `1,15`). Lies sie als `decimal` ein und rechne sie in Cent um – der Rest des Programms bleibt unverändert.
+      1. Ändere die Eingabe so, dass Preis und eingeworfener Betrag als Kommazahl in Euro eingegeben werden (z. B. `1,15`). Lies sie als `decimal` ein (`decimal.Parse`, siehe Kapitel 5) und rechne sie in Cent um: mit 100 multiplizieren und das Ergebnis mit einem Cast in `int` umwandeln. Der Rest des Programms bleibt unverändert.
       2. Teste mit `1,15` und `5`.
       3. Experiment: Lies den Preis testweise als `double` ein und gib `(int)(preisEuro * 100)` aus. Was kommt bei `1,15` heraus?
       4. Erkläre das Ergebnis mit Abschnitt 4.3.
@@ -272,13 +272,15 @@ etappen:
     solution: |
       ```csharp
       Console.Write("Preis in Euro (z. B. 1,15): ");
-      decimal preisEuro = Convert.ToDecimal(Console.ReadLine());
+      decimal preisEuro = decimal.Parse(Console.ReadLine());
       int preis = (int)(preisEuro * 100);
 
       Console.Write("Eingeworfen in Euro: ");
-      decimal eingeworfenEuro = Convert.ToDecimal(Console.ReadLine());
+      decimal eingeworfenEuro = decimal.Parse(Console.ReadLine());
       int eingeworfen = (int)(eingeworfenEuro * 100);
       ```
+
+      Die grüne Wellenlinie bei `Parse(Console.ReadLine())` ist die Warnung aus Abschnitt 5.5; mit `Console.ReadLine() ?? ""` verschwindet sie.
 
       Zu 3 und 4: Mit `double` ergibt `1,15 * 100` intern `114,99999999999999` – der Cast schneidet ab, heraus kommt **114** statt 115. `double` kann viele Dezimalbrüche nicht exakt darstellen; `decimal` rechnet dezimal und liefert genau `115,00`. Deshalb gehört Geld in `decimal` – oder gleich in ganze Cent.
 

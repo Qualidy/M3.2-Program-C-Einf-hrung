@@ -3,7 +3,7 @@ difficulty: 2
 question: |
   Schreibe ein Programm, das eine Temperatur in **Grad Celsius** einliest und in **Fahrenheit** umrechnet.
 
-  Formel: `Fahrenheit = Celsius * 9 / 5 + 32`
+  Formel: `Fahrenheit = Celsius * 9 / 5 + 32` – übernimm sie genau in dieser Reihenfolge.
 
   Anforderungen:
 
@@ -13,7 +13,7 @@ question: |
 
   Teste mit: `0`, `100`, `21,5`, `-40`, `warm` und einer leeren Eingabe.
 tip: |
-  `double.TryParse` funktioniert genauso wie `int.TryParse`. Das `if … else` darfst du aus Abschnitt 5.3 übernehmen.
+  `double.TryParse` funktioniert genauso wie `int.TryParse`. Das `if … else` darfst du aus Abschnitt 5.3 übernehmen – die Rechnung und die Ausgabe gehören in den „hat geklappt"-Block. Gegen die Warnung hilft `string?` wie im Beispiel dort.
 solution: |
   ```csharp
   namespace Temperaturumrechner

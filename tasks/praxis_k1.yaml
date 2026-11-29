@@ -11,12 +11,12 @@ etappen:
       Erstelle zwei Steckbriefe: einen für **C#** und einen für eine zweite Sprache deiner Wahl aus dieser Liste: Python, JavaScript, Java, C, PowerShell.
 
       1. Lege für jede Sprache eine Tabelle mit diesen Zeilen an: **Erscheinungsjahr**, **entwickelt von**, **typische Einsatzgebiete** (mindestens drei), **kompiliert oder interpretiert**, **statisch oder dynamisch typisiert**, **unterstützte Paradigmen**, **ein bekanntes Produkt, das damit entwickelt wurde**.
-      2. Recherchiere die Angaben im Netz. Notiere zu jeder Angabe, **woher** sie stammt (Link).
+      2. Die Angaben zu C# stehen fast alle in diesem Kapitel (Abschnitte 1.2 bis 1.5). Den Rest und die zweite Sprache recherchierst du im Netz: Als Quellen genügen der **Wikipedia-Artikel** der Sprache und ihre **offizielle Webseite bzw. Dokumentation**. Suchbegriffe: „<Sprache> Programmiersprache", „<Sprache> Typisierung", „<Sprache> Paradigmen", „mit <Sprache> entwickelt". Notiere zu jeder Angabe, **woher** sie stammt (Link oder Abschnitt im Wiki).
       3. Markiere zwei Angaben, bei denen du unterschiedliche oder unklare Aussagen gefunden hast.
 
       **Fertig, wenn:** beide Steckbriefe vollständig sind und jede Zeile eine Quelle hat.
     tip: |
-      Die offizielle Dokumentation der Sprache und der jeweilige Wikipedia-Artikel reichen als Quellen. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Abschnitt 1.3).
+      In Wikipedia-Artikeln stehen Erscheinungsjahr, Entwickler, Typisierung und Paradigmen meist gesammelt im Infokasten rechts oben. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Abschnitt 1.3).
     solution: |
       Mustersteckbrief C#:
 
@@ -28,8 +28,17 @@ etappen:
       | Kompiliert / interpretiert | kompiliert: Quellcode → IL → Maschinencode (JIT) |
       | Typisierung | statisch |
       | Paradigmen | imperativ, objektorientiert, funktional |
+      | Bekanntes Produkt | viele Unity-Spiele, die Webseite Stack Overflow |
 
-      Zum Vergleich Python: erschienen 1991, entwickelt von Guido van Rossum, Einsatz in Datenanalyse, KI und Automatisierung, wird interpretiert (intern über Bytecode), dynamisch typisiert, ebenfalls mehrere Paradigmen.
+      Kurzfassung für die zweite Sprache:
+
+      | Sprache | Jahr | Entwickelt von | Einsatzgebiete | Übersetzung | Typisierung | Paradigmen | Bekanntes Produkt |
+      |---|---|---|---|---|---|---|---|
+      | Python | 1991 | Guido van Rossum | Datenanalyse, KI, Automatisierung | interpretiert (intern über Bytecode) | dynamisch | imperativ, objektorientiert, funktional | Backend von Instagram |
+      | JavaScript | 1995 | Brendan Eich (Netscape) | Webseiten im Browser, Web-Server (Node.js), Apps | interpretiert, in modernen Browsern mit JIT | dynamisch | imperativ, objektorientiert, funktional | Weboberflächen wie Google Maps |
+      | Java | 1995 | Sun Microsystems (heute Oracle) | Unternehmenssoftware, Web-Backends, Android-Apps | kompiliert zu Bytecode, der in der JVM läuft – ähnlich wie C# | statisch | objektorientiert, imperativ, funktional | Minecraft (Java Edition) |
+      | C | 1972 | Dennis Ritchie (Bell Labs) | Betriebssysteme, Treiber, Embedded | kompiliert direkt zu Maschinencode | statisch | imperativ / prozedural | Linux-Kernel |
+      | PowerShell | 2006 | Microsoft | Systemadministration, Automatisierung, Cloud-Verwaltung | interpretiert | dynamisch | imperativ, objektorientiert | Verwaltungsskripte für Windows-Netzwerke |
 
       Bewertungskriterien: alle Zeilen ausgefüllt, Quellen angegeben, mindestens drei unterschiedliche Einsatzgebiete, Mischformen bei der Übersetzung erkannt.
   - title: Fremden Code lesen und vergleichen
@@ -59,6 +68,8 @@ etappen:
       print("Summe: " + str(summe))
       ```
 
+      Lesehilfe: `*` bedeutet „mal", `>` „größer als". `str(…)` wandelt in Python eine Zahl in Text um; die Zeile unter `if` wird nur ausgeführt, wenn die Bedingung stimmt.
+
       1. Beschreibe in zwei Sätzen, **was** das Programm tut, und notiere die **Ausgabe**.
       2. Finde mindestens **fünf Unterschiede** in der Schreibweise und trage sie in eine Tabelle ein (Spalten: Merkmal, C#, Python).
       3. Gedankenexperiment: In beiden Programmen wird die erste Zeile so geändert, dass `preis` den Text `"vier"` statt der Zahl `4` bekommt. Was passiert jeweils – und **wann** fällt das Problem auf?
@@ -84,7 +95,7 @@ etappen:
       | Kommentar | `//` | `#` |
       | Zahl an Text hängen | geht direkt mit `+` | braucht `str(…)` |
 
-      **Gedankenexperiment:** In C# meldet der **Compiler** schon beim Build einen Fehler – ein Text passt nicht in eine `int`-Variable; das Programm startet gar nicht. In Python startet das Programm: `"vier" * 3` ergibt sogar den Text `vierviervier`. Erst beim Vergleich `summe > 10` bricht es **zur Laufzeit** mit einem `TypeError` ab.
+      **Gedankenexperiment:** In C# meldet der **Compiler** schon beim Build einen Fehler – ein Text passt nicht in eine `int`-Variable; das Programm startet gar nicht. In Python startet das Programm und bricht erst **zur Laufzeit** ab, sobald mit dem Text wie mit einer Zahl gearbeitet wird. (Für Neugierige, das musstest du nicht wissen: `"vier" * 3` ergibt in Python sogar den Text `vierviervier`; der Abbruch mit `TypeError` kommt erst beim Vergleich `summe > 10`.)
   - title: Den Weg des Codes erklären
     dauer: 25 min
     question: |
@@ -155,7 +166,7 @@ etappen:
       Prüfe dein Dokument anhand dieser Checkliste:
 
       - Die Steckbriefe aus Etappe 1 sind vollständig.
-      - Der Codevergleich aus Etappe 2 nennt Unterschiede **und** Gemeinsamkeiten.
+      - Der Codevergleich aus Etappe 2 enthält die Ausgabe, mindestens fünf Unterschiede und die Antwort zum Gedankenexperiment.
       - Das Schaubild aus Etappe 3 kommt ohne unerklärte Fachbegriffe aus.
       - Jede der drei Empfehlungen nennt Sprache, zwei Kriterien, eine verworfene Alternative und eine Rückfrage.
 
@@ -172,7 +183,7 @@ etappen:
     question: |
       **Kunde D – Start-up:** möchte ein Spiel für PC und Konsole entwickeln und sucht dafür eine Engine samt Sprache.
 
-      1. Recherchiere zwei verbreitete Spiele-Engines und die Sprachen, mit denen man in ihnen programmiert.
+      1. Recherchiere zwei verbreitete Spiele-Engines und die Sprachen, mit denen man in ihnen programmiert. Eine Engine kennst du aus Abschnitt 1.4 (Unity). Suchbegriffe: „Spiele-Engine Vergleich", „Unity Programmiersprache", „Unreal Engine Programmiersprache"; als Quellen genügen die Webseiten der Hersteller und die Wikipedia-Artikel der Engines.
       2. Gib eine Empfehlung ab – nach demselben Muster wie in Etappe 4.
 
       **Fertig, wenn:** Empfehlung, Alternative und Rückfrage für Kunde D im Dokument stehen.

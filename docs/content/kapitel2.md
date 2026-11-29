@@ -100,7 +100,7 @@ Wir planen ein Programm, das Länge und Breite eines Rechtecks abfragt und die F
     | 3 | 0 | 250 | `Fläche: 0 cm²` | Grenzfall: eine Seite ist 0 |
     | 4 | abc | – | *im Pseudocode nicht geregelt* | Fehleingabe |
 
-Neu in C# sind nur Details: ein **Datentyp** (`int` für ganze Zahlen), `=` statt Pfeil, Klammern und das **Semikolon** am Zeilenende. Die Testfälle entstehen schon **vor** dem Programmieren: typische Eingaben, Grenzfälle, Fehleingaben. Testfall 4 zeigt den Wert des Vorgehens – der Pseudocode regelt nicht, was bei Text statt Zahl passiert. Solche Lücken findest du auf dem Papier, nicht erst beim Kunden.
+Neu in C# sind nur Details: ein **Datentyp** (`int` für ganze Zahlen), `=` statt Pfeil, Klammern und das **Semikolon** am Zeilenende. Gerechnet wird in beiden Fassungen mit `+`, `-`, `*` (mal) und `/` (geteilt); es gilt Punkt vor Strich, und runde Klammern wirken wie in der Mathematik: `2 * (laenge + breite)`. Die Testfälle entstehen schon **vor** dem Programmieren: typische Eingaben, Grenzfälle, Fehleingaben. Testfall 4 zeigt den Wert des Vorgehens – der Pseudocode regelt nicht, was bei Text statt Zahl passiert. Solche Lücken findest du auf dem Papier, nicht erst beim Kunden.
 
 {{ widget("k2", "pseudo_zu_csharp") }}
 
@@ -127,7 +127,7 @@ Der Code muss übersetzt werden, bevor er läuft: ++ctrl+shift+b++ **erstellt** 
 
 ## 2.4 Ausgaben in der Konsole
 
-Die **Konsole** ist das Textfenster, in dem unser Programm läuft. `Console.WriteLine("Text");` gibt Text aus und springt **in die nächste Zeile**. `Console.Write("Text");` bleibt **in derselben Zeile** – praktisch für eine Frage, hinter der direkt getippt werden soll.
+Die **Konsole** ist das Textfenster, in dem unser Programm läuft. `Console.WriteLine("Text");` gibt Text aus und springt **in die nächste Zeile**. `Console.Write("Text");` bleibt **in derselben Zeile** – praktisch für eine Frage, hinter der direkt getippt werden soll. `Console.WriteLine();` ganz ohne Text gibt eine **Leerzeile** aus.
 
 Variablen baust du am lesbarsten per **String-Interpolation** in eine Ausgabe ein: Vor dem Anführungszeichen steht ein `$`, und alles in geschweiften Klammern wird durch den Wert der Variable ersetzt.
 
@@ -145,16 +145,18 @@ Ohne das `$` würde `{name}` wörtlich ausgegeben. Die ältere Alternative ist d
 
 ## 2.5 Eingaben von der Tastatur
 
-`Console.ReadLine()` hält das Programm an, bis der Benutzer etwas tippt und ++enter++ drückt. Das Ergebnis ist **immer Text** (`string`) – auch wenn `42` getippt wurde. Zum Rechnen wandelst du den Text mit `int.Parse(…)` in eine ganze Zahl um:
+`Console.ReadLine()` hält das Programm an, bis der Benutzer etwas tippt und ++enter++ drückt. Das Ergebnis ist **immer Text** (`string`) – auch wenn `42` getippt wurde. Einen Text speicherst du direkt in einer `string`-Variable; zum Rechnen wandelst du ihn mit `int.Parse(…)` in eine ganze Zahl um:
 
 ```csharp
+Console.Write("Wie heißt du? ");
+string name = Console.ReadLine();
 Console.Write("Wie alt bist du? ");
 int alter = int.Parse(Console.ReadLine());
-Console.WriteLine($"Nächstes Jahr bist du {alter + 1}.");
+Console.WriteLine($"{name}, nächstes Jahr bist du {alter + 1}.");
 ```
 
 !!! warning "Grüne Wellenlinie unter ReadLine"
-    Visual Studio unterstreicht `Console.ReadLine()` hier grün. Das ist eine **Warnung**, kein Fehler – dein Programm läuft. Was dahintersteckt und was bei einer Eingabe wie `abc` passiert, klären wir in **Kapitel 5**.
+    Visual Studio unterstreicht `Console.ReadLine()` hier grün. Das ist eine **Warnung**, kein Fehler – dein Programm läuft. Tippt jemand bei `int.Parse` etwas wie `abc` ein, bricht das Programm ab; in der Konsole steht dann eine Meldung mit `System.FormatException`. Was hinter beidem steckt und wie du den Abbruch verhinderst, klären wir in **Kapitel 5**.
 
 {{ widget("k2", "eingabe_trace") }}
 

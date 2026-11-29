@@ -4,7 +4,7 @@ question: |
   Schreibe ein Konsolenprogramm mit drei `for`-Schleifen:
 
   1. Gib die Zahlen von **1 bis 10** aus – jede in einer eigenen Zeile.
-  2. Gib die Zahlen von **10 bis 1** rückwärts in **einer** Zeile aus, getrennt durch Leerzeichen.
+  2. Gib die Zahlen von **10 bis 1** rückwärts in **einer** Zeile aus, getrennt durch Leerzeichen. Schließe die Zeile danach mit `Console.WriteLine();` ab – ohne Text in den Klammern gibt das nur den Zeilenumbruch aus.
   3. Gib alle **geraden** Zahlen von 2 bis 20 aus.
 
   Prüfe vor dem Start im Kopf: Was ist jeweils der erste, was der letzte ausgegebene Wert?

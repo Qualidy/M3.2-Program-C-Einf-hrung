@@ -27,7 +27,7 @@ etappen:
     question: |
       Noch kein Visual Studio – erst der Plan.
 
-      1. Schreibe **Pseudocode** für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis `0`.
+      1. Schreibe **Pseudocode** für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis `0`. Schleifen notierst du im Pseudocode als `SOLANGE bedingung … ENDE SOLANGE` (Prüfung am Anfang) oder `WIEDERHOLE … SOLANGE bedingung` (Prüfung am Ende), eine Auswahl aus festen Werten als `FALLS wahl` mit einer Zeile je Wert.
       2. Lege für jede der folgenden Stellen die **Schleifenart** fest und begründe sie in einem Satz: (a) Menü wiederholen, (b) Eingabe so lange erfragen, bis sie gültig ist, (c) Einmaleins-Reihe, (d) Summe, (e) Countdown.
       3. Lege eine **Testfalltabelle** mit den Spalten **Nr. · Eingaben · Erwartetes Ergebnis · Art · Tatsächlich · OK?** an und trage mindestens **8 Testfälle** ein: Normalfälle, Grenzwerte (1, 10, 20) und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.
 
@@ -70,14 +70,14 @@ etappen:
     question: |
       Jetzt in Visual Studio: neues Konsolenprojekt `Werkzeugkasten`.
 
-      1. Gib das Menü in einer `do-while`-Schleife aus und lies die Wahl mit `int.TryParse` ein. Ist die Eingabe keine Zahl, setze `wahl` auf `-1`.
+      1. Gib das Menü in einer `do-while`-Schleife aus und lies die Wahl mit `int.TryParse` ein. Ist die Eingabe keine Zahl, setze `wahl` auf `-1` – `TryParse` hinterlässt bei Misserfolg eine `0`, und die würde das Programm beenden. Deklariere `wahl` **vor** dem `do`, damit die Bedingung am Ende die Variable kennt (Abschnitt 8.1).
       2. Verzweige mit `switch`: Die Fälle 1, 2 und 3 geben vorerst nur einen Platzhalter aus (z. B. `Einmaleins – kommt noch.`), Fall 0 verabschiedet sich, `default` meldet eine ungültige Auswahl.
       3. Die Schleife läuft, **solange** `wahl` nicht 0 ist.
       4. Teste: `1`, `9`, `x`, `0`.
 
       **Fertig, wenn:** das Menü nach jeder Eingabe wieder erscheint und nur `0` das Programm beendet.
     tip: |
-      Deklariere `wahl` **vor** dem `do` – sonst kennt die Bedingung hinter `while` die Variable nicht. Achtung beim Abschluss: Nach `while (wahl != 0)` steht bei `do-while` ein Semikolon.
+      Das Gerüst: `int wahl;` – dann `do { Menü ausgeben, einlesen, switch } while (wahl != 0);`. Achtung beim Abschluss: Nach `while (wahl != 0)` steht bei `do-while` ein Semikolon.
     solution: |
       ```csharp
       namespace Werkzeugkasten
@@ -130,7 +130,7 @@ etappen:
     question: |
       Der erste Platzhalter wird durch echten Code ersetzt.
 
-      1. Frage in `case 1` nach der Reihe (1 bis 10). Sichere die Eingabe mit dem Muster aus Abschnitt 8.1 ab: `do-while` mit `TryParse` – und erweitere die Bedingung um den **erlaubten Bereich**.
+      1. Frage in `case 1` nach der Reihe (1 bis 10). Sichere die Eingabe mit dem Muster aus Abschnitt 8.1 ab: `do-while` mit `TryParse` – und erweitere die Prüfung mit `&&` um den **erlaubten Bereich**, wie dort unter dem Beispiel gezeigt.
       2. Gib bei ungültiger Eingabe einen Hinweis aus und frage erneut.
       3. Gib die Reihe mit einer `for`-Schleife aus: `1 x 7 = 7` bis `10 x 7 = 70`.
       4. Führe die Testfälle 1 bis 3 aus deiner Tabelle durch.
@@ -168,12 +168,12 @@ etappen:
 
       1. **Summe:** Frage nach `n` (mindestens 1) und berechne `1 + 2 + … + n` mit einer Schleife. Ausgabe: `Die Summe von 1 bis 100 ist 5050.`
       2. **Countdown:** Frage nach dem Startwert (1 bis 20), zähle bis 1 herunter und gib danach `Los!` aus.
-      3. Sichere **beide** Eingaben genauso ab wie in Etappe 3.
+      3. Sichere **beide** Eingaben genauso ab wie in Etappe 3. Wichtig: Alle `case`-Blöcke eines `switch` teilen sich einen Gültigkeitsbereich – Variablen, die du in verschiedenen `case`-Blöcken anlegst, brauchen deshalb unterschiedliche Namen (z. B. `reihe`, `n`, `start`).
       4. Probiere alle Menüpunkte nacheinander in **einem** Programmlauf aus.
 
       **Fertig, wenn:** die Summe bis 100 den Wert 5050 ergibt und der Countdown ab 3 die Zeilen `3`, `2`, `1`, `Los!` ausgibt.
     tip: |
-      Die Summenvariable muss **vor** der Schleife mit 0 starten. Variablen, die du in verschiedenen `case`-Blöcken anlegst, brauchen unterschiedliche Namen (`reihe`, `n`, `start`) – alle Blöcke eines `switch` teilen sich einen Gültigkeitsbereich.
+      Die Summenvariable muss **vor** der Schleife mit 0 starten. Meldet der Compiler, eine Variable sei „bereits definiert", hast du denselben Namen in zwei `case`-Blöcken verwendet.
     solution: |
       Vollständiges Programm:
 
@@ -333,7 +333,7 @@ etappen:
 
       1. Ergänze im Menü die Zeile `4 - Teiler einer Zahl anzeigen` und passe den Hinweis im `default`-Zweig an.
       2. Frage abgesichert nach einer Zahl von 1 bis 100.
-      3. Gib alle Teiler in **einer Zeile** aus und darunter ihre Anzahl. Verwende in der Schleife `continue`, um Nicht-Teiler zu überspringen.
+      3. Gib alle Teiler in **einer Zeile** aus und darunter ihre Anzahl. Verwende in der Schleife `continue`, um Nicht-Teiler zu überspringen. Die Zeile mit den Teilern schließt du mit `Console.WriteLine();` ab – ohne Text gibt das nur den Zeilenumbruch aus.
 
       **Fertig, wenn:** für die Zahl 12 die Zeile `1 2 3 4 6 12` und danach `Anzahl der Teiler: 6` erscheint.
     tip: |
@@ -373,11 +373,12 @@ etappen:
     dauer: 20 min
     bonus: true
     question: |
-      Eine Schleife **in** einer Schleife: Gib das komplette kleine Einmaleins als Tabelle mit 10 Zeilen und 10 Spalten aus.
+      Eine Schleife **in** einer Schleife (verschachtelte Schleifen, Abschnitt 8.2): Gib das komplette kleine Einmaleins als Tabelle mit 10 Zeilen und 10 Spalten aus.
 
       1. Ergänze den Menüpunkt `5 - Einmaleins-Tabelle`.
-      2. Die äußere Schleife läuft über die Zeilen, die innere über die Spalten. Trenne die Werte mit einem Tabulator (`"\t"`).
-      3. Nach jeder Zeile folgt ein Zeilenumbruch.
+      2. Die äußere Schleife läuft über die Zeilen, die innere über die Spalten; in jeder Zelle steht das Produkt aus Zeilen- und Spaltennummer.
+      3. Trenne die Werte mit einem Tabulator: Der Text `"\t"` steht für das Tabulator-Zeichen, das die nächste Ausgabe an die nächste Spaltenposition rückt. Du hängst ihn wie jeden anderen Text an, z. B. `Console.Write(wert + "\t");`.
+      4. Nach jeder Tabellenzeile folgt ein Zeilenumbruch (`Console.WriteLine();`).
 
       **Fertig, wenn:** die erste Zeile mit `1` beginnt und mit `10` endet und die letzte Zeile mit `100` endet.
     tip: |

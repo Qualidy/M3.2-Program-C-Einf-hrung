@@ -23,4 +23,4 @@ solution: |
   | `string x = "17,0";` | Compilerfehler | `FormatException` | `false`, n = 0 | `FormatException` |
   | `string? x = null;` | Compilerfehler | `ArgumentNullException` | `false`, n = 0 | `0` |
 
-  **Empfehlung:** Zwischen Zahlentypen verwendet man den Cast, wenn Abschneiden gewünscht ist, und `Convert` (oder `Math.Round`), wenn gerundet werden soll. Text aus Benutzereingaben wandelt man immer mit `TryParse` um; `Parse` und `Convert` nur dann, wenn der Text garantiert gültig ist.
+  **Empfehlung:** Zwischen Zahlentypen verwendet man den Cast, wenn Abschneiden gewünscht ist, und `Convert`, wenn gerundet werden soll. Text aus Benutzereingaben wandelt man immer mit `TryParse` um; `Parse` und `Convert` nur dann, wenn der Text garantiert gültig ist.

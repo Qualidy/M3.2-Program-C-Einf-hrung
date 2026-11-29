@@ -79,6 +79,8 @@ decimal b = 0.1m + 0.2m;
 Console.WriteLine(b);        // 0,3
 ```
 
+Beim Rechnen mit `+`, `-`, `*` und `/` darfst du ein `int` mit einem `double` oder einem `decimal` mischen – das Ergebnis hat dann den Kommatyp: `4.99m * 3` ist ein `decimal`. Nur `double` und `decimal` lassen sich **nicht** direkt miteinander verrechnen; das meldet der Compiler als Fehler.
+
 **Nicht alles aus Ziffern ist eine Zahl.** Mit einer Postleitzahl wie `01067` oder einer Telefonnummer rechnest du nie, und führende Nullen müssen erhalten bleiben – solche Werte gehören in einen `string`.
 
 !!! info "Faustregel"
@@ -117,7 +119,7 @@ C# speichert Werte auf **zwei Arten** – den Unterschied merkst du beim Kopiere
 | `b = a` kopiert … | den **Wert** – zwei unabhängige Werte | den **Verweis** – beide zeigen auf **dasselbe** Objekt |
 | Beispiele | `int`, `long`, `double`, `decimal`, `bool`, `char` | `string`, Arrays (`int[]`), später Objekte |
 
-Der einfachste Referenztyp ist ein **Array**, eine Liste mehrerer Werte desselben Typs: `int[] zahlen = { 1, 2, 3 };`. Auf einzelne Elemente greifst du per Index zu – er beginnt bei **0**: `zahlen[0]` ist die `1`. Mehr zu Arrays folgt in Kapitel 8.
+Der einfachste Referenztyp ist ein **Array**, eine Liste mehrerer Werte desselben Typs: `int[] zahlen = { 1, 2, 3 };`. Auf einzelne Elemente greifst du per Index zu – er beginnt bei **0**: `zahlen[0]` ist die `1`, und `zahlen[0] = 99;` überschreibt sie. Mehr zu Arrays folgt in Kapitel 8.
 
 !!! warning "Die häufigste Überraschung"
     `int[] b = a;` erzeugt **kein zweites Array**. Es gibt weiterhin nur eines – mit zwei Namen. `string` ist ebenfalls ein Referenztyp, aber **unveränderlich**: Jede „Änderung" erzeugt einen neuen String, deshalb verhält er sich beim Kopieren unauffällig.

@@ -27,7 +27,7 @@
 
 ## 3.1 Vom Projekt zum Grundgerüst
 
-Beim Anlegen eines Projekts entstehen mehrere Dateien: Die **Projektmappe** (`.sln`) fasst zusammengehörige Projekte zusammen. Das **Projekt** (`.csproj`) ist die Bauanleitung für ein Programm. Der **Quellcode** steht in `.cs`-Dateien wie `Program.cs`. Beim Build entsteht daraus die **Assembly** – eine `.dll`- bzw. `.exe`-Datei mit dem IL-Code im Ordner `bin`.
+Beim Anlegen eines Projekts entstehen mehrere Dateien: Die **Projektmappe** (`.sln`, in neueren Versionen `.slnx`) fasst zusammengehörige Projekte zusammen. Das **Projekt** (`.csproj`) ist die Bauanleitung für ein Programm. Der **Quellcode** steht in `.cs`-Dateien wie `Program.cs`. Beim Build entsteht daraus die **Assembly** – eine `.dll`- bzw. `.exe`-Datei mit dem IL-Code im Ordner `bin`.
 
 Der Quellcode selbst ist wie eine Matrjoschka aufgebaut:
 
@@ -104,16 +104,18 @@ Leerzeichen, Zeilenumbrüche und **Einrückungen** sind dem Compiler dagegen ega
 
 Es gibt drei Fehlerarten: **Compilerfehler** fallen beim Build auf, das Programm startet gar nicht. **Laufzeitfehler** lassen das laufende Programm abstürzen, etwa wenn `int.Parse` die Eingabe `abc` bekommt. **Logikfehler** meldet niemand – das Programm läuft, rechnet aber falsch. Sie findest du nur durch Testen.
 
-Bei Compilerfehlern hilft die **Fehlerliste**: Sie nennt Code, Beschreibung, Datei und Zeile. Die häufigsten Codes:
+Bei Compilerfehlern hilft die **Fehlerliste** (falls nicht sichtbar: Menü *Ansicht → Fehlerliste*): Sie nennt Code, Beschreibung, Datei und Zeile. Einträge mit gelbem Dreieck sind nur **Warnungen** – sie verhindern den Build nicht und dürfen vorerst stehen bleiben. Die häufigsten Fehlercodes:
 
 | Code | Meldung (sinngemäß) | Typische Ursache |
 |---|---|---|
 | `CS1002` | `; erwartet` | Semikolon vergessen |
 | `CS1513` | `} erwartet` | Schließende Klammer fehlt |
 | `CS0103` | Der Name „x" ist im aktuellen Kontext nicht vorhanden | Tippfehler, Groß-/Kleinschreibung, Variable nie deklariert |
-| `CS1061` | „Typ" enthält keine Definition für „x" | Tippfehler hinter dem Punkt, z. B. `name.Lenght` |
+| `CS1061`, `CS0117` | „Typ" enthält keine Definition für „x" | Tippfehler hinter dem Punkt, z. B. `name.Lenght` oder `Console.Writeline` |
 | `CS0029` | Typ „string" kann nicht implizit in „int" konvertiert werden | Text in eine Zahl-Variable geschrieben |
 | `CS0165` | Verwendung der nicht zugewiesenen lokalen Variablen „x" | Variable ohne Wert benutzt |
+| `CS1012` | Zu viele Zeichen im Zeichenliteral | Text in einfachen statt doppelten Anführungszeichen |
+| `CS5001` | Das Programm enthält keine als Einstiegspunkt geeignete „Main"-Methode | `Main` falsch geschrieben, z. B. `main` – die Meldung hat **keine** Zeilenangabe |
 
 **Vorgehen:**
 
@@ -146,7 +148,7 @@ In der Zeile `int alter = 30; // Jahre` stecken alle vier Grundbausteine der Spr
 | **Literal** | `30`, `3.14`, `"Hallo"`, `'A'`, `true` | Fester Wert im Code. Kommazahlen mit **Punkt**, Text in doppelten, ein einzelnes Zeichen in einfachen Anführungszeichen |
 | **Kommentar** | `// bis zum Zeilenende`, `/* über mehrere Zeilen */` | Hinweis für Menschen – der Compiler ignoriert ihn |
 
-Für Bezeichner gelten zusätzlich **Konventionen**, die der Compiler nicht prüft, dein Team aber schon: lokale Variablen in **camelCase** (`gesamtPreis`), Klassen und Methoden in **PascalCase** (`Program`, `WriteLine`) – und immer **sprechende Namen**: `anzahlKunden` statt `a`.
+Für Bezeichner gelten zusätzlich **Konventionen**, die der Compiler nicht prüft, dein Team aber schon: lokale Variablen in **camelCase** (`gesamtPreis`), Klassen, Methoden und Namensräume in **PascalCase** (`Program`, `WriteLine`, `ErstesProgramm`) – und immer **sprechende Namen**: `anzahlKunden` statt `a`.
 
 Gute Kommentare erklären das **Warum**, nicht das Was: `// setzt alter auf 30` ist überflüssig, `// gesetzliches Mindestalter für den Tarif` hilft weiter. Mit `//` lässt sich Code auch vorübergehend abschalten („auskommentieren").
 

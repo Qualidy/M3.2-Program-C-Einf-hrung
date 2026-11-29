@@ -260,34 +260,61 @@ etappen:
     question: |
       Bisher zählt `de` als „anderes Land", und bei Express gilt alles außer `j` als nein.
 
-      1. Sorge dafür, dass das Länderkürzel auch in **Kleinbuchstaben** und mit Leerzeichen davor oder dahinter erkannt wird.
-      2. Bei Express sollen nur `j` und `n` (groß oder klein) gültig sein – alles andere führt zu `Ungültige Eingabe.`
-      3. Ergänze dein Testprotokoll um **drei** passende Testfälle.
+      1. Sorge dafür, dass die Länderkürzel `DE`, `AT` und `CH` auch komplett in **Kleinbuchstaben** (`de`, `at`, `ch`) erkannt werden. Mischformen wie `De` musst du nicht abdecken.
+      2. Bei Express sollen nur `j`, `J`, `n` und `N` gültig sein – alles andere führt zu `Ungültige Eingabe.`
+      3. Ergänze dein Testprotokoll um mindestens **drei** passende Testfälle.
 
-      **Fertig, wenn:** ` de ` wie `DE` behandelt wird und die Express-Eingabe `x` abgelehnt wird.
+      **Fertig, wenn:** `de` überall wie `DE` behandelt wird – auch beim Gratisversand –, `J` als Express zählt und die Express-Eingabe `x` abgelehnt wird.
     tip: |
-      Texte haben eingebaute Helfer: `text.Trim()` entfernt Leerzeichen am Rand, `text.ToUpper()` und `text.ToLower()` wandeln in Groß- bzw. Kleinbuchstaben um. Mit `?? ""` wird aus `null` ein leerer Text.
+      Mehrere `case`-Marken dürfen sich einen Block teilen – das gilt auch für `"DE"` und `"de"`. Für Express kombinierst du Vergleiche mit `||` bzw. `&&`. Achtung: Das Länderkürzel wird an **zwei** Stellen deines Programms geprüft.
     solution: |
-      Geänderte Zeilen:
+      Geänderte Stellen – der Rest des Programms bleibt unverändert:
 
       ```csharp
-      Console.Write("Zielland (z. B. DE): ");
-      string land = (Console.ReadLine() ?? "").Trim().ToUpper();
-      Console.Write("Express (j/n): ");
-      string express = (Console.ReadLine() ?? "").Trim().ToLower();
-
-      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0 || (express != "j" && express != "n"))
+      if (!okGewicht || !okWert || gewicht <= 0 || warenwert < 0
+          || (express != "j" && express != "J" && express != "n" && express != "N"))
       {
           Console.WriteLine("Ungültige Eingabe.");
       }
       ```
 
-      Der Rest des Programms bleibt unverändert.
+      ```csharp
+      switch (land)
+      {
+          case "DE":
+          case "de":
+              laenderaufschlag = 0;
+              break;
+          case "AT":
+          case "at":
+          case "CH":
+          case "ch":
+              laenderaufschlag = 5;
+              break;
+          default:
+              laenderaufschlag = 12;
+              break;
+      }
+
+      if (warenwert >= 100 && (land == "DE" || land == "de"))
+      {
+          gewichtspreis = 0;
+      }
+
+      int expressaufschlag = 0;
+      if (express == "j" || express == "J")
+      {
+          expressaufschlag = 8;
+      }
+      ```
+
+      Die Klammern um `land == "DE" || land == "de"` sind nötig, weil `&&` stärker bindet als `||` (Kapitel 6.4).
 
       | Gewicht | Wert | Land | Express | Warum | Erwartet |
       |---|---|---|---|---|---|
       | 5 | 20 | de | n | Kleinschreibung | 7 Euro |
-      | 5 | 20 | DE | J | Großes J | 15 Euro |
+      | 5 | 100 | de | n | Gratisversand mit Kleinschreibung | 0 Euro |
+      | 5 | 20 | DE | J | großes J | 15 Euro |
       | 5 | 20 | DE | x | unbekannte Express-Eingabe | Ungültige Eingabe. |
   - title: Kostenaufstellung ausgeben
     dauer: 15 min
@@ -300,7 +327,7 @@ etappen:
 
       **Fertig, wenn:** für 5 kg, 150 Euro, `DE`, Express die Zeilen `Gewichtspreis: 0 Euro (Gratisversand)`, `Länderaufschlag: 0 Euro`, `Expressaufschlag: 8 Euro` und `Versandkosten: 8 Euro` erscheinen.
     solution: |
-      Merke dir in einer `bool`-Variable, ob der Gratisversand gegriffen hat, und ersetze die Ausgabe am Ende:
+      Merke dir in einer `bool`-Variable, ob der Gratisversand gegriffen hat, und ersetze die Ausgabe am Ende (hast du die vorige Zusatz-Etappe umgesetzt, bleibt deine erweiterte Länderprüfung in der ersten Zeile stehen):
 
       ```csharp
       bool gratis = warenwert >= 100 && land == "DE";

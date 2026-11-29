@@ -38,6 +38,8 @@ Console.WriteLine(7 / 2.0);    // 3,5 – sobald ein Operand double ist, wird mi
 Console.WriteLine(14 % 2);     // 0  → Rest 0 heißt: 14 ist gerade
 Console.WriteLine(135 / 60);   // 2  → 135 Minuten sind 2 volle Stunden ...
 Console.WriteLine(135 % 60);   // 15 → ... und 15 Minuten Rest
+Console.WriteLine(-7 / 2);     // -3 → auch bei negativen Zahlen wird abgeschnitten (Richtung 0)
+Console.WriteLine(-7 % 2);     // -1 → der Rest behält das Vorzeichen der linken Zahl
 
 // 3. Ist ein Operand ein Text, verkettet + (von links nach rechts)
 Console.WriteLine("1" + 2 + 3);   // 123

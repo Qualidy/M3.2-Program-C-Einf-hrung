@@ -12,7 +12,7 @@ question: |
 
   **Zusatzfrage:** Warum wäre `double` für die Preise hier eine schlechte Wahl?
 tip: |
-  `decimal`-Literale brauchen das Suffix `m`: `4.99m` und `0.19m`. Ein `int` darfst du direkt mit einem `decimal` multiplizieren.
+  19 % sind als Zahl `0.19`. `decimal`-Literale brauchen das Suffix `m`: `4.99m` und `0.19m`. Ein `int` darfst du direkt mit einem `decimal` multiplizieren (Abschnitt 4.3).
 solution: |
   ```csharp
   namespace Kassenbon
@@ -49,6 +49,6 @@ solution: |
   Brutto: 17,8143 EUR
   ```
 
-  Das Runden auf zwei Nachkommastellen (`Math.Round(wert, 2)`) lernst du in Kapitel 6 kennen.
+  Die vier Nachkommastellen sind hier in Ordnung: `decimal` rechnet exakt und zeigt das vollständige Ergebnis. Auf zwei Stellen runden musst du in dieser Aufgabe nicht.
 
   **Zusatzfrage:** `double` speichert Dezimalbrüche wie 4,99 oder 0,19 nicht exakt. Bei vielen Rechenschritten entstehen Abweichungen im Cent-Bereich – bei Geld nicht akzeptabel. `decimal` rechnet dezimal exakt.
