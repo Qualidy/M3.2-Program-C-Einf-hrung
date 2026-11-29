@@ -1,0 +1,2190 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel3/">
+      
+      
+        <link rel="next" href="../kapitel5/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 4 – Variablen und Datentypen - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-4-variablen-und-datentypen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 4 – Variablen und Datentypen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#41-variablen-anlegen-und-verandern" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Variablen anlegen und verändern
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Variablen anlegen und verändern">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gute-namen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gute Namen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-die-wichtigsten-datentypen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Die wichtigsten Datentypen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 Die wichtigsten Datentypen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#literale-und-ihre-suffixe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Literale und ihre Suffixe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jeder-typ-hat-grenzen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Jeder Typ hat Grenzen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-den-passenden-typ-wahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Den passenden Typ wählen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 Den passenden Typ wählen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geld-gehort-in-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      Geld gehört in decimal
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nicht-alles-aus-ziffern-ist-eine-zahl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nicht alles aus Ziffern ist eine Zahl
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typen-beim-rechnen-mischen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Typen beim Rechnen mischen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-var-und-const" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 var und const
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 var und const">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#var-der-compiler-denkt-mit" class="md-nav__link">
+    <span class="md-ellipsis">
+      var – der Compiler denkt mit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#const-werte-die-sich-nie-andern" class="md-nav__link">
+    <span class="md-ellipsis">
+      const – Werte, die sich nie ändern
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-werttypen-und-referenztypen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Werttypen und Referenztypen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5 Werttypen und Referenztypen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#werttypen-die-variable-enthalt-den-wert" class="md-nav__link">
+    <span class="md-ellipsis">
+      Werttypen: Die Variable enthält den Wert
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#referenztypen-die-variable-enthalt-einen-verweis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Referenztypen: Die Variable enthält einen Verweis
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sonderfall-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sonderfall string
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-gultigkeitsbereich-und-standardwerte" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Gültigkeitsbereich und Standardwerte
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 Gültigkeitsbereich und Standardwerte">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wo-eine-variable-lebt" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wo eine Variable „lebt"
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standardwerte" class="md-nav__link">
+    <span class="md-ellipsis">
+      Standardwerte
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-4-variablen-und-datentypen">Kapitel 4 – Variablen und Datentypen<a class="headerlink" href="#kapitel-4-variablen-und-datentypen" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Variablen <strong>deklarieren</strong>, <strong>initialisieren</strong>, ihnen neue Werte <strong>zuweisen</strong> und sie sinnvoll <strong>benennen</strong></li>
+<li>Die wichtigsten Datentypen und ihre <strong>Grenzen</strong> kennen und den <strong>passenden Typ auswählen</strong></li>
+<li><code>var</code> und <code>const</code> richtig einsetzen</li>
+<li>Den Unterschied zwischen <strong>Werttypen</strong> und <strong>Referenztypen</strong> erklären</li>
+<li>Wissen, <strong>wo</strong> eine Variable gültig ist und welchen <strong>Standardwert</strong> ein Typ hat</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Ein Online-Shop speichert zu jedem Artikel: Bezeichnung, Preis, Lagerbestand und „ist lieferbar?".
+Schreibt in den Chat: <strong>Womit davon kann man rechnen, womit nicht?</strong> Was ginge schief, wenn der Computer alles einfach als Text speichern würde?</p>
+</div>
+<hr />
+<h2 id="41-variablen-anlegen-und-verandern">4.1 Variablen anlegen und verändern<a class="headerlink" href="#41-variablen-anlegen-und-verandern" title="Permanent link">&para;</a></h2>
+<p>Ein Programm, das sich nichts merken kann, ist nutzlos: Es müsste den Benutzer bei jeder Rechnung erneut nach seinem Namen und seinen Zahlen fragen. Programme brauchen also ein <strong>Gedächtnis</strong> – und das besteht aus Variablen.</p>
+<p>Eine <strong>Variable</strong> ist ein benannter Speicherplatz. Stell sie dir als beschriftete Schublade vor: Das Etikett ist der <strong>Name</strong>, die Form der Schublade der <strong>Datentyp</strong>, und drin liegt genau <strong>ein Wert</strong>. Legst du einen neuen Wert hinein, ist der alte weg.</p>
+<p>In C# musst du jede Schublade erst <strong>anlegen</strong>, bevor du sie benutzt. Dabei steht der Typ immer <strong>vor</strong> dem Namen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">punkte</span><span class="p">;</span><span class="w">                </span><span class="c1">// Deklaration: Variable mit Typ und Namen anlegen</span>
+<span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">               </span><span class="c1">// Zuweisung: Wert speichern (die erste heißt Initialisierung)</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">bonus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">             </span><span class="c1">// Deklaration + Initialisierung in einem Schritt – der Normalfall</span>
+<span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">punkte</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bonus</span><span class="p">;</span><span class="w">   </span><span class="c1">// erst rechts rechnen, dann links speichern</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">punkte</span><span class="p">);</span><span class="w"> </span><span class="c1">// 15</span>
+</code></pre></div></td></tr></table></div>
+<p>Die vierte Zeile wirkt mathematisch unsinnig – <code>punkte</code> kann ja nicht gleich <code>punkte + bonus</code> sein. Das <code>=</code> bedeutet in C# aber nicht „ist gleich", sondern <strong>„wird zu"</strong>: Erst wird die rechte Seite vollständig berechnet (10 + 5), dann wird das Ergebnis links gespeichert.</p>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Deklaration</strong></td>
+<td>Variable mit Typ und Namen anlegen</td>
+<td><code>int punkte;</code></td>
+</tr>
+<tr>
+<td><strong>Initialisierung</strong></td>
+<td>der Variable zum ersten Mal einen Wert geben</td>
+<td><code>punkte = 10;</code></td>
+</tr>
+<tr>
+<td><strong>Zuweisung</strong></td>
+<td>einen (neuen) Wert speichern</td>
+<td><code>punkte = 25;</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Erst zuweisen, dann lesen</p>
+<p>Eine lokale Variable ohne Wert darfst du nicht verwenden: <code>int anzahl; Console.WriteLine(anzahl);</code> führt zum Compilerfehler <strong>CS0165</strong>. Initialisiere Variablen deshalb direkt bei der Deklaration. Und: Jeder Name darf im selben Block nur <strong>einmal</strong> deklariert werden – beim zweiten Mal schreibst du nur noch <code>punkte = …</code>, ohne <code>int</code> davor.</p>
+</div>
+<h3 id="gute-namen">Gute Namen<a class="headerlink" href="#gute-namen" title="Permanent link">&para;</a></h3>
+<p>Der Compiler akzeptiert auch <code>x</code>, <code>a2</code> oder <code>zahl</code>. Du selbst verstehst deinen Code in drei Wochen aber nur, wenn die Namen sagen, <strong>was</strong> in der Schublade liegt. Aus Kapitel 3 kennst du die Regeln für Bezeichner – für Variablen kommen diese Gewohnheiten dazu:</p>
+<ul>
+<li><strong>camelCase:</strong> klein beginnen, jedes weitere Wort groß – <code>anzahlKunden</code>, <code>preisProStueck</code>.</li>
+<li><strong>Sprechend statt kurz:</strong> <code>lagerbestand</code> statt <code>lb</code>. Tipparbeit nimmt dir Visual Studio mit der Autovervollständigung ab.</li>
+<li><strong>Wahrheitswerte als Aussage:</strong> <code>istLieferbar</code>, <code>hatRabatt</code> – das liest sich später wie ein Satz.</li>
+<li><strong>Umlaute und ß vermeiden:</strong> erlaubt, aber sie machen in manchen Werkzeugen Ärger. Schreibe <code>groesse</code> statt <code>größe</code>.</li>
+</ul>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Tracer: Das Leben einer Variable&quot;, &quot;intro&quot;: &quot;Beobachte, wie `punkte` erst angelegt, dann befüllt und schließlich überschrieben wird.&quot;, &quot;code&quot;: &quot;int punkte;\npunkte = 10;\nint bonus = 5;\npunkte = punkte + bonus;\nConsole.WriteLine(punkte);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;punkte&quot;: &quot;(noch kein Wert)&quot;}, &quot;note&quot;: &quot;**Deklaration:** Die Variable existiert jetzt, hat aber noch keinen Wert. Lesen dürftest du sie an dieser Stelle noch nicht.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;punkte&quot;: &quot;10&quot;}, &quot;note&quot;: &quot;**Zuweisung:** `punkte` bekommt zum ersten Mal einen Wert – das nennt man Initialisierung.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;bonus&quot;: &quot;5&quot;}, &quot;note&quot;: &quot;Deklaration und Initialisierung in einer Zeile – so schreibt man es normalerweise.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;punkte&quot;: &quot;15&quot;}, &quot;note&quot;: &quot;Erst wird die rechte Seite berechnet: 10 + 5 = 15. Dann wird das Ergebnis in `punkte` gespeichert. Der alte Wert 10 ist weg.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;15\n&quot;, &quot;note&quot;: &quot;Ausgegeben wird der aktuelle Wert der Variable.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="42-die-wichtigsten-datentypen">4.2 Die wichtigsten Datentypen<a class="headerlink" href="#42-die-wichtigsten-datentypen" title="Permanent link">&para;</a></h2>
+<p>Für den Computer ist alles im Speicher nur eine Folge aus Nullen und Einsen. Ob das Muster <code>01000001</code> die Zahl 65 oder der Buchstabe A ist, steht nirgends dabei. Genau das klärt der <strong>Datentyp</strong>: Er legt fest, <strong>wie viel Platz</strong> ein Wert bekommt, <strong>wie</strong> die Bits zu lesen sind und <strong>was man mit dem Wert tun kann</strong> – rechnen, vergleichen, aneinanderhängen.</p>
+<p>Weil C# statisch typisiert ist (Kapitel 1), bleibt der Typ einer Variable für immer gleich. Der Compiler kann deshalb schon beim Build prüfen, ob du versuchst, Text in eine Zahl-Schublade zu legen.</p>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Wofür</th>
+<th>Beispiel</th>
+<th>Besonderheit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>ganze Zahlen</td>
+<td><code>int anzahl = 42;</code></td>
+<td>Standard, ca. ±2,1 Milliarden</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>sehr große ganze Zahlen</td>
+<td><code>long einwohner = 8100000000L;</code></td>
+<td>Suffix <code>L</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>Kommazahlen</td>
+<td><code>double temperatur = 21.5;</code></td>
+<td>im Code <strong>Punkt</strong> als Dezimaltrenner; ca. 15 Stellen genau</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Kommazahlen mit wenig Speicher</td>
+<td><code>float gewicht = 72.5f;</code></td>
+<td>Suffix <code>f</code>; nur ca. 7 Stellen genau</td>
+</tr>
+<tr>
+<td><code>decimal</code></td>
+<td>Geldbeträge</td>
+<td><code>decimal preis = 19.99m;</code></td>
+<td>Suffix <code>m</code> ist Pflicht; 28 Stellen genau</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>Wahrheitswert</td>
+<td><code>bool istAktiv = true;</code></td>
+<td>nur <code>true</code> oder <code>false</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><strong>ein</strong> Zeichen</td>
+<td><code>char note = 'A';</code></td>
+<td><strong>einfache</strong> Anführungszeichen</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>Text</td>
+<td><code>string name = "Ada";</code></td>
+<td><strong>doppelte</strong> Anführungszeichen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="literale-und-ihre-suffixe">Literale und ihre Suffixe<a class="headerlink" href="#literale-und-ihre-suffixe" title="Permanent link">&para;</a></h3>
+<p>Ein fester Wert im Code – ein <strong>Literal</strong> – hat selbst schon einen Typ. <code>42</code> ist ein <code>int</code>, <code>"42"</code> ein <code>string</code>, und eine Zahl mit Punkt wie <code>19.99</code> ist für den Compiler <strong>immer</strong> ein <code>double</code>. Willst du einen anderen Kommatyp, hängst du einen Buchstaben an:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">double</span><span class="w">  </span><span class="n">temperatur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">21.5</span><span class="p">;</span><span class="w">      </span><span class="c1">// ohne Suffix: double</span>
+<span class="kt">float</span><span class="w">   </span><span class="n">gewicht</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mf">72.5f</span><span class="p">;</span><span class="w">     </span><span class="c1">// f wie float</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">preis</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mf">19.99m</span><span class="p">;</span><span class="w">    </span><span class="c1">// m wie money</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">falsch</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mf">19.99</span><span class="p">;</span><span class="w">     </span><span class="c1">// Fehler CS0664: double-Literal passt nicht in decimal</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">temperatur</span><span class="p">);</span><span class="w">  </span><span class="c1">// 21,5  – die Ausgabe nutzt auf deutschem Windows das Komma</span>
+</code></pre></div></td></tr></table></div>
+<p>Im <strong>Code</strong> steht also immer ein Punkt, in der <strong>Ausgabe</strong> auf einem deutschen System ein Komma. Lange Zahlen darfst du zur besseren Lesbarkeit mit Unterstrichen gliedern: <code>int einwohner = 1_500_000;</code>.</p>
+<p>In der Praxis nimmst du für Kommazahlen <code>double</code> und für Geld <code>decimal</code>. <code>float</code> begegnet dir vor allem in der Spieleentwicklung und bei großen Datenmengen, wo Speicher zählt.</p>
+<h3 id="jeder-typ-hat-grenzen">Jeder Typ hat Grenzen<a class="headerlink" href="#jeder-typ-hat-grenzen" title="Permanent link">&para;</a></h3>
+<p>Eine Schublade hat eine feste Größe. Ein <code>int</code> belegt 4 Byte und reicht von −2.147.483.648 bis 2.147.483.647. Zu große <strong>Literale</strong> lehnt der Compiler ab. Entsteht der zu große Wert aber erst beim <strong>Rechnen</strong>, passiert etwas Tückisches:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">groesste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2147483647</span><span class="p">;</span><span class="w">      </span><span class="c1">// größter int-Wert</span>
+<span class="n">groesste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">groesste</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">groesste</span><span class="p">);</span><span class="w">    </span><span class="c1">// -2147483648  – kein Fehler, sondern ein Überlauf!</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Wert „läuft über" und springt ans andere Ende des Wertebereichs – wie ein Kilometerzähler, der nach 999999 wieder bei 000000 beginnt. Erwartest du sehr große Zahlen, nimm von Anfang an <code>long</code>. Im Labor kannst du für jeden Ganzzahltyp ausprobieren, welche Werte hineinpassen.</p>
+<details class="info">
+<summary>Exkurs: Bits, Bytes und warum es genau 2.147.483.647 sind</summary>
+<p>Ein <strong>Bit</strong> ist eine einzelne 0 oder 1, acht Bits bilden ein <strong>Byte</strong>. Mit einem Byte lassen sich 2⁸ = 256 verschiedene Muster bilden – der Typ <code>byte</code> reicht deshalb von 0 bis 255.</p>
+<p>Ein <code>int</code> hat 4 Byte = 32 Bit, also 2³² ≈ 4,29 Milliarden Muster. Die eine Hälfte steht für negative Zahlen, die andere für die Null und die positiven – daher die Grenzen −2.147.483.648 und +2.147.483.647.</p>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Speicher</th>
+<th>Typ</th>
+<th>Speicher</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bool</code></td>
+<td>1 Byte</td>
+<td><code>float</code></td>
+<td>4 Byte</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>2 Byte</td>
+<td><code>double</code></td>
+<td>8 Byte</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>4 Byte</td>
+<td><code>decimal</code></td>
+<td>16 Byte</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>8 Byte</td>
+<td><code>string</code></td>
+<td>je nach Länge</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;range&quot;, &quot;title&quot;: &quot;Datentyp-Labor: Passt der Wert in den Typ?&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="43-den-passenden-typ-wahlen">4.3 Den passenden Typ wählen<a class="headerlink" href="#43-den-passenden-typ-wahlen" title="Permanent link">&para;</a></h2>
+<p>Meist kommst du mit <code>int</code>, <code>double</code>, <code>string</code> und <code>bool</code> aus. Drei Entscheidungen brauchen etwas Nachdenken – und sind beliebte Prüfungsfragen.</p>
+<h3 id="geld-gehort-in-decimal">Geld gehört in <code>decimal</code><a class="headerlink" href="#geld-gehort-in-decimal" title="Permanent link">&para;</a></h3>
+<p><code>double</code> ist schnell und für Messwerte ideal, rechnet intern aber <strong>binär</strong>. Viele Dezimalbrüche, die für uns harmlos aussehen, lassen sich binär nicht exakt darstellen – so wie sich ⅓ nicht exakt als Dezimalzahl schreiben lässt. Die Abweichungen sind winzig, bei Geld summieren sie sich aber zu falschen Cent-Beträgen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.2</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">        </span><span class="c1">// 0,30000000000000004</span>
+
+<span class="kt">decimal</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1m</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.2m</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">b</span><span class="p">);</span><span class="w">        </span><span class="c1">// 0,3</span>
+</code></pre></div></td></tr></table></div>
+<p><code>decimal</code> rechnet dezimal, so wie wir auf Papier. Dafür ist es langsamer und braucht doppelt so viel Speicher – ein Preis, den man für korrekte Rechnungen gern zahlt.</p>
+<details class="info">
+<summary>Exkurs: Warum ist 0,1 + 0,2 nicht 0,3?</summary>
+<p>Im Dezimalsystem ist ⅓ = 0,3333… – die Ziffernfolge endet nie, irgendwo muss man abschneiden. Im Binärsystem trifft dasselbe Schicksal die 0,1: Sie ist binär 0,000110011001100… und endet ebenfalls nie.</p>
+<p>Ein <code>double</code> hat nur 64 Bit Platz und speichert deshalb einen Wert, der <strong>ganz knapp neben</strong> 0,1 liegt. Dasselbe gilt für 0,2. Addiert man die beiden winzigen Fehler, landet das Ergebnis knapp neben 0,3 – und genau das zeigt die Ausgabe.</p>
+<p>Das ist kein Fehler von C#: Python, Java und JavaScript rechnen genauso, weil alle denselben Standard (IEEE 754) verwenden.</p>
+</details>
+<h3 id="nicht-alles-aus-ziffern-ist-eine-zahl">Nicht alles aus Ziffern ist eine Zahl<a class="headerlink" href="#nicht-alles-aus-ziffern-ist-eine-zahl" title="Permanent link">&para;</a></h3>
+<p>Mit einer Postleitzahl wie <code>01067</code> oder einer Telefonnummer rechnest du nie – niemand addiert zwei Postleitzahlen. Als <code>int</code> gespeichert, ginge außerdem die führende Null verloren: Aus <code>01067</code> würde <code>1067</code>. Solche Werte gehören in einen <code>string</code>.</p>
+<p>Umgekehrt gilt: Ein Alter oder eine Stückzahl als <code>string</code> zu speichern, ist genauso falsch – mit <code>"3"</code> kann der Computer nicht rechnen.</p>
+<h3 id="typen-beim-rechnen-mischen">Typen beim Rechnen mischen<a class="headerlink" href="#typen-beim-rechnen-mischen" title="Permanent link">&para;</a></h3>
+<p>Beim Rechnen mit <code>+</code>, <code>-</code>, <code>*</code> und <code>/</code> darfst du ein <code>int</code> mit einem <code>double</code> oder einem <code>decimal</code> mischen – das Ergebnis hat dann den Kommatyp: <code>4.99m * 3</code> ist ein <code>decimal</code>. Nur <code>double</code> und <code>decimal</code> lassen sich <strong>nicht</strong> direkt miteinander verrechnen; das meldet der Compiler als Fehler.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">decimal</span><span class="w"> </span><span class="n">einzelpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.99m</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">menge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">einzelpreis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">menge</span><span class="p">;</span><span class="w">    </span><span class="c1">// decimal * int → decimal</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">gesamt</span><span class="p">);</span><span class="w">               </span><span class="c1">// 14,97</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">Faustregel</p>
+<p>Frag dich: <strong>„Will ich damit rechnen?"</strong> Nein → <code>string</code>. Ja: ganze Zahl → <code>int</code>, Geld → <code>decimal</code>, sonstige Kommazahl → <code>double</code>. Ja/Nein-Aussage → <code>bool</code>.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Welcher Datentyp passt?&quot;, &quot;prompt&quot;: &quot;Wähle für jede Information den am besten geeigneten Typ.&quot;, &quot;categories&quot;: [&quot;int&quot;, &quot;double&quot;, &quot;decimal&quot;, &quot;string&quot;, &quot;bool&quot;, &quot;char&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Alter einer Person in Jahren&quot;, &quot;cat&quot;: &quot;int&quot;}, {&quot;text&quot;: &quot;Preis eines Artikels in Euro&quot;, &quot;cat&quot;: &quot;decimal&quot;, &quot;explain&quot;: &quot;Geldbeträge immer in `decimal` – `double` rechnet bei Dezimalbrüchen nicht exakt.&quot;}, {&quot;text&quot;: &quot;Nachname einer Kundin&quot;, &quot;cat&quot;: &quot;string&quot;}, {&quot;text&quot;: &quot;Postleitzahl (z. B. 01067)&quot;, &quot;cat&quot;: &quot;string&quot;, &quot;explain&quot;: &quot;Mit Postleitzahlen rechnet man nicht, und die führende Null muss erhalten bleiben.&quot;}, {&quot;text&quot;: &quot;Ist der Newsletter abonniert?&quot;, &quot;cat&quot;: &quot;bool&quot;}, {&quot;text&quot;: &quot;Energieeffizienzklasse als einzelner Buchstabe (A–G)&quot;, &quot;cat&quot;: &quot;char&quot;}, {&quot;text&quot;: &quot;Außentemperatur in Grad Celsius (z. B. −3,5)&quot;, &quot;cat&quot;: &quot;double&quot;, &quot;explain&quot;: &quot;Ein Messwert mit Nachkommastellen – winzige Rundungsabweichungen sind hier unkritisch.&quot;}, {&quot;text&quot;: &quot;Anzahl der Artikel im Warenkorb&quot;, &quot;cat&quot;: &quot;int&quot;}, {&quot;text&quot;: &quot;Telefonnummer&quot;, &quot;cat&quot;: &quot;string&quot;, &quot;explain&quot;: &quot;Enthält oft `+`, Leerzeichen oder führende Nullen – und gerechnet wird damit nie.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="44-var-und-const">4.4 <code>var</code> und <code>const</code><a class="headerlink" href="#44-var-und-const" title="Permanent link">&para;</a></h2>
+<h3 id="var-der-compiler-denkt-mit"><code>var</code> – der Compiler denkt mit<a class="headerlink" href="#var-der-compiler-denkt-mit" title="Permanent link">&para;</a></h3>
+<p>In <code>string name = "Ada";</code> steht die Information „das ist Text" eigentlich doppelt da: einmal im Typ, einmal im Literal. Mit <strong><code>var</code></strong> überlässt du dem Compiler, den Typ aus dem zugewiesenen Wert <strong>abzuleiten</strong>.</p>
+<p>Wichtig: <code>var</code> ist nur eine Schreibabkürzung. Der Typ wird beim Build einmal festgelegt und bleibt für immer gleich – C# wird dadurch <strong>nicht</strong> dynamisch wie Python.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span><span class="w">          </span><span class="c1">// int – vom Compiler abgeleitet</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">19.99m</span><span class="p">;</span><span class="w">       </span><span class="c1">// decimal</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Ada&quot;</span><span class="p">;</span><span class="w">         </span><span class="c1">// string</span>
+<span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;viele&quot;</span><span class="p">;</span><span class="w">         </span><span class="c1">// Fehler CS0029: string passt nicht in int</span>
+</code></pre></div></td></tr></table></div>
+<p>Weil der Typ aus dem Wert abgeleitet wird, braucht <code>var</code> <strong>immer</strong> sofort einen Wert: <code>var x;</code> allein ist ein Compilerfehler.</p>
+<h3 id="const-werte-die-sich-nie-andern"><code>const</code> – Werte, die sich nie ändern<a class="headerlink" href="#const-werte-die-sich-nie-andern" title="Permanent link">&para;</a></h3>
+<p>Manche Werte stehen fest: der Mehrwertsteuersatz, die Anzahl der Monate, die maximale Zahl an Login-Versuchen. Schreibst du davor <strong><code>const</code></strong>, bekommt die Variable ihren Wert bei der Deklaration und darf danach nicht mehr geändert werden.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">MwStSatz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.19m</span><span class="p">;</span><span class="w">   </span><span class="c1">// Konstanten beginnen mit Großbuchstaben</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">netto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100m</span><span class="p">;</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">steuer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">netto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MwStSatz</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">steuer</span><span class="p">);</span><span class="w">        </span><span class="c1">// 19,00</span>
+
+<span class="n">MwStSatz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.07m</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Fehler CS0131: Konstante kann nicht geändert werden</span>
+</code></pre></div></td></tr></table></div>
+<p>Konstanten haben zwei Vorteile. Sie machen Code <strong>lesbar</strong>: <code>MaxVersuche</code> sagt mehr als eine nackte <code>3</code> irgendwo im Programm. Und sie machen ihn <strong>änderbar</strong>: Ändert sich der Steuersatz, passt du genau eine Zeile an – statt zwanzig Stellen zu suchen.</p>
+<p>Für dieses Modul gilt: Schreibe den Typ am Anfang <strong>aus</strong> (<code>int anzahl = 42;</code>). So trainierst du, in Datentypen zu denken; <code>var</code> lernst du lesen, weil es dir in fremdem Code ständig begegnet.</p>
+<hr />
+<h2 id="45-werttypen-und-referenztypen">4.5 Werttypen und Referenztypen<a class="headerlink" href="#45-werttypen-und-referenztypen" title="Permanent link">&para;</a></h2>
+<p>Kopierst du ein Dokument am Kopierer, hast du zwei unabhängige Blätter. Schickst du dagegen einer Kollegin den <strong>Link</strong> zu einem geteilten Dokument, gibt es weiterhin nur eines – ändert sie etwas, siehst du es auch. Genau diese zwei Arten zu „kopieren" gibt es in C#.</p>
+<h3 id="werttypen-die-variable-enthalt-den-wert">Werttypen: Die Variable enthält den Wert<a class="headerlink" href="#werttypen-die-variable-enthalt-den-wert" title="Permanent link">&para;</a></h3>
+<p>Bei <code>int</code>, <code>double</code>, <code>decimal</code>, <code>bool</code> und <code>char</code> liegt der Wert <strong>direkt</strong> in der Variable. Eine Zuweisung kopiert ihn – danach gibt es zwei unabhängige Werte:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                  </span><span class="c1">// der Wert 5 wird kopiert</span>
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">       </span><span class="c1">// 5   – a hat von der Änderung nichts mitbekommen</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">b</span><span class="p">);</span><span class="w">       </span><span class="c1">// 99</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="referenztypen-die-variable-enthalt-einen-verweis">Referenztypen: Die Variable enthält einen Verweis<a class="headerlink" href="#referenztypen-die-variable-enthalt-einen-verweis" title="Permanent link">&para;</a></h3>
+<p>Der einfachste Referenztyp ist ein <strong>Array</strong>, eine Liste mehrerer Werte desselben Typs: <code>int[] zahlen = { 1, 2, 3 };</code>. Auf einzelne Elemente greifst du per Index zu – er beginnt bei <strong>0</strong>: <code>zahlen[0]</code> ist die <code>1</code>, und <code>zahlen[0] = 99;</code> überschreibt sie. Mehr zu Arrays folgt in Kapitel 8.</p>
+<p>Ein Array kann sehr groß sein. Es liegt deshalb nicht in der Variable selbst, sondern in einem eigenen Speicherbereich, dem <strong>Heap</strong>. In der Variable steht nur ein <strong>Verweis</strong> (eine Referenz) dorthin – der „Link". Eine Zuweisung kopiert nur diesen Verweis:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">                </span><span class="c1">// der Verweis wird kopiert – nicht das Array!</span>
+<span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w">    </span><span class="c1">// 99  – x und y zeigen auf dasselbe Array</span>
+</code></pre></div></td></tr></table></div>
+<pre class="mermaid"><code>flowchart LR
+    subgraph V[Variablen]
+        a["a = 5"]
+        b["b = 99"]
+        x["x"]
+        y["y"]
+    end
+    subgraph H[Heap]
+        arr["Array: 99, 2, 3"]
+    end
+    x --&gt; arr
+    y --&gt; arr</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Werttyp</th>
+<th>Referenztyp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die Variable enthält …</td>
+<td>den <strong>Wert selbst</strong></td>
+<td>einen <strong>Verweis</strong> auf ein Objekt im Speicher (Heap)</td>
+</tr>
+<tr>
+<td><code>b = a</code> kopiert …</td>
+<td>den <strong>Wert</strong> – zwei unabhängige Werte</td>
+<td>den <strong>Verweis</strong> – beide zeigen auf <strong>dasselbe</strong> Objekt</td>
+</tr>
+<tr>
+<td>Beispiele</td>
+<td><code>int</code>, <code>long</code>, <code>double</code>, <code>decimal</code>, <code>bool</code>, <code>char</code></td>
+<td><code>string</code>, Arrays (<code>int[]</code>), später Objekte</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Die häufigste Überraschung</p>
+<p><code>int[] b = a;</code> erzeugt <strong>kein zweites Array</strong>. Es gibt weiterhin nur eines – mit zwei Namen. Wer eine echte Kopie braucht, muss ein neues Array anlegen und die Werte einzeln übertragen.</p>
+</div>
+<h3 id="sonderfall-string">Sonderfall <code>string</code><a class="headerlink" href="#sonderfall-string" title="Permanent link">&para;</a></h3>
+<p>Auch <code>string</code> ist ein Referenztyp – Texte können schließlich beliebig lang werden. Trotzdem verhält er sich beim Kopieren unauffällig, denn Strings sind <strong>unveränderlich</strong>: Jede „Änderung" erzeugt einen neuen String, der alte bleibt, wie er war.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">string</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hallo&quot;</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w">               </span><span class="c1">// beide zeigen auf denselben Text</span>
+<span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Welt&quot;</span><span class="p">;</span><span class="w">            </span><span class="c1">// erzeugt einen NEUEN Text, t zeigt jetzt darauf</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">s</span><span class="p">);</span><span class="w">       </span><span class="c1">// Hallo</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">t</span><span class="p">);</span><span class="w">       </span><span class="c1">// Hallo Welt</span>
+</code></pre></div></td></tr></table></div>
+<details class="info">
+<summary>Exkurs: Stack und Heap genauer</summary>
+<p>Der Speicher eines Programms hat zwei Bereiche. Der <strong>Stack</strong> (Stapel) ist klein, aufgeräumt und sehr schnell: Hier liegen die lokalen Variablen einer Methode. Endet die Methode, wird ihr Teil des Stapels sofort wieder freigegeben.</p>
+<p>Der <strong>Heap</strong> (Haufen) ist groß und flexibel: Hier liegen Objekte, deren Größe erst zur Laufzeit feststeht – Arrays, Texte, später eigene Objekte. Auf dem Stack liegt dann nur der Verweis auf die Stelle im Heap.</p>
+<p>Zeigt kein Verweis mehr auf ein Objekt im Heap, kann niemand es mehr erreichen. Der <strong>Garbage Collector</strong> der CLR (Kapitel 1) räumt solche Objekte von selbst weg – in C# musst du Speicher nie von Hand freigeben.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Tracer: Array kopieren – ein Objekt, zwei Namen&quot;, &quot;intro&quot;: &quot;Achte rechts auf den Bereich **Heap**: Dort liegt das Array. Die Variablen enthalten nur einen Verweis (→) darauf.&quot;, &quot;code&quot;: &quot;int[] a = { 1, 2, 3 };\nint[] b = a;\nb[0] = 99;\nConsole.WriteLine(a[0]);\nConsole.WriteLine(b[0]);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;a&quot;: &quot;→ #1&quot;}, &quot;heap&quot;: {&quot;#1&quot;: &quot;{ 1, 2, 3 }&quot;}, &quot;note&quot;: &quot;Das Array wird auf dem Heap angelegt. In `a` steht nicht das Array selbst, sondern ein **Verweis** darauf.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;b&quot;: &quot;→ #1&quot;}, &quot;note&quot;: &quot;Kopiert wird nur der **Verweis**. Es gibt weiterhin genau ein Array – `a` und `b` zeigen beide darauf.&quot;}, {&quot;line&quot;: 3, &quot;heap&quot;: {&quot;#1&quot;: &quot;{ 99, 2, 3 }&quot;}, &quot;note&quot;: &quot;Über `b` wird das erste Element geändert. Es ist dasselbe Array, auf das auch `a` zeigt.&quot;}, {&quot;line&quot;: 4, &quot;out&quot;: &quot;99\n&quot;, &quot;note&quot;: &quot;Überraschung: Auch über `a` sieht man die 99 – obwohl `a` nie angefasst wurde.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;99\n&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="46-gultigkeitsbereich-und-standardwerte">4.6 Gültigkeitsbereich und Standardwerte<a class="headerlink" href="#46-gultigkeitsbereich-und-standardwerte" title="Permanent link">&para;</a></h2>
+<h3 id="wo-eine-variable-lebt">Wo eine Variable „lebt"<a class="headerlink" href="#wo-eine-variable-lebt" title="Permanent link">&para;</a></h3>
+<p>Ein Notizzettel auf deinem Schreibtisch hilft den Kollegen im Nachbarbüro nicht – sie sehen ihn nicht. Ähnlich ist es mit Variablen: Jede ist nur in dem <strong>Block</strong> bekannt, in dem sie deklariert wurde, also zwischen dessen geschweiften Klammern. Dieser Bereich heißt <strong>Gültigkeitsbereich</strong> (englisch <em>Scope</em>).</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">aussen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">innen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">aussen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">innen</span><span class="p">);</span><span class="w">   </span><span class="c1">// 3 – von innen sieht man nach außen</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">innen</span><span class="p">);</span><span class="w">                </span><span class="c1">// Fehler CS0103: innen ist hier nicht bekannt</span>
+</code></pre></div></td></tr></table></div>
+<p>Von <strong>innen</strong> sieht man also alles, was weiter <strong>außen</strong> deklariert wurde – umgekehrt nicht. Mit der schließenden Klammer endet das Leben von <code>innen</code>. Eine Variable, die in <code>Main</code> deklariert ist, gilt bis zum Ende von <code>Main</code>; man nennt sie <strong>lokale Variable</strong>.</p>
+<p>Jetzt wirkt das noch wie eine Nebensache. Ab Kapitel 7 bildest du mit <code>if</code>, Schleifen und Methoden ständig neue Blöcke – dann entscheidet der Gültigkeitsbereich darüber, <strong>wo</strong> du eine Variable deklarieren musst.</p>
+<h3 id="standardwerte">Standardwerte<a class="headerlink" href="#standardwerte" title="Permanent link">&para;</a></h3>
+<p>Aus Abschnitt 4.1 weißt du: Eine lokale Variable hat ohne Zuweisung <strong>keinen</strong> Wert, der Compiler verbietet das Lesen. Anders ist es bei den Plätzen eines Arrays, das du mit einer festen Größe anlegst – sie bekommen automatisch den <strong>Standardwert</strong> ihres Typs:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span><span class="w">       </span><span class="c1">// ein Array mit 3 Plätzen, noch ohne eigene Werte</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">punkte</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w">    </span><span class="c1">// 0</span>
+
+<span class="kt">bool</span><span class="p">[]</span><span class="w"> </span><span class="n">bestanden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">bool</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">bestanden</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="c1">// False</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Typ</th>
+<th>Standardwert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code>, <code>long</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>double</code>, <code>float</code>, <code>decimal</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>false</code> (in der Ausgabe <code>False</code>)</td>
+</tr>
+<tr>
+<td><code>string</code> und andere Referenztypen</td>
+<td><code>null</code> – „zeigt auf nichts", siehe Kapitel 5</td>
+</tr>
+</tbody>
+</table>
+<p>Merke dir die Zeile für <code>string</code>: Der Standardwert ist <strong>nicht</strong> der leere Text <code>""</code>, sondern <code>null</code>. Was das bedeutet und warum es Programme zum Absturz bringen kann, ist Thema von Kapitel 5.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Gemeinsam im Call, der Dozent teilt den Bildschirm:</p>
+<ol>
+<li>Variablen für einen Artikel anlegen (Bezeichnung, Preis als <code>decimal</code>, Bestand, lieferbar) und ausgeben.</li>
+<li>Absichtlich Fehler einbauen: <code>m</code>-Suffix weglassen, <code>'Text'</code> in einfachen Anführungszeichen – Fehlermeldungen gemeinsam lesen.</li>
+<li><code>int b = a;</code> und <code>int[] y = x;</code> nebeneinander schreiben, jeweils die Kopie ändern, beide ausgeben.</li>
+<li>Haltepunkt setzen (<span class="keys"><kbd class="key-f9">F9</kbd></span>), mit <span class="keys"><kbd class="key-f10">F10</kbd></span> schrittweise ausführen und das Fenster <strong>Lokal</strong> beobachten.</li>
+</ol>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Steckbrief</summary>
+<p>Lege in einem neuen Konsolenprojekt Variablen für einen Steckbrief an und gib sie aus:</p>
+<ul>
+<li>Vorname (Text)</li>
+<li>Alter in Jahren</li>
+<li>Körpergröße in Metern (z. B. 1,82)</li>
+<li>Anfangsbuchstabe des Wohnorts</li>
+<li>Hat einen Führerschein? (ja/nein)</li>
+</ul>
+<p>Wähle für jede Information einen passenden Datentyp. Die Ausgabe soll so aussehen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>Name: Ada
+Alter: 36
+Größe: 1,82 m
+Wohnort beginnt mit: B
+Führerschein: True
+</code></pre></div></td></tr></table></div>
+<details class="info">
+<summary>Tipp</summary>
+<p>Im Code schreibst du Kommazahlen mit <strong>Punkt</strong> (<code>1.82</code>). Auf einem deutschen Windows erscheint in der Ausgabe trotzdem ein Komma.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Steckbrief</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">vorname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Ada&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">36</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">groesse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.82</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">wohnortBuchstabe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;B&#39;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">bool</span><span class="w"> </span><span class="n">hatFuehrerschein</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Name: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vorname</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Alter: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">alter</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Größe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">groesse</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Wohnort beginnt mit: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wohnortBuchstabe</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Führerschein: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hatFuehrerschein</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>bool</code>-Werte werden als <code>True</code> bzw. <code>False</code> ausgegeben – mit großem Anfangsbuchstaben.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Kassenbon mit Konstante</summary>
+<p>Schreibe ein Programm, das für einen Einkauf den Bruttobetrag berechnet:</p>
+<ul>
+<li>Artikelbezeichnung: <code>USB-Kabel</code></li>
+<li>Nettopreis pro Stück: <code>4,99 €</code></li>
+<li>Menge: <code>3</code></li>
+<li>Mehrwertsteuersatz: <code>19 %</code> – als <strong>Konstante</strong></li>
+</ul>
+<p>Berechne Nettosumme, Mehrwertsteuerbetrag und Bruttosumme und gib alle drei aus.</p>
+<p><strong>Zusatzfrage:</strong> Warum wäre <code>double</code> für die Preise hier eine schlechte Wahl?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>19 % sind als Zahl <code>0.19</code>. <code>decimal</code>-Literale brauchen das Suffix <code>m</code>: <code>4.99m</code> und <code>0.19m</code>. Ein <code>int</code> darfst du direkt mit einem <code>decimal</code> multiplizieren (Abschnitt 4.3).</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Kassenbon</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">MwStSatz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.19m</span><span class="p">;</span>
+
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">artikel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;USB-Kabel&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">nettoPreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.99m</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">menge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">nettoSumme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nettoPreis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">menge</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">mwSt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nettoSumme</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MwStSatz</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">bruttoSumme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nettoSumme</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mwSt</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">menge</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; x &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">artikel</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Netto:  &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nettoSumme</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;MwSt:   &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mwSt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Brutto: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bruttoSumme</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe (deutsches System):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>3 x USB-Kabel
+Netto:  14,97 EUR
+MwSt:   2,8443 EUR
+Brutto: 17,8143 EUR
+</code></pre></div></td></tr></table></div>
+<p>Die vier Nachkommastellen sind hier in Ordnung: <code>decimal</code> rechnet exakt und zeigt das vollständige Ergebnis. Auf zwei Stellen runden musst du in dieser Aufgabe nicht.</p>
+<p><strong>Zusatzfrage:</strong> <code>double</code> speichert Dezimalbrüche wie 4,99 oder 0,19 nicht exakt. Bei vielen Rechenschritten entstehen Abweichungen im Cent-Bereich – bei Geld nicht akzeptabel. <code>decimal</code> rechnet dezimal exakt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Wer zeigt worauf?</summary>
+<p>Gegeben ist dieser Code:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">startwert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">kopie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">startwert</span><span class="p">;</span>
+<span class="n">kopie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">zweites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="p">;</span>
+<span class="n">zweites</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">startwert</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Was wird ausgegeben? Begründe mit den Begriffen <strong>Werttyp</strong>, <strong>Referenztyp</strong> und <strong>Verweis</strong>.</li>
+<li>Zeichne für den Zustand nach der letzten Zuweisung ein Bild mit allen vier Variablen und dem Heap – so wie im Tracer „Array kopieren" in Abschnitt 4.5.</li>
+<li>Ändere den Code so, dass <code>zweites</code> ein <strong>eigenes, unabhängiges</strong> Array mit denselben Startwerten ist. Welche Ausgabe entsteht dann?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Zu 3: Du kennst bereits eine Schreibweise, mit der ein <strong>neues</strong> Array entsteht. Die Werte darfst du einzeln aus <code>original</code> übernehmen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>1. Ausgabe:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>10
+30
+</code></pre></div></td></tr></table></div>
+<p><code>int</code> ist ein <strong>Werttyp</strong>: <code>kopie = startwert</code> kopiert den Wert 10. Die spätere Änderung von <code>kopie</code> betrifft <code>startwert</code> nicht.
+<code>int[]</code> ist ein <strong>Referenztyp</strong>: <code>zweites = original</code> kopiert nur den <strong>Verweis</strong>. Beide Variablen zeigen auf dasselbe Array, deshalb ist die Änderung über <code>zweites</code> auch über <code>original</code> sichtbar.</p>
+<p><strong>2. Bild mit Variablen und Heap:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th></th>
+<th>Heap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>startwert</code> = 10</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>kopie</code> = 20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>original</code></td>
+<td>→</td>
+<td><code>{ 1, 2, 30 }</code></td>
+</tr>
+<tr>
+<td><code>zweites</code></td>
+<td>→</td>
+<td>(dasselbe Array)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Unabhängiges Array:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">zweites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">original</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">original</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">original</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="p">};</span>
+<span class="n">zweites</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">original</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 3</span>
+</code></pre></div></td></tr></table></div>
+<p>Jetzt liegen <strong>zwei</strong> Arrays auf dem Heap. Die einzelnen <code>int</code>-Elemente sind Werttypen und werden beim Anlegen des zweiten Arrays kopiert.</p>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Mitgliedsausweis für den TSV Musterstadt</strong> · ca. 3 Stunden</p>
+<p>Der TSV Musterstadt möchte seine Mitgliederverwaltung digitalisieren. Du entwirfst das Datenmodell für ein Mitglied und baust daraus Schritt für Schritt ein Konsolenprogramm, das einen Mitgliedsausweis ausgibt. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen eine begründete Typentabelle, ein lauffähiges Programm <code>Mitgliedsausweis</code> und ein kleines Fehlerprotokoll vor.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Datenmodell planen · 30 min</summary>
+<p>Zu jedem Mitglied gibt es: Mitgliedsnummer, Vor- und Nachname, Geburtsjahr, Postleitzahl, Telefonnummer, Monatsbeitrag in Euro, Körpergröße in Metern, Geschlecht als Kürzel (<code>m</code>, <code>w</code>, <code>d</code>), „aktives Mitglied?" und die Anzahl der Trainingsteilnahmen im laufenden Jahr.</p>
+<ol>
+<li>Erstelle eine Tabelle mit den Spalten <em>Information – Variablenname – Datentyp – Begründung</em> für alle elf Angaben. Noch <strong>kein</strong> Code.</li>
+<li>Verwende sprechende Namen in camelCase.</li>
+<li>Markiere die zwei Angaben, bei denen du am längsten überlegt hast, und notiere, welche Alternative du verworfen hast.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> jede Angabe einen Namen, einen Typ und eine Begründung in einem Satz hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Stelle dir bei jeder Angabe die Frage aus Abschnitt 4.3: „Will ich damit rechnen?" Und: Was passiert mit einer Postleitzahl wie 01067, wenn sie als Zahl gespeichert wird?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Variablenname</th>
+<th>Typ</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mitgliedsnummer</td>
+<td><code>mitgliedsnummer</code></td>
+<td><code>int</code></td>
+<td>fortlaufende ganze Zahl (<code>string</code> ist vertretbar, wenn Nummern Buchstaben enthalten können)</td>
+</tr>
+<tr>
+<td>Vorname</td>
+<td><code>vorname</code></td>
+<td><code>string</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Nachname</td>
+<td><code>nachname</code></td>
+<td><code>string</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Geburtsjahr</td>
+<td><code>geburtsjahr</code></td>
+<td><code>int</code></td>
+<td>ganze Zahl, das Alter lässt sich daraus berechnen</td>
+</tr>
+<tr>
+<td>Postleitzahl</td>
+<td><code>postleitzahl</code></td>
+<td><code>string</code></td>
+<td>keine Rechnung, führende Null muss erhalten bleiben</td>
+</tr>
+<tr>
+<td>Telefonnummer</td>
+<td><code>telefonnummer</code></td>
+<td><code>string</code></td>
+<td>keine Rechnung; <code>+</code>, Leerzeichen, führende Null</td>
+</tr>
+<tr>
+<td>Monatsbeitrag</td>
+<td><code>monatsbeitrag</code></td>
+<td><code>decimal</code></td>
+<td>Geldbetrag</td>
+</tr>
+<tr>
+<td>Körpergröße</td>
+<td><code>groesseInMetern</code></td>
+<td><code>double</code></td>
+<td>Messwert mit Nachkommastellen</td>
+</tr>
+<tr>
+<td>Geschlecht</td>
+<td><code>geschlecht</code></td>
+<td><code>char</code></td>
+<td>genau ein Zeichen</td>
+</tr>
+<tr>
+<td>Aktiv?</td>
+<td><code>istAktiv</code></td>
+<td><code>bool</code></td>
+<td>Ja/Nein-Aussage</td>
+</tr>
+<tr>
+<td>Trainingsteilnahmen</td>
+<td><code>trainingsteilnahmen</code></td>
+<td><code>int</code></td>
+<td>Anzahl, ganze Zahl</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Variablen anlegen und Ausweis ausgeben · 30 min</summary>
+<ol>
+<li>Lege in Visual Studio ein Konsolenprojekt <code>Mitgliedsausweis</code> an (mit dem Häkchen aus Kapitel 2, damit <code>Main</code> sichtbar ist).</li>
+<li>Deklariere in <code>Main</code> alle elf Variablen aus deiner Tabelle und initialisiere sie mit Beispielwerten. Schreibe die Typen <strong>aus</strong> (kein <code>var</code>).</li>
+<li>Gib einen übersichtlichen Ausweis aus – eine Zeile pro Angabe, mit Beschriftung.</li>
+<li>Starte mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> und vergleiche: Wie werden <code>decimal</code>, <code>double</code> und <code>bool</code> in der Konsole dargestellt?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm ohne Fehler und ohne Warnungen startet und alle elf Angaben anzeigt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Denke an die Schreibweise der Literale: <code>12.50m</code> für <code>decimal</code>, <code>'w'</code> für <code>char</code>, <code>"01067"</code> für die Postleitzahl.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Mitgliedsausweis</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">mitgliedsnummer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1042</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">vorname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Samira&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">nachname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Yilmaz&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">geburtsjahr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1994</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">postleitzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;01067&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">telefonnummer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;+49 351 1234567&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">monatsbeitrag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.50m</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">groesseInMetern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.74</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="n">geschlecht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39;w&#39;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">bool</span><span class="w"> </span><span class="n">istAktiv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">trainingsteilnahmen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">37</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Mitglied Nr. &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mitgliedsnummer</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Name:        &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">vorname</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nachname</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Geburtsjahr: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geburtsjahr</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;PLZ:         &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">postleitzahl</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Telefon:     &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">telefonnummer</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Größe:       &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">groesseInMetern</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Geschlecht:  &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geschlecht</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Aktiv:       &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">istAktiv</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Trainings:   &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">trainingsteilnahmen</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Beitrag:     &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">monatsbeitrag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR / Monat&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Zu 4: Auf einem deutschen Windows erscheinen <code>12,50</code> und <code>1,74</code> mit <strong>Komma</strong>, obwohl im Code ein Punkt steht. <code>true</code> wird als <code>True</code> ausgegeben.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Konstanten und abgeleitete Werte · 30 min</summary>
+<ol>
+<li>Der Verein heißt immer gleich und erhebt eine einmalige Aufnahmegebühr von 25 €. Lege beides als <strong>Konstante</strong> an und gib den Vereinsnamen als Kopfzeile aus.</li>
+<li>Lege eine Konstante <code>AktuellesJahr</code> an und berechne daraus das <strong>Alter</strong> in einer neuen Variable.</li>
+<li>Berechne den <strong>Jahresbeitrag</strong> (12 Monatsbeiträge) und die <strong>Kosten im ersten Jahr</strong> (Jahresbeitrag plus Aufnahmegebühr). Gib alle drei Werte aus.</li>
+<li>Rechne die drei Ergebnisse <strong>vor dem Start</strong> von Hand aus und vergleiche.</li>
+<li>Der Vorstand schlägt vor, statt des Geburtsjahrs direkt das Alter zu speichern. Notiere in zwei Sätzen, was dagegen spricht.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> deine von Hand berechneten Werte mit der Konsolenausgabe übereinstimmen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Konstanten beginnen mit einem Großbuchstaben und brauchen ihren Wert direkt bei der Deklaration. <code>decimal</code> und <code>int</code> darfst du miteinander multiplizieren – das Ergebnis ist <code>decimal</code> (Abschnitt 4.3).</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Neu am Anfang von <code>Main</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Vereinsname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;TSV Musterstadt&quot;</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">Aufnahmegebuehr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">25.00m</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">AktuellesJahr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2026</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Neu nach den Variablen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AktuellesJahr</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geburtsjahr</span><span class="p">;</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">jahresbeitrag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">monatsbeitrag</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">kostenErstesJahr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jahresbeitrag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Aufnahmegebuehr</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Vereinsname</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; ===&quot;</span><span class="p">);</span>
+<span class="c1">// ... bisherige Ausgaben ...</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Alter:       &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">alter</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Jahr:        &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">jahresbeitrag</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Aufnahme:    &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Aufnahmegebuehr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR einmalig&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;1. Jahr:     &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">kostenErstesJahr</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Mit den Beispielwerten: Alter <code>32</code> (2026 − 1994), Jahresbeitrag <code>150,00</code> (12 × 12,50), erstes Jahr <code>175,00</code> (150,00 + 25,00).</p>
+<p>Zu 5: Das Alter ändert sich jedes Jahr – ein gespeicherter Wert wäre schnell falsch. Das Geburtsjahr bleibt immer gültig, das Alter lässt sich daraus berechnen. Grundsatz: <strong>Speichere die unveränderliche Information, berechne die abgeleitete.</strong></p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Grenzen ausloten – Fehlerprotokoll · 30 min</summary>
+<p>Jetzt machst du dein Programm absichtlich kaputt – immer <strong>eine</strong> Änderung, Build mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span>, Meldung notieren, Änderung zurücknehmen.</p>
+<p>Führe ein Protokoll mit den Spalten <em>Experiment – meine Vermutung – Fehlercode und Meldung – Erklärung</em>:</p>
+<ol>
+<li>Entferne das <code>m</code> bei <code>12.50m</code>.</li>
+<li>Schreibe den Vornamen in einfache Anführungszeichen: <code>'Samira'</code>.</li>
+<li>Weise der Konstante <code>Aufnahmegebuehr</code> weiter unten einen neuen Wert zu.</li>
+<li>Deklariere <code>int gaeste;</code> ohne Wert und gib <code>gaeste</code> aus.</li>
+<li>Ändere <code>trainingsteilnahmen</code> auf den Typ <code>byte</code> und den Wert <code>300</code>. Prüfe vorher im Datentyp-Labor (Abschnitt 4.2), was <code>byte</code> aufnehmen kann.</li>
+<li>Kein Compilerfehler, trotzdem falsch: Lege zusätzlich <code>int plzAlsZahl = 01067;</code> an und gib die Variable aus. Was fällt auf?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Protokoll sechs Zeilen hat und das Programm am Ende wieder fehlerfrei läuft.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Notiere deine Vermutung wirklich <strong>vor</strong> dem Build – so merkst du, wo dein Bild von den Datentypen noch nicht stimmt. Die vollständige Meldung steht in der Fehlerliste.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Experiment</th>
+<th>Meldung (sinngemäß)</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>decimal monatsbeitrag = 12.50;</code></td>
+<td>CS0664 – ein <code>double</code>-Literal kann nicht implizit in <code>decimal</code> konvertiert werden, Suffix <code>M</code> verwenden</td>
+<td>Eine Zahl mit Punkt ist immer <code>double</code>; erst <code>m</code> macht daraus <code>decimal</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>string vorname = 'Samira';</code></td>
+<td>CS1012 – zu viele Zeichen im Zeichenliteral</td>
+<td>Einfache Anführungszeichen sind für <strong>ein</strong> Zeichen (<code>char</code>) reserviert</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Aufnahmegebuehr = 30.00m;</code></td>
+<td>CS0131 – die linke Seite einer Zuweisung muss eine Variable sein</td>
+<td>Konstanten dürfen nach der Deklaration nicht geändert werden</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>int gaeste; Console.WriteLine(gaeste);</code></td>
+<td>CS0165 – Verwendung der nicht zugewiesenen lokalen Variablen</td>
+<td>Erst zuweisen, dann lesen</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>byte trainingsteilnahmen = 300;</code></td>
+<td>CS0031 – der Konstantenwert 300 kann nicht in <code>byte</code> konvertiert werden</td>
+<td><code>byte</code> reicht nur von 0 bis 255</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>int plzAlsZahl = 01067;</code></td>
+<td>keine Meldung – Ausgabe <code>1067</code></td>
+<td>Die führende Null geht verloren: Der Compiler prüft den Typ, nicht den Sinn. Deshalb <code>string</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Die genauen Meldungstexte können je nach Visual-Studio-Version leicht abweichen – entscheidend sind Code und Ursache.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Wert kopieren oder Verweis kopieren? · 35 min</summary>
+<p>Der Verein möchte die Trainingsteilnahmen der letzten drei Monate festhalten und ein zweites Mitglied „als Kopie" anlegen.</p>
+<ol>
+<li>Ergänze am Ende von <code>Main</code> den folgenden Code – <strong>noch nicht starten</strong>:</li>
+</ol>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">nummerNeu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mitgliedsnummer</span><span class="p">;</span>
+<span class="n">nummerNeu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nummerNeu</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">teilnahmenProMonat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">sicherung</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teilnahmenProMonat</span><span class="p">;</span>
+<span class="n">sicherung</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">99</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">mitgliedsnummer</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nummerNeu</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">teilnahmenProMonat</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">sicherung</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Schreibe deine Vorhersage der vier Ausgabezeilen auf und zeichne für die beiden Arrays ein Bild mit Variablen und Heap – so wie im Baustein „Array kopieren" in Abschnitt 4.5.</li>
+<li>Starte das Programm und vergleiche.</li>
+<li>Sieh dem Programm bei der Arbeit zu: Klicke in die Zeile <code>int nummerNeu = …</code> und drücke <span class="keys"><kbd class="key-f9">F9</kbd></span> – der rote Punkt am Rand ist ein <strong>Haltepunkt</strong>. Starte mit <span class="keys"><kbd class="key-f5">F5</kbd></span>; das Programm hält an dieser Zeile an. Mit <span class="keys"><kbd class="key-f10">F10</kbd></span> führst du jeweils <strong>eine</strong> Zeile aus. Unten im Fenster <strong>Lokal</strong> siehst du alle Variablen mit ihren aktuellen Werten (falls es fehlt: Menü <em>Debuggen → Fenster → Lokal</em>); Arrays klappst du mit dem kleinen Pfeil auf. Beobachte, was sich bei <code>sicherung[0] = 99;</code> ändert. Mit <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> beendest du den Durchlauf, ein weiteres <span class="keys"><kbd class="key-f9">F9</kbd></span> entfernt den Haltepunkt.</li>
+<li>Berechne mit <code>teilnahmenProMonat[1]</code> und <code>teilnahmenProMonat[2]</code> die Summe der Monate zwei und drei und gib sie aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> du in einem Satz erklären kannst, warum sich <code>mitgliedsnummer</code> nicht geändert hat, <code>teilnahmenProMonat[0]</code> aber schon.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>int</code> ist ein Werttyp, <code>int[]</code> ein Referenztyp. Frag dich bei jeder Zuweisung mit <code>=</code>: Wird hier ein <strong>Wert</strong> kopiert oder ein <strong>Verweis</strong>?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>1042
+1043
+99
+99
+</code></pre></div></td></tr></table></div>
+<p><code>int nummerNeu = mitgliedsnummer;</code> kopiert den <strong>Wert</strong> 1042 – danach sind es zwei unabhängige Zahlen. <code>int[] sicherung = teilnahmenProMonat;</code> kopiert nur den <strong>Verweis</strong>: Es gibt weiterhin ein einziges Array mit zwei Namen. Die „Sicherung" ist also keine.</p>
+<p>Zu 5:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teilnahmenProMonat</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">teilnahmenProMonat</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Monat 2 und 3: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="p">);</span><span class="w">   </span><span class="c1">// 25</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Selbst-Review und Abschluss-Check · 25 min</summary>
+<ol>
+<li><strong>Selbst-Review (15 min):</strong> Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, und prüfe ihn anhand der Checkliste. Notiere <strong>eine Stelle, die dir gut gelungen ist, und eine, die du verbessern kannst</strong> – und setze die Verbesserung um.</li>
+<li>Sind alle Namen sprechend und in camelCase, Konstanten mit Großbuchstaben?</li>
+<li>Stehen Postleitzahl und Telefonnummer in einem <code>string</code>, der Beitrag in <code>decimal</code>?</li>
+<li>Gibt es „nackte" Zahlen im Code, die besser eine Konstante wären?</li>
+<li>Baut das Programm ohne Warnungen?</li>
+<li><strong>Abschluss-Check (10 min):</strong> Hake ab, was vorliegt:</li>
+<li>Typentabelle mit Begründung für jeden Typ</li>
+<li>lauffähiges Programm <code>Mitgliedsausweis</code>, das den Ausweis vollständig ausgibt</li>
+<li>Fehlerprotokoll mit sechs Einträgen</li>
+<li>eine Stelle im Code, an der du den Unterschied zwischen Wert- und Verweiskopie zeigen kannst</li>
+</ol>
+<p><strong>Reflexion:</strong> Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<p><strong>Fertig, wenn:</strong> du eine Verbesserung aus deinem Selbst-Review umgesetzt und deine Reflexion notiert hast.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ein gutes Ergebnis erkennst du an diesen Punkten:</p>
+<ul>
+<li>Jeder Typ in der Tabelle ist begründet; Postleitzahl und Telefonnummer sind <code>string</code>, der Beitrag ist <code>decimal</code>.</li>
+<li>Vereinsname, Aufnahmegebühr und aktuelles Jahr sind Konstanten.</li>
+<li>Alter, Jahresbeitrag und Kosten im ersten Jahr werden <strong>berechnet</strong>, nicht eingetippt.</li>
+<li>Das Fehlerprotokoll hat sechs Einträge mit Erklärung.</li>
+<li>Du kannst den Unterschied zwischen Wert- und Verweiskopie am eigenen Code zeigen.</li>
+</ul>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Ausweis mit Eingabe · 20 min</summary>
+<p>Bisher stehen alle Werte fest im Code. Mache den Ausweis interaktiv – mit den Mitteln aus Kapitel 2:</p>
+<ol>
+<li>Lies Vorname, Nachname und Postleitzahl mit <code>Console.ReadLine()</code> ein.</li>
+<li>Lies das Geburtsjahr ein und wandle es mit <code>int.Parse(…)</code> in eine Zahl um.</li>
+<li>Starte das Programm zweimal mit unterschiedlichen Personen.</li>
+<li>Gib beim Geburtsjahr einmal <code>neunzehnhundert</code> ein. Was passiert? Notiere die Meldung – das Problem lösen wir in Kapitel 5.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> der Ausweis die eingegebenen Daten und das daraus berechnete Alter zeigt.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Vorname: &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">vorname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Nachname: &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">nachname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Postleitzahl: &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">postleitzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Geburtsjahr: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">geburtsjahr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+</code></pre></div></td></tr></table></div>
+<p>Diese Zeilen <strong>ersetzen</strong> die bisherigen Deklarationen der vier Variablen.</p>
+<p>Die grünen Wellenlinien bei <code>ReadLine()</code> sind Warnungen – sie werden in Kapitel 5 erklärt. Bei der Eingabe <code>neunzehnhundert</code> bricht das Programm mit einer <code>FormatException</code> ab: <code>int.Parse</code> kann den Text nicht als Zahl lesen.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Alles auf var umstellen · 15 min</summary>
+<ol>
+<li>Ersetze bei allen lokalen Variablen den ausgeschriebenen Typ durch <code>var</code>. Ausnahme: Die Array-Zeile mit <code>{ 12, 15, 10 }</code> behält ihren Typ <code>int[]</code> – bei dieser Kurzschreibweise lässt der Compiler <code>var</code> nicht zu.</li>
+<li>Fahre mit der Maus über jedes <code>var</code>: Welchen Typ hat der Compiler abgeleitet?</li>
+<li>Entferne jetzt bei <code>var monatsbeitrag = 12.50m;</code> das <code>m</code>. An welcher Stelle meldet der Compiler jetzt einen Fehler – und warum ist das tückisch?</li>
+<li>Versuche, auch die Konstanten mit <code>var</code> zu schreiben. Was meldet der Compiler?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> du erklären kannst, warum <code>var</code> bei Geldbeträgen besondere Aufmerksamkeit braucht.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Der Compiler leitet genau die Typen ab, die du vorher ausgeschrieben hattest – <code>var</code> ändert am Typ nichts. Die Zeile <code>int[] teilnahmenProMonat = { 12, 15, 10 };</code> behält den ausgeschriebenen Typ – <code>var</code> mit der Kurzschreibweise <code>{ … }</code> ist ein Compilerfehler (CS0820).</p>
+<p>Zu 3: Ohne <code>m</code> ist <code>12.50</code> ein <code>double</code>-Literal, also wird <code>monatsbeitrag</code> still zu <code>double</code> – und <code>jahresbeitrag</code> gleich mit. In diesen Zeilen gibt es keinen Fehler mehr, der dich warnt. Erst weiter unten bei <code>jahresbeitrag + Aufnahmegebuehr</code> meldet der Compiler einen Fehler, weil <code>double</code> und <code>decimal</code> nicht gemischt werden dürfen (Abschnitt 4.3). Mit ausgeschriebenem Typ fällt der Fehler direkt dort auf, wo er entsteht.</p>
+<p>Zu 4: <code>const var …</code> ist nicht erlaubt – bei Konstanten muss der Typ ausgeschrieben werden.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Abschlussquiz: Variablen und Datentypen&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Warum meldet der Compiler hier einen Fehler?&quot;, &quot;code&quot;: &quot;int summe;\nConsole.WriteLine(summe);\n&quot;, &quot;options&quot;: [&quot;`summe` hat noch keinen Wert bekommen&quot;, &quot;`int` kann man nicht ausgeben&quot;, &quot;Der Name `summe` ist ein Schlüsselwort&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Fehler CS0165: Lokale Variablen müssen einen Wert haben, bevor man sie liest.&quot;}, {&quot;q&quot;: &quot;Welcher Typ ist für den Rechnungsbetrag 149,95 € am besten geeignet?&quot;, &quot;options&quot;: [&quot;`int`&quot;, &quot;`decimal`&quot;, &quot;`double`&quot;, &quot;`string`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Geldbeträge gehören in `decimal`, weil dort Dezimalbrüche exakt gespeichert werden: `149.95m`.&quot;}, {&quot;q&quot;: &quot;Was gibt dieses Programm aus?&quot;, &quot;code&quot;: &quot;int[] x = { 10, 20 };\nint[] y = x;\ny[1] = 0;\nConsole.WriteLine(x[1]);\n&quot;, &quot;options&quot;: [&quot;20&quot;, &quot;10&quot;, &quot;0&quot;, &quot;Es gibt einen Compilerfehler&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Arrays sind Referenztypen: `x` und `y` zeigen auf dasselbe Array. Die Änderung über `y` ist auch über `x` sichtbar.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen über `var` stimmen?&quot;, &quot;options&quot;: [&quot;Der Compiler leitet den Typ aus dem zugewiesenen Wert ab&quot;, &quot;Eine `var`-Variable kann später einen Wert eines anderen Typs aufnehmen&quot;, &quot;`var x;` ohne Wert ist nicht erlaubt&quot;, &quot;`var` macht das Programm langsamer&quot;], &quot;correct&quot;: [0, 2], &quot;explain&quot;: &quot;`var` ist nur eine Schreibabkürzung. Der Typ steht beim Build fest – ohne Startwert kann der Compiler ihn nicht ableiten.&quot;}, {&quot;q&quot;: &quot;Welches Literal passt zum Typ `char`?&quot;, &quot;options&quot;: [&quot;`\&quot;A\&quot;`&quot;, &quot;`&#x27;A&#x27;`&quot;, &quot;`A`&quot;, &quot;`&#x27;AB&#x27;`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Ein `char` ist genau ein Zeichen in einfachen Anführungszeichen. `\&quot;A\&quot;` wäre ein `string`.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel3/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 3 – Grundgerüst und Syntax">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 3 – Grundgerüst und Syntax
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel5/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 5 – Konvertierungen und Null-Werte">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 5 – Konvertierungen und Null-Werte
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

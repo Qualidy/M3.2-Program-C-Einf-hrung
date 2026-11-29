@@ -1,0 +1,2320 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel4/">
+      
+      
+        <link rel="next" href="../kapitel6/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 5 – Konvertierungen und Null-Werte - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-5-konvertierungen-und-null-werte" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 5 – Konvertierungen und Null-Werte
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#51-implizit-und-explizit-konvertieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Implizit und explizit konvertieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Implizit und explizit konvertieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implizit-wenn-nichts-verloren-gehen-kann" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implizit: Wenn nichts verloren gehen kann
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explizit-der-cast" class="md-nav__link">
+    <span class="md-ellipsis">
+      Explizit: Der Cast
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-text-in-zahlen-umwandeln-parse" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Text in Zahlen umwandeln: Parse
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Text in Zahlen umwandeln: Parse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#von-text-zu-zahl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Von Text zu Zahl
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#von-zahl-zu-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      Von Zahl zu Text
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#komma-oder-punkt-die-kultur-entscheidet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Komma oder Punkt? Die Kultur entscheidet
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-sicher-umwandeln-tryparse" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Sicher umwandeln: TryParse
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Sicher umwandeln: TryParse">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schritt-fur-schritt" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schritt für Schritt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#das-muster-fur-benutzereingaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      Das Muster für Benutzereingaben
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-convert-und-alle-wege-im-vergleich" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Convert und alle Wege im Vergleich
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-null-und-nullable-typen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 null und Nullable-Typen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 null und Nullable-Typen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#was-null-bedeutet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was null bedeutet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#string-und-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      string und string?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nullable-werttypen-int" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nullable-Werttypen: int?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sicher-zugreifen-mit-und" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sicher zugreifen mit ?? und ?.
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-welcher-weg-wann" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 Welcher Weg wann?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-5-konvertierungen-und-null-werte">Kapitel 5 – Konvertierungen und Null-Werte<a class="headerlink" href="#kapitel-5-konvertierungen-und-null-werte" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Implizite</strong> und <strong>explizite</strong> Konvertierungen unterscheiden und Informationsverlust erkennen</li>
+<li>Text in Zahlen umwandeln und zurück – mit <code>Parse</code>, <code>TryParse</code>, <code>Convert</code> und <code>ToString</code></li>
+<li>Erklären, warum <strong>Komma und Punkt</strong> bei Ein- und Ausgabe von der Kultur abhängen</li>
+<li>Benutzereingaben <strong>absturzsicher</strong> verarbeiten</li>
+<li>Erklären, was <code>null</code> bedeutet, und mit <strong>Nullable-Typen</strong>, <code>??</code> und <code>?.</code> sicher damit umgehen</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Ein Programm fragt: „Wie alt bist du?" Jemand tippt <code>zwölf</code>, jemand anderes drückt nur <span class="keys"><kbd class="key-enter">Enter</kbd></span>.
+Schreibt in den Chat: <strong>Was soll das Programm in diesen Fällen tun?</strong></p>
+</div>
+<hr />
+<h2 id="51-implizit-und-explizit-konvertieren">5.1 Implizit und explizit konvertieren<a class="headerlink" href="#51-implizit-und-explizit-konvertieren" title="Permanent link">&para;</a></h2>
+<p>In Kapitel 4 hast du gelernt: Jede Variable hat einen festen Typ, und der ändert sich nie. Trotzdem müssen Werte ständig den Typ wechseln – die Stückzahl (<code>int</code>) wird mit einem Preis (<code>decimal</code>) verrechnet, ein Messwert (<code>double</code>) soll als ganze Zahl angezeigt werden. Der Typ der <strong>Variable</strong> bleibt, aber vom <strong>Wert</strong> entsteht eine Kopie in einem anderen Typ. Das nennt man <strong>Konvertierung</strong>.</p>
+<h3 id="implizit-wenn-nichts-verloren-gehen-kann">Implizit: Wenn nichts verloren gehen kann<a class="headerlink" href="#implizit-wenn-nichts-verloren-gehen-kann" title="Permanent link">&para;</a></h3>
+<p>Schüttest du ein kleines Glas in einen großen Eimer, geht nichts daneben. Genauso ist es, wenn der Zieltyp jeden Wert des Ausgangstyps aufnehmen kann: C# wandelt dann <strong>automatisch</strong> um, ohne dass du etwas schreiben musst. Das heißt <strong>implizite Konvertierung</strong>.</p>
+<pre class="mermaid"><code>flowchart LR
+    A([int]) --&gt; B([long])
+    B --&gt; C([double])
+    A --&gt; D([decimal])</code></pre>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">gross</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w">          </span><span class="c1">// implizit: int passt immer in long</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">komma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w">        </span><span class="c1">// implizit: 42 wird zu 42.0</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">komma</span><span class="p">);</span><span class="w">     </span><span class="c1">// 42</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Pfeile gelten nur in <strong>eine</strong> Richtung. Den Weg zurück – vom Eimer ins Glas – geht C# nicht von selbst.</p>
+<h3 id="explizit-der-cast">Explizit: Der Cast<a class="headerlink" href="#explizit-der-cast" title="Permanent link">&para;</a></h3>
+<p>Passt der Wert möglicherweise nicht in den Zieltyp, verweigert der Compiler die Umwandlung. Du musst sie mit einem <strong>Cast</strong> ausdrücklich verlangen: dem Zieltyp in runden Klammern vor dem Wert. Damit sagst du dem Compiler: „Ich weiß, dass dabei etwas verloren gehen kann – mach es trotzdem."</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.99</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">falsch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preis</span><span class="p">;</span><span class="w">           </span><span class="c1">// Fehler CS0266: geht nicht implizit</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">euro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">preis</span><span class="p">;</span><span class="w">        </span><span class="c1">// explizit (Cast): 3</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="mf">7.9</span><span class="p">);</span><span class="w">      </span><span class="c1">// 7   – Nachkommastellen fallen weg</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="o">-</span><span class="mf">2.7</span><span class="p">);</span><span class="w">     </span><span class="c1">// -2  – auch bei negativen Zahlen: Richtung 0</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="mf">0.99</span><span class="p">);</span><span class="w">     </span><span class="c1">// 0</span>
+</code></pre></div></td></tr></table></div>
+<p>Zwischen <code>double</code> und <code>decimal</code> wandelt C# <strong>nie</strong> automatisch um – hier brauchst du in beide Richtungen einen Cast, etwa <code>(decimal)liter * literpreis</code>. Ein Cast gilt nur für den Wert direkt dahinter; soll eine ganze Rechnung umgewandelt werden, klammerst du sie: <code>(int)(a + b)</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ein Cast schneidet ab – er rundet nicht</p>
+<p><code>(int)3.99</code> ergibt <code>3</code>, nicht <code>4</code>. Und passt ein Wert gar nicht in den Zieltyp (z. B. 3 Milliarden in ein <code>int</code>), entsteht <strong>ohne Fehlermeldung</strong> ein falsches Ergebnis (Überlauf). Die Verantwortung liegt bei dir.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Was beim Überlauf passiert – und wie man ihn sichtbar macht</summary>
+<p>Ein <code>long</code> mit dem Wert 3 Milliarden passt nicht in ein <code>int</code>, dessen Grenze bei rund 2,1 Milliarden liegt. Der Cast kopiert einfach die unteren 32 Bit – heraus kommt eine völlig andere Zahl:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">long</span><span class="w"> </span><span class="n">einwohner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000000000</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">zuKlein</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">einwohner</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">zuKlein</span><span class="p">);</span><span class="w">       </span><span class="c1">// -1294967296</span>
+</code></pre></div></td></tr></table></div>
+<p>Wer lieber einen Absturz als ein falsches Ergebnis möchte, schreibt <code>checked((int)einwohner)</code>. Dann löst der Überlauf eine <code>OverflowException</code> aus. In Programmen, die mit Geld oder Messwerten rechnen, ist ein lauter Fehler fast immer besser als ein stiller.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Vorhersage: Was macht der Cast?&quot;, &quot;code&quot;: &quot;double preis = 3.99;\nint euro = (int)preis;\nint negativ = (int)-2.7;\nint summe = (int)(2.5 + 2.4);\nConsole.WriteLine(euro);\nConsole.WriteLine(negativ);\nConsole.WriteLine(summe);\n&quot;, &quot;answer&quot;: &quot;3\n-2\n4\n&quot;, &quot;hint&quot;: &quot;Ein Cast rundet nicht – er schneidet die Nachkommastellen ab.&quot;, &quot;explain&quot;: &quot;`(int)3.99` → 3 und `(int)-2.7` → −2: Abgeschnitten wird immer **in Richtung 0**. In Zeile 4 wird zuerst die Klammer berechnet (`2.5 + 2.4` = 4.9), dann abgeschnitten: 4.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="52-text-in-zahlen-umwandeln-parse">5.2 Text in Zahlen umwandeln: <code>Parse</code><a class="headerlink" href="#52-text-in-zahlen-umwandeln-parse" title="Permanent link">&para;</a></h2>
+<p><code>Console.ReadLine()</code> liefert <strong>immer Text</strong> – auch bei der Eingabe <code>42</code> bekommst du den String <code>"42"</code>: die Zeichen <code>4</code> und <code>2</code>, keine Zahl. Rechnen lässt sich damit nicht. Ein Cast hilft hier nicht weiter (<code>(int)"42"</code> ist ein Compilerfehler), denn Text und Zahl sind grundverschieden gespeichert. Der Text muss <strong>gelesen und gedeutet</strong> werden – englisch <em>to parse</em>.</p>
+<h3 id="von-text-zu-zahl">Von Text zu Zahl<a class="headerlink" href="#von-text-zu-zahl" title="Permanent link">&para;</a></h3>
+<p>Jeder Zahlentyp bringt dafür eine Methode <code>Parse</code> mit:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">&quot;42&quot;</span><span class="p">);</span><span class="w">             </span><span class="c1">// 42</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">groesse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">double</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">&quot;1,82&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// 1.82 (auf deutschem System)</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">mitLeerzeichen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">&quot; 7 &quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// 7 – Leerzeichen am Rand stören nicht</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">kaputt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">&quot;zwölf&quot;</span><span class="p">);</span><span class="w">         </span><span class="c1">// 💥 FormatException – das Programm bricht ab</span>
+</code></pre></div></td></tr></table></div>
+<p>Kann der Text nicht als Zahl gelesen werden, wirft <code>Parse</code> eine <strong>Ausnahme</strong> (<em>Exception</em>): <code>FormatException</code> bei ungültigem oder leerem Text (für <code>int.Parse</code> ist schon <code>"17,0"</code> ungültig), <code>OverflowException</code> bei zu großen Zahlen, <code>ArgumentNullException</code> bei <code>null</code>. Eine Ausnahme, um die sich niemand kümmert, beendet das Programm – das ist der „Absturz", den du in Kapitel 2 schon gesehen hast.</p>
+<h3 id="von-zahl-zu-text">Von Zahl zu Text<a class="headerlink" href="#von-zahl-zu-text" title="Permanent link">&para;</a></h3>
+<p>Der Rückweg ist ungefährlich, denn jede Zahl lässt sich als Text schreiben. Dafür hat jeder Wert die Methode <code>ToString()</code>. Oft brauchst du sie gar nicht selbst aufzurufen: Beim Verketten mit <code>+</code> und in der String-Interpolation erledigt C# das automatisch.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">punkte</span><span class="p">.</span><span class="n">ToString</span><span class="p">();</span><span class="w">              </span><span class="c1">// &quot;42&quot;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Punkte: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">punkte</span><span class="p">);</span><span class="w">       </span><span class="c1">// Punkte: 42  – automatisch umgewandelt</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Punkte: {punkte}&quot;</span><span class="p">);</span><span class="w">       </span><span class="c1">// Punkte: 42</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="n">anteil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">anteil</span><span class="p">.</span><span class="n">ToString</span><span class="p">());</span><span class="w">         </span><span class="c1">// 0,5  – deutsches System: Komma</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="komma-oder-punkt-die-kultur-entscheidet">Komma oder Punkt? Die Kultur entscheidet<a class="headerlink" href="#komma-oder-punkt-die-kultur-entscheidet" title="Permanent link">&para;</a></h3>
+<p>Die letzte Zeile zeigt eine Falle. Im <strong>Quellcode</strong> schreibst du <code>0.5</code> – immer mit Punkt, egal wo auf der Welt. Bei <strong>Ein- und Ausgabe</strong> richtet sich .NET dagegen nach der Spracheinstellung des Betriebssystems, der <strong>Kultur</strong>. In Deutschland (<code>de-DE</code>) ist das <strong>Komma</strong> das Dezimaltrennzeichen und der Punkt trennt die Tausender – in den USA ist es genau umgekehrt.</p>
+<table>
+<thead>
+<tr>
+<th>Eingabetext</th>
+<th><code>double.Parse</code> auf deutschem System</th>
+<th>Warum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"3,5"</code></td>
+<td>3,5</td>
+<td>Komma = Dezimaltrennzeichen</td>
+</tr>
+<tr>
+<td><code>"3.5"</code></td>
+<td><strong>35</strong></td>
+<td>der Punkt gilt als Tausenderpunkt und wird überlesen</td>
+</tr>
+<tr>
+<td><code>"1.000"</code></td>
+<td>1000</td>
+<td>Tausenderpunkt</td>
+</tr>
+<tr>
+<td><code>"1,000"</code></td>
+<td>1</td>
+<td>eins Komma null null null</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Kultur: Die 35 ist kein Absturz</p>
+<p><code>double.Parse("3.5")</code> ergibt auf einem deutschen Windows <strong>35</strong> – ohne Fehlermeldung. Das Programm rechnet einfach mit einer zehnmal zu großen Zahl weiter. Solche Fehler findest du nur, wenn du Eingaben mit Punkt <strong>und</strong> mit Komma testest.</p>
+</div>
+<p>Teste im Labor nacheinander <code>3.5</code>, <code>3,5</code>, <code>1.000</code> und eine leere Eingabe – jeweils in beiden Kulturen. Setze dann den Haken bei <code>s = null</code>.</p>
+<details class="info">
+<summary>Exkurs: Die Kultur selbst festlegen</summary>
+<p>Manchmal soll ein Programm überall gleich arbeiten – etwa beim Lesen einer Datei, in der Zahlen immer mit Punkt stehen. Dann gibst du die Kultur ausdrücklich an. Die „neutrale" Kultur heißt <code>InvariantCulture</code> und verhält sich wie die englische Schreibweise:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Globalization</span><span class="p">;</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="n">wert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">double</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="s">&quot;3.5&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">CultureInfo</span><span class="p">.</span><span class="n">InvariantCulture</span><span class="p">);</span><span class="w">   </span><span class="c1">// 3.5 – überall</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">wert</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="n">CultureInfo</span><span class="p">.</span><span class="n">InvariantCulture</span><span class="p">));</span><span class="w">    </span><span class="c1">// 3.5 – mit Punkt</span>
+</code></pre></div></td></tr></table></div>
+<p>Faustregel aus der Praxis: Was ein <strong>Mensch</strong> tippt oder liest, folgt seiner Kultur. Was <strong>Programme</strong> untereinander austauschen (Dateien, Schnittstellen), nutzt <code>InvariantCulture</code>.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;parse&quot;, &quot;title&quot;: &quot;Parse-Labor: Was passiert mit dieser Eingabe?&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="53-sicher-umwandeln-tryparse">5.3 Sicher umwandeln: <code>TryParse</code><a class="headerlink" href="#53-sicher-umwandeln-tryparse" title="Permanent link">&para;</a></h2>
+<p>Ein Programm, das bei einem Tippfehler abstürzt, ist unbrauchbar. Menschen vertippen sich, drücken zu früh <span class="keys"><kbd class="key-enter">Enter</kbd></span> oder schreiben „zwölf" statt „12" – das ist der Normalfall, kein Ausnahmefall. Ein gutes Programm rechnet damit.</p>
+<p><code>TryParse</code> <strong>versucht</strong> die Umwandlung und meldet per <code>bool</code>, ob es geklappt hat – ganz ohne Ausnahme. Die Methode liefert also gleich <strong>zwei</strong> Ergebnisse: die Antwort „hat es geklappt?" als Rückgabewert und die Zahl selbst über einen zweiten Weg.</p>
+<h3 id="schritt-fur-schritt">Schritt für Schritt<a class="headerlink" href="#schritt-fur-schritt" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">hatGeklappt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="s">&quot;42&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">hatGeklappt</span><span class="p">);</span><span class="w">    </span><span class="c1">// True</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">zahl</span><span class="p">);</span><span class="w">           </span><span class="c1">// 42</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">nochmal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="s">&quot;zwölf&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">andereZahl</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nochmal</span><span class="p">);</span><span class="w">        </span><span class="c1">// False</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">andereZahl</span><span class="p">);</span><span class="w">     </span><span class="c1">// 0</span>
+</code></pre></div></td></tr></table></div>
+<p>Das Schlüsselwort <code>out</code> bedeutet: „In diese Variable schreibt die Methode ihr Ergebnis hinein." Mit <code>out int zahl</code> wird die Variable an Ort und Stelle deklariert – du musst sie nicht vorher anlegen. Bei Misserfolg steht dort <code>0</code>. <code>Parse</code> und <code>TryParse</code> gibt es für jeden Zahlentyp, z. B. <code>double.TryParse</code> und <code>decimal.Parse</code>.</p>
+<p>Die <code>0</code> allein sagt dir allerdings nicht, ob jemand wirklich <code>0</code> eingetippt hat oder Unsinn. Entscheidend ist deshalb immer der <code>bool</code>-Wert.</p>
+<h3 id="das-muster-fur-benutzereingaben">Das Muster für Benutzereingaben<a class="headerlink" href="#das-muster-fur-benutzereingaben" title="Permanent link">&para;</a></h3>
+<p>Mit dem <code>bool</code> muss das Programm zwei Wege gehen können: weiterrechnen oder eine Meldung ausgeben. Dafür braucht es eine Verzweigung. Das <code>if</code> lernst du in <strong>Kapitel 7</strong> genau kennen – lies es hier als „wenn … sonst …":</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie alt bist du? &quot;</span><span class="p">);</span>
+<span class="kt">string?</span><span class="w"> </span><span class="n">eingabe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">eingabe</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Nächstes Jahr bist du &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Das war keine gültige ganze Zahl.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Lies den Kopf als Satz: „<strong>Wenn</strong> sich die Eingabe in ein <code>int</code> umwandeln lässt, <strong>dann</strong> …". Im ersten Block steht alles, was die Zahl braucht – nur dort ist sicher, dass <code>alter</code> einen sinnvollen Wert hat. Im <code>else</code>-Block steht die Reaktion auf die Fehleingabe.</p>
+<p><strong>Merke:</strong> <code>Parse</code> für Texte, die <em>sicher</em> eine Zahl enthalten. <code>TryParse</code> für alles, was ein Mensch eingetippt hat.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Tracer: TryParse mit gültiger und ungültiger Eingabe&quot;, &quot;intro&quot;: &quot;Zwei Eingaben, zwei Versuche. Beobachte die `bool`-Variablen und was in `zahl1` und `zahl2` landet.&quot;, &quot;code&quot;: &quot;string eingabe1 = \&quot;42\&quot;;\nstring eingabe2 = \&quot;zwölf\&quot;;\nbool ok1 = int.TryParse(eingabe1, out int zahl1);\nbool ok2 = int.TryParse(eingabe2, out int zahl2);\nConsole.WriteLine(ok1 + \&quot;: \&quot; + zahl1);\nConsole.WriteLine(ok2 + \&quot;: \&quot; + zahl2);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;eingabe1&quot;: &quot;\&quot;42\&quot;&quot;}, &quot;note&quot;: &quot;Ein Text, der wie eine Zahl aussieht.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;eingabe2&quot;: &quot;\&quot;zwölf\&quot;&quot;}, &quot;note&quot;: &quot;Ein Text, der keine Zahl in Ziffern ist.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;zahl1&quot;: &quot;42&quot;, &quot;ok1&quot;: &quot;true&quot;}, &quot;note&quot;: &quot;Die Umwandlung gelingt: `TryParse` schreibt 42 in `zahl1` und gibt `true` zurück.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;zahl2&quot;: &quot;0&quot;, &quot;ok2&quot;: &quot;false&quot;}, &quot;note&quot;: &quot;Die Umwandlung scheitert – aber **ohne Absturz**. `TryParse` gibt `false` zurück und setzt `zahl2` auf 0.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;True: 42\n&quot;, &quot;note&quot;: &quot;`bool`-Werte erscheinen in der Ausgabe als `True` bzw. `False`.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;False: 0\n&quot;, &quot;note&quot;: &quot;Achtung: Die 0 ist kein echtes Ergebnis. Ob `zahl2` brauchbar ist, verrät nur `ok2`.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Gemeinsam im Call, der Dozent teilt den Bildschirm:</p>
+<ol>
+<li>Alter mit <code>int.Parse(Console.ReadLine())</code> einlesen, starten und <code>zwölf</code> eingeben – den Absturz gemeinsam ansehen.</li>
+<li>Auf <code>int.TryParse</code> umbauen und beide Fälle testen.</li>
+<li>Körpergröße mit <code>double.TryParse</code> einlesen: einmal <code>1,82</code>, einmal <code>1.82</code> – Ergebnisse im Chat vergleichen.</li>
+</ol>
+</div>
+<hr />
+<h2 id="54-convert-und-alle-wege-im-vergleich">5.4 <code>Convert</code> und alle Wege im Vergleich<a class="headerlink" href="#54-convert-und-alle-wege-im-vergleich" title="Permanent link">&para;</a></h2>
+<p>Neben Cast und <code>Parse</code> gibt es einen dritten Weg, der dir in fremdem Code und in Prüfungsaufgaben ständig begegnet: die Klasse <code>Convert</code>. Sie ist das Schweizer Taschenmesser unter den Umwandlungen und kommt mit fast allen Grundtypen zurecht.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="s">&quot;42&quot;</span><span class="p">);</span><span class="w">        </span><span class="c1">// Text → int: 42</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToDouble</span><span class="p">(</span><span class="s">&quot;2,5&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// Text → double: 2.5 (deutsches System)</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="mf">2.9</span><span class="p">);</span><span class="w">         </span><span class="c1">// Kommazahl → int: 3  – gerundet!</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToString</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">      </span><span class="c1">// Zahl → Text: &quot;42&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Name <code>ToInt32</code> verwirrt zunächst: <code>Int32</code> ist der .NET-Name für <code>int</code> (eine ganze Zahl mit 32 Bit). Entsprechend heißt es <code>ToDouble</code>, <code>ToDecimal</code> und <code>ToString</code>.</p>
+<p>Zwei Besonderheiten unterscheiden <code>Convert</code> von den anderen Wegen. Erstens <strong>rundet</strong> es Kommazahlen, statt abzuschneiden: <code>Convert.ToInt32(2.9)</code> ergibt <code>3</code>, der Cast <code>(int)2.9</code> nur <code>2</code>. Zweitens liefert es bei <code>null</code> einfach <code>0</code>, wo <code>Parse</code> abstürzt. Bei ungültigem Text wie <code>"abc"</code> wirft aber auch <code>Convert</code> eine <code>FormatException</code> – für Benutzereingaben bleibt <code>TryParse</code> die erste Wahl.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cast <code>(int)x</code></th>
+<th><code>int.Parse(s)</code></th>
+<th><code>int.TryParse(s, out …)</code></th>
+<th><code>Convert.ToInt32(x)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ausgangstyp</td>
+<td>Zahlentypen</td>
+<td>nur <code>string</code></td>
+<td>nur <code>string</code></td>
+<td>fast alles</td>
+</tr>
+<tr>
+<td><code>2.9</code> → <code>int</code></td>
+<td><code>2</code> (abgeschnitten)</td>
+<td>–</td>
+<td>–</td>
+<td><code>3</code> (gerundet)</td>
+</tr>
+<tr>
+<td>Ungültiger Text</td>
+<td>Compilerfehler</td>
+<td>💥 Ausnahme</td>
+<td><code>false</code></td>
+<td>💥 Ausnahme</td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>–</td>
+<td>💥 Ausnahme</td>
+<td><code>false</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>Typischer Einsatz</td>
+<td>zwischen Zahlentypen</td>
+<td>Text aus sicherer Quelle</td>
+<td><strong>Benutzereingaben</strong></td>
+<td>beliebige Grundtypen</td>
+</tr>
+</tbody>
+</table>
+<p>Beim Runden gibt es eine Überraschung: Liegt der Wert <strong>genau</strong> in der Mitte, rundet <code>Convert</code> zur <strong>geraden</strong> Zahl. <code>Convert.ToInt32(2.5)</code> ergibt <code>2</code>, <code>Convert.ToInt32(3.5)</code> ergibt <code>4</code>. Dieses Verfahren heißt <em>Banker's Rounding</em>.</p>
+<details class="info">
+<summary>Exkurs: Warum rundet .NET zur geraden Zahl?</summary>
+<p>In der Schule lernt man: Bei ,5 wird aufgerundet. Macht man das mit tausenden Beträgen, werden die Summen systematisch zu groß – denn die Mitte wandert immer in dieselbe Richtung.</p>
+<p>Rundet man stattdessen zur geraden Zahl, geht es etwa gleich oft nach oben wie nach unten: 0,5 → 0, 1,5 → 2, 2,5 → 2, 3,5 → 4. Die Fehler heben sich im Mittel auf. Banken und Statistiker nutzen das Verfahren seit Langem, daher der Name. Für alle Werte, die nicht genau auf ,5 enden, ändert sich nichts.</p>
+</details>
+<hr />
+<h2 id="55-null-und-nullable-typen">5.5 <code>null</code> und Nullable-Typen<a class="headerlink" href="#55-null-und-nullable-typen" title="Permanent link">&para;</a></h2>
+<p>In einem Kundenformular bleibt das Feld „Zweiter Vorname" leer. Ein Schüler hat noch keine Note. Wie speichert man „hier gibt es keinen Wert"? Eine <code>0</code> als Note wäre gelogen, ein leerer Text beim Vornamen mehrdeutig. Für genau diesen Fall gibt es <code>null</code>.</p>
+<h3 id="was-null-bedeutet">Was <code>null</code> bedeutet<a class="headerlink" href="#was-null-bedeutet" title="Permanent link">&para;</a></h3>
+<p>Aus Kapitel 4 weißt du: Eine Variable eines <strong>Referenztyps</strong> enthält einen Verweis auf ein Objekt. <code>null</code> bedeutet: Sie zeigt auf <strong>gar nichts</strong>. Das ist nicht dasselbe wie der leere Text <code>""</code> – ein leerer Text ist ein Briefumschlag ohne Inhalt, <code>null</code> ist gar kein Briefumschlag.</p>
+<p>Gefährlich wird es, wenn du mit „nichts" etwas tun willst. Wer auf <code>null</code> zugreift (z. B. mit <code>name.Length</code>, der Anzahl der Zeichen eines Textes), löst eine <strong><code>NullReferenceException</code></strong> aus – einen der häufigsten Laufzeitfehler überhaupt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">string?</span><span class="w"> </span><span class="n">leer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">leer</span><span class="p">.</span><span class="n">Length</span><span class="p">);</span><span class="w">      </span><span class="c1">// 0 – ein leerer Text hat null Zeichen</span>
+
+<span class="kt">string?</span><span class="w"> </span><span class="n">nichts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">nichts</span><span class="p">.</span><span class="n">Length</span><span class="p">);</span><span class="w">    </span><span class="c1">// 💥 NullReferenceException</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="string-und-string"><code>string</code> und <code>string?</code><a class="headerlink" href="#string-und-string" title="Permanent link">&para;</a></h3>
+<p>Damit solche Abstürze seltener werden, unterscheidet C# zwei Schreibweisen: <code>string</code> heißt „hier steht immer ein Text", <code>string?</code> heißt „hier kann auch <code>null</code> stehen". Das Fragezeichen ändert nichts am Verhalten des Programms. Es ist ein Versprechen an den Compiler – und der warnt dich, wenn du es zu brechen drohst.</p>
+<div class="admonition info">
+<p class="admonition-title">Die grüne Wellenlinie bei <code>Console.ReadLine()</code></p>
+<p><code>ReadLine()</code> gibt <code>string?</code> zurück, denn ohne weitere Eingabe liefert es <code>null</code>. <code>string eingabe = Console.ReadLine();</code> erzeugt deshalb die <strong>Warnung CS8600</strong> (kein Fehler). Sauber: <code>string eingabe = Console.ReadLine() ?? "";</code></p>
+</div>
+<h3 id="nullable-werttypen-int">Nullable-Werttypen: <code>int?</code><a class="headerlink" href="#nullable-werttypen-int" title="Permanent link">&para;</a></h3>
+<p>Werttypen wie <code>int</code> oder <code>bool</code> enthalten immer einen Wert – ein <code>int</code> kann nicht „leer" sein. Hängst du ein Fragezeichen an, wird daraus ein <strong>Nullable-Typ</strong>, der zusätzlich <code>null</code> aufnehmen kann:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int?</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">                    </span><span class="c1">// noch keine Note vergeben</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">HasValue</span><span class="p">);</span><span class="w">    </span><span class="c1">// False</span>
+
+<span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">HasValue</span><span class="p">);</span><span class="w">    </span><span class="c1">// True</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">Value</span><span class="p">);</span><span class="w">       </span><span class="c1">// 2 – bei null gäbe es hier eine Ausnahme</span>
+</code></pre></div></td></tr></table></div>
+<p><code>HasValue</code> beantwortet die Frage „steht überhaupt etwas drin?", <code>Value</code> liefert den Inhalt. Die Reihenfolge ist wichtig: erst fragen, dann zugreifen.</p>
+<h3 id="sicher-zugreifen-mit-und">Sicher zugreifen mit <code>??</code> und <code>?.</code><a class="headerlink" href="#sicher-zugreifen-mit-und" title="Permanent link">&para;</a></h3>
+<p>Zwei Operatoren nehmen dir die ständige Nachfragerei ab:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">string?</span><span class="w"> </span><span class="n">spitzname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">anzeige</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spitzname</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s">&quot;Unbekannt&quot;</span><span class="p">;</span><span class="w">    </span><span class="c1">// ?? = „falls null, nimm den Ersatzwert&quot;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">anzeige</span><span class="p">);</span><span class="w">                   </span><span class="c1">// Unbekannt</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">spitzname</span><span class="o">?.</span><span class="n">Length</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">    </span><span class="c1">// ?. = „nur zugreifen, wenn nicht null&quot; → 0</span>
+
+<span class="kt">int?</span><span class="w"> </span><span class="n">bonus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">bonus</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">               </span><span class="c1">// 10 – ohne Angabe zählt der Bonus als 0</span>
+</code></pre></div></td></tr></table></div>
+<p><code>a ?? b</code> liest du als „a – oder b, falls a <code>null</code> ist". <code>a?.Length</code> liest du als „die Länge von a – oder <code>null</code>, falls es a gar nicht gibt". Beide zusammen ergeben in der mittleren Zeile: „die Länge des Spitznamens, und falls es keinen gibt, 0". Die Klammern in der letzten Zeile sind nötig, weil <code>+</code> sonst vor <code>??</code> gerechnet würde.</p>
+<details class="info">
+<summary>Exkurs: Der Milliarden-Dollar-Fehler</summary>
+<p>Die Idee, dass ein Verweis auch auf „nichts" zeigen darf, stammt aus dem Jahr 1965. Der britische Informatiker Tony Hoare baute sie in eine Programmiersprache ein – weil es so einfach umzusetzen war. Jahrzehnte später nannte er das seinen „Milliarden-Dollar-Fehler": Unzählige Abstürze und Sicherheitslücken gehen auf vergessene <code>null</code>-Prüfungen zurück.</p>
+<p>Moderne Sprachen versuchen, den Schaden zu begrenzen. In C# ist das die Unterscheidung zwischen <code>string</code> und <code>string?</code> samt der Warnungen des Compilers: Fehler, die früher erst beim Kunden auffielen, zeigt heute schon die grüne Wellenlinie im Editor.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Vorhersage: null, ?? und ?.&quot;, &quot;code&quot;: &quot;int? punkte = null;\nConsole.WriteLine(punkte.HasValue);\nConsole.WriteLine(punkte ?? 0);\npunkte = 7;\nConsole.WriteLine(punkte.HasValue);\nConsole.WriteLine(punkte.Value + 1);\nstring? name = null;\nConsole.WriteLine(name?.Length ?? -1);\n&quot;, &quot;answer&quot;: &quot;False\n0\nTrue\n8\n-1\n&quot;, &quot;hint&quot;: &quot;`bool`-Werte werden mit großem Anfangsbuchstaben ausgegeben. Was liefert `?.`, wenn links `null` steht?&quot;, &quot;explain&quot;: &quot;Solange `punkte` `null` ist, liefert `HasValue` `False` und `??` den Ersatzwert 0. In der letzten Zeile ist `name` `null` – `name?.Length` ergibt deshalb `null` (statt abzustürzen), und `??` ersetzt das durch −1.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="56-welcher-weg-wann">5.6 Welcher Weg wann?<a class="headerlink" href="#56-welcher-weg-wann" title="Permanent link">&para;</a></h2>
+<p>Vier Wege, ein Ziel – in der Praxis entscheidet die <strong>Herkunft des Wertes</strong>, welchen du nimmst. Stell dir zwei Fragen: <em>Ist es Text oder schon eine Zahl?</em> Und: <em>Kann der Wert ungültig sein?</em></p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Mittel der Wahl</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zahl in einen „größeren" Zahlentyp</td>
+<td>nichts tun (implizit)</td>
+<td><code>double d = anzahl;</code></td>
+</tr>
+<tr>
+<td>Zahl in einen „kleineren" Zahlentyp</td>
+<td>Cast</td>
+<td><code>int euro = (int)preis;</code></td>
+</tr>
+<tr>
+<td>Kommazahl <strong>runden</strong> statt abschneiden</td>
+<td><code>Convert</code></td>
+<td><code>Convert.ToInt32(2.9)</code></td>
+</tr>
+<tr>
+<td>Text, den ein <strong>Mensch</strong> eingetippt hat</td>
+<td><code>TryParse</code></td>
+<td><code>int.TryParse(eingabe, out int zahl)</code></td>
+</tr>
+<tr>
+<td>Text, der garantiert eine Zahl ist</td>
+<td><code>Parse</code></td>
+<td><code>int.Parse("42")</code></td>
+</tr>
+<tr>
+<td>Zahl in Text</td>
+<td><code>ToString()</code> oder Verkettung</td>
+<td><code>"Summe: " + summe</code></td>
+</tr>
+<tr>
+<td>Wert kann fehlen</td>
+<td>Nullable-Typ und <code>??</code></td>
+<td><code>bonus ?? 0</code></td>
+</tr>
+</tbody>
+</table>
+<p>Die drei häufigsten Fehler aus diesem Kapitel passieren <strong>ohne</strong> Fehlermeldung – genau das macht sie gefährlich:</p>
+<ul>
+<li><strong>Abschneiden statt runden:</strong> <code>(int)2.99</code> ist <code>2</code>. Wer runden will, nimmt <code>Convert</code>.</li>
+<li><strong>Punkt statt Komma:</strong> <code>double.Parse("3.5")</code> ist auf einem deutschen System <code>35</code>.</li>
+<li><strong>Die <code>0</code> nach <code>TryParse</code>:</strong> Sie bedeutet nicht „der Benutzer hat 0 getippt". Prüfe immer den <code>bool</code>-Wert.</li>
+</ul>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Kompiliert das – und was kommt heraus?</summary>
+<p>Entscheide für jede Zeile <strong>ohne Visual Studio</strong>: Kompiliert sie? Wenn ja – welchen Wert hat die Variable danach?</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">9.5</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="mf">9.5</span><span class="p">;</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">-</span><span class="mf">0.9</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">ToString</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<p>Prüfe deine Antworten anschließend in Visual Studio.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Frage dich bei jeder Zeile: Kann bei dieser Umwandlung etwas verloren gehen? Wenn ja, verlangt der Compiler einen Cast.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Zeile</th>
+<th>Kompiliert?</th>
+<th>Wert / Grund</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int a = 7;</code></td>
+<td>ja</td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>double b = a;</code></td>
+<td>ja</td>
+<td><code>7.0</code> – implizit, verlustfrei</td>
+</tr>
+<tr>
+<td><code>int c = 9.5;</code></td>
+<td><strong>nein</strong></td>
+<td><code>double</code> → <code>int</code> geht nicht implizit (CS0266)</td>
+</tr>
+<tr>
+<td><code>int d = (int)9.5;</code></td>
+<td>ja</td>
+<td><code>9</code> – abgeschnitten, nicht gerundet</td>
+</tr>
+<tr>
+<td><code>long e = a;</code></td>
+<td>ja</td>
+<td><code>7</code> – implizit</td>
+</tr>
+<tr>
+<td><code>int f = (int)-0.9;</code></td>
+<td>ja</td>
+<td><code>0</code> – abgeschnitten in Richtung 0</td>
+</tr>
+<tr>
+<td><code>string g = a;</code></td>
+<td><strong>nein</strong></td>
+<td><code>int</code> → <code>string</code> geht nicht implizit (CS0029)</td>
+</tr>
+<tr>
+<td><code>string h = a.ToString();</code></td>
+<td>ja</td>
+<td><code>"7"</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Temperaturumrechner mit sicherer Eingabe</summary>
+<p>Schreibe ein Programm, das eine Temperatur in <strong>Grad Celsius</strong> einliest und in <strong>Fahrenheit</strong> umrechnet.</p>
+<p>Formel: <code>Fahrenheit = Celsius * 9 / 5 + 32</code> – übernimm sie genau in dieser Reihenfolge.</p>
+<p>Anforderungen:</p>
+<ul>
+<li>Die Eingabe darf Nachkommastellen haben (z. B. <code>21,5</code>).</li>
+<li>Bei einer ungültigen Eingabe (<code>warm</code>, leere Eingabe) stürzt das Programm <strong>nicht</strong> ab, sondern gibt eine verständliche Meldung aus.</li>
+<li>Das Programm erzeugt <strong>keine Compiler-Warnungen</strong>.</li>
+</ul>
+<p>Teste mit: <code>0</code>, <code>100</code>, <code>21,5</code>, <code>-40</code>, <code>warm</code> und einer leeren Eingabe.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>double.TryParse</code> funktioniert genauso wie <code>int.TryParse</code>. Das <code>if … else</code> darfst du aus Abschnitt 5.3 übernehmen – die Rechnung und die Ausgabe gehören in den „hat geklappt"-Block. Gegen die Warnung hilft <code>string?</code> wie im Beispiel dort.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Temperaturumrechner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Temperatur in Grad Celsius: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string?</span><span class="w"> </span><span class="n">eingabe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">eingabe</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">celsius</span><span class="p">))</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">double</span><span class="w"> </span><span class="n">fahrenheit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">celsius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">celsius</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; °C sind &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fahrenheit</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; °F.&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Das war keine gültige Zahl. Bitte z. B. 21,5 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Erwartete Ausgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>0 °C sind 32 °F.</td>
+</tr>
+<tr>
+<td><code>100</code></td>
+<td>100 °C sind 212 °F.</td>
+</tr>
+<tr>
+<td><code>21,5</code></td>
+<td>21,5 °C sind 70,7 °F.</td>
+</tr>
+<tr>
+<td><code>-40</code></td>
+<td>-40 °C sind -40 °F.</td>
+</tr>
+<tr>
+<td><code>warm</code></td>
+<td>Fehlermeldung</td>
+</tr>
+<tr>
+<td>(leer)</td>
+<td>Fehlermeldung</td>
+</tr>
+</tbody>
+</table>
+<p>Weil <code>eingabe</code> als <code>string?</code> deklariert ist und <code>TryParse</code> mit <code>null</code> umgehen kann, gibt es keine Warnung.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Vier Wege, ein Ziel</summary>
+<p>Fülle die Tabelle aus: Was liefert der jeweilige Ausdruck – einen Wert (welchen?), eine Ausnahme (welche?) oder einen Compilerfehler? Gehe von einem <strong>deutschen Windows</strong> aus.</p>
+<table>
+<thead>
+<tr>
+<th>Ausgangswert</th>
+<th><code>(int)x</code></th>
+<th><code>int.Parse(x)</code></th>
+<th><code>int.TryParse(x, out int n)</code></th>
+<th><code>Convert.ToInt32(x)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>double x = 4.5;</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>double x = 5.5;</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>string x = "17";</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>string x = "17,0";</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>string? x = null;</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Formuliere anschließend in <strong>zwei Sätzen</strong> eine Empfehlung, wann man welche Variante nimmt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>Parse</code> und <code>TryParse</code> gibt es nur für Text. Der Cast funktioniert nur zwischen Zahlentypen. Denke bei <code>Convert</code> an die Rundungsregel für genau ,5.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Ausgangswert</th>
+<th><code>(int)x</code></th>
+<th><code>int.Parse(x)</code></th>
+<th><code>int.TryParse(x, out int n)</code></th>
+<th><code>Convert.ToInt32(x)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>double x = 4.5;</code></td>
+<td><code>4</code></td>
+<td>Compilerfehler</td>
+<td>Compilerfehler</td>
+<td><code>4</code> (zur geraden Zahl)</td>
+</tr>
+<tr>
+<td><code>double x = 5.5;</code></td>
+<td><code>5</code></td>
+<td>Compilerfehler</td>
+<td>Compilerfehler</td>
+<td><code>6</code> (zur geraden Zahl)</td>
+</tr>
+<tr>
+<td><code>string x = "17";</code></td>
+<td>Compilerfehler</td>
+<td><code>17</code></td>
+<td><code>true</code>, n = 17</td>
+<td><code>17</code></td>
+</tr>
+<tr>
+<td><code>string x = "17,0";</code></td>
+<td>Compilerfehler</td>
+<td><code>FormatException</code></td>
+<td><code>false</code>, n = 0</td>
+<td><code>FormatException</code></td>
+</tr>
+<tr>
+<td><code>string? x = null;</code></td>
+<td>Compilerfehler</td>
+<td><code>ArgumentNullException</code></td>
+<td><code>false</code>, n = 0</td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Empfehlung:</strong> Zwischen Zahlentypen verwendet man den Cast, wenn Abschneiden gewünscht ist, und <code>Convert</code>, wenn gerundet werden soll. Text aus Benutzereingaben wandelt man immer mit <code>TryParse</code> um; <code>Parse</code> und <code>Convert</code> nur dann, wenn der Text garantiert gültig ist.</p>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Fahrtkostenrechner, der nicht abstürzt</strong> · ca. 3 Stunden</p>
+<p>Eine Fahrgemeinschaft möchte wissen, was eine Fahrt pro Person kostet. Das Programm wird von Menschen bedient, die sich vertippen – am Ende darf es bei <strong>keiner Texteingabe abstürzen</strong>. Du planst zuerst, leitest Testfälle ab und baust das Programm dann in drei Ausbaustufen: erst mit <code>Parse</code>, dann robust mit <code>TryParse</code>, zuletzt mit optionalen Angaben und <code>null</code>. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Ablauf und Datentypen planen · 25 min</summary>
+<p>Das Programm fragt diese Angaben ab:</p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name der Fahrerin / des Fahrers</td>
+<td><code>Samira</code></td>
+</tr>
+<tr>
+<td>Strecke in Kilometern (ganze Zahl)</td>
+<td><code>240</code></td>
+</tr>
+<tr>
+<td>Verbrauch in Litern pro 100 km</td>
+<td><code>6,4</code></td>
+</tr>
+<tr>
+<td>Spritpreis pro Liter in Euro</td>
+<td><code>1,79</code></td>
+</tr>
+<tr>
+<td>Anzahl Mitfahrende (optional – leer lassen, wenn niemand mitfährt)</td>
+<td><code>2</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ausgegeben werden: benötigte Liter, Gesamtkosten und Kosten pro Person (Fahrer plus Mitfahrende).</p>
+<p>Die Formeln: Liter = Kilometer × Verbrauch ÷ 100, Gesamtkosten = Liter × Spritpreis, Kosten pro Person = Gesamtkosten ÷ Personenzahl.</p>
+<ol>
+<li>Schreibe den Ablauf als <strong>Pseudocode</strong> nach dem EVA-Prinzip. Noch kein C#.</li>
+<li>Lege für jede Eingabe und jedes Ergebnis <strong>Variablenname und Datentyp</strong> fest und begründe den Typ in einem Halbsatz.</li>
+<li>Markiere im Pseudocode jede Stelle, an der <strong>Text in eine Zahl</strong> umgewandelt werden muss.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Pseudocode und Typentabelle stehen und jede Umwandlungsstelle markiert ist.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Denke bei den Typen an Kapitel 4: Geld gehört in <code>decimal</code>, Messwerte in <code>double</code>. Und: Welcher Typ kann „keine Angabe" ausdrücken?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code>AUSGABE &quot;Name: &quot;
+EINGABE name
+AUSGABE &quot;Strecke in km: &quot;
+EINGABE kilometer                  ← Text → ganze Zahl
+AUSGABE &quot;Verbrauch (l/100 km): &quot;
+EINGABE verbrauch                  ← Text → Kommazahl
+AUSGABE &quot;Spritpreis (EUR/l): &quot;
+EINGABE literpreis                 ← Text → Geldbetrag
+AUSGABE &quot;Mitfahrende: &quot;
+EINGABE mitfahrende                ← Text → ganze Zahl oder „keine Angabe&quot;
+liter ← kilometer * verbrauch / 100
+gesamt ← liter * literpreis
+personen ← 1 + mitfahrende
+proPerson ← gesamt / personen
+AUSGABE liter, gesamt, proPerson
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Variable</th>
+<th>Typ</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Strecke</td>
+<td><code>kilometer</code></td>
+<td><code>int</code></td>
+<td>ganze Zahl laut Vorgabe</td>
+</tr>
+<tr>
+<td>Verbrauch</td>
+<td><code>verbrauch</code></td>
+<td><code>double</code></td>
+<td>Messwert mit Nachkommastellen</td>
+</tr>
+<tr>
+<td>Spritpreis</td>
+<td><code>literpreis</code></td>
+<td><code>decimal</code></td>
+<td>Geld</td>
+</tr>
+<tr>
+<td>Mitfahrende</td>
+<td><code>mitfahrende</code></td>
+<td><code>int?</code></td>
+<td>ganze Zahl, darf fehlen</td>
+</tr>
+<tr>
+<td>Liter</td>
+<td><code>liter</code></td>
+<td><code>double</code></td>
+<td>ergibt sich aus Messwerten</td>
+</tr>
+<tr>
+<td>Gesamtkosten, Kosten pro Person</td>
+<td><code>gesamt</code>, <code>proPerson</code></td>
+<td><code>decimal</code></td>
+<td>Geld</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Testfälle ableiten – vor dem Programmieren · 25 min</summary>
+<ol>
+<li>Lege eine Testtabelle an mit den Spalten <em>Nr. – Eingaben (Name / km / Verbrauch / Preis / Mitfahrende) – erwartetes Ergebnis – tatsächliches Ergebnis</em>. Die letzte Spalte bleibt vorerst leer.</li>
+<li>Trage mindestens <strong>sechs</strong> Testfälle ein. Pflicht sind: ein Normalfall, <code>6.4</code> statt <code>6,4</code> beim Verbrauch, Text statt Zahl bei der Strecke, leere Eingabe bei den Mitfahrenden, Text bei den Mitfahrenden, leere Eingabe beim Spritpreis.</li>
+<li>Rechne die erwarteten Ergebnisse <strong>mit dem Taschenrechner</strong> aus. Für Fehleingaben notierst du, wie sich das fertige Programm verhalten soll.</li>
+<li>Prüfe im Parse-Labor (Abschnitt 5.2), was <code>double.Parse</code> auf einem deutschen System aus <code>6.4</code> macht, und trage das Ergebnis für diesen Testfall ein.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> sechs Testfälle mit ausgerechneten erwarteten Ergebnissen in der Tabelle stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Nimm für die Fehlerfälle einfache Zahlen (100 km, 5 Liter, 2 Euro) – dann erkennst du auf einen Blick, ob das Ergebnis stimmt.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Eingaben (Name / km / Verbrauch / Preis / Mitfahrende)</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Samira / 240 / 6,4 / 1,79 / 2</td>
+<td>15,36 Liter; 27,4944 EUR gesamt; 9,1648 EUR pro Person (3 Personen)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Samira / 240 / <strong>6.4</strong> / 1,79 / 2</td>
+<td>Verbrauch wird als <strong>64</strong> gelesen → 153,6 Liter; 274,944 EUR; 91,648 EUR pro Person</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Samira / <strong>viel</strong> / …</td>
+<td>Meldung „keine gültige ganze Zahl", keine Rechnung, kein Absturz</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tom / 100 / 5 / 2 / (leer)</td>
+<td>5 Liter; 10 EUR gesamt; 10 EUR pro Person (1 Person)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tom / 100 / 5 / 2 / <strong>zwei</strong></td>
+<td>wie Fall 4 – eine ungültige optionale Angabe zählt als „keine"</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tom / 100 / 5 / (leer)</td>
+<td>Meldung „Spritpreis ungültig", keine Rechnung, kein Absturz</td>
+</tr>
+</tbody>
+</table>
+<p>Fall 2 ist kein Rechenfehler: Auf einem deutschen System ist der Punkt das Tausendertrennzeichen.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Erste Version mit Parse · 30 min</summary>
+<ol>
+<li>Lege ein Konsolenprojekt <code>Fahrtkosten</code> an.</li>
+<li>Setze deinen Pseudocode um – zunächst <strong>ohne</strong> die Mitfahrenden. Wandle die Eingaben mit <code>int.Parse</code>, <code>double.Parse</code> und <code>decimal.Parse</code> um (<code>decimal.Parse</code> funktioniert genauso wie die beiden anderen).</li>
+<li>Berechne Liter und Gesamtkosten und gib beide aus. Der Compiler verlangt an einer Stelle einen <strong>Cast</strong> – finde heraus, wo und warum.</li>
+<li>Führe Testfall 1 und Testfall 2 durch und trage die tatsächlichen Ergebnisse ein.</li>
+<li>Führe Testfall 3 durch. Notiere den Namen der Ausnahme und die Zeile, in der das Programm abbricht.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Testfall 1 die erwarteten Werte liefert und du für Testfall 3 die Ausnahme notiert hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>double</code> und <code>decimal</code> lassen sich nicht direkt miteinander verrechnen (Abschnitt 5.1). Wandle den <code>double</code>-Wert mit <code>(decimal)</code> um, bevor du mit dem Preis multiplizierst.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Fahrtkosten</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Name: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string?</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Strecke in km: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">kilometer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Verbrauch (l/100 km): &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">verbrauch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">double</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Spritpreis (EUR/l): &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">literpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">decimal</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">liter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kilometer</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">verbrauch</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">decimal</span><span class="p">)</span><span class="n">liter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">literpreis</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fahrt von &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Benötigt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">liter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Liter&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Gesamt:   &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Testfall 1: <code>15,36 Liter</code> und <code>27,4944 EUR</code>.</li>
+<li>Testfall 2: <code>153,6 Liter</code> und <code>274,944 EUR</code> – das Programm rechnet „richtig" mit der falsch gelesenen 64.</li>
+<li>Testfall 3: Das Programm bricht in der Zeile <code>int kilometer = int.Parse(…)</code> mit einer <strong><code>FormatException</code></strong> ab.</li>
+</ul>
+<p>Die grünen Wellenlinien bei <code>Parse(Console.ReadLine())</code> sind Warnungen, weil <code>ReadLine()</code> auch <code>null</code> liefern kann. Sie verschwinden in der nächsten Etappe.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Robust mit TryParse · 40 min</summary>
+<ol>
+<li>Ersetze alle drei <code>Parse</code>-Aufrufe durch das <code>TryParse</code>-Muster aus Abschnitt 5.3: „wenn die Umwandlung klappt … sonst Meldung".</li>
+<li>Das Programm soll nach der <strong>ersten</strong> ungültigen Angabe eine klare Meldung ausgeben und nicht weiterfragen. Dafür schachtelst du die Muster ineinander: Die nächste Frage steht jeweils im „hat geklappt"-Block.</li>
+<li>Ergänze in den Eingabeaufforderungen ein Beispiel, z. B. <code>Verbrauch (l/100 km, z. B. 6,4):</code>.</li>
+<li>Rücke sauber ein (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-k">K</kbd></span>, dann <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span>) und prüfe, dass zu jedem <code>if</code> genau ein <code>else</code> mit einer passenden Meldung gehört.</li>
+<li>Führe die Testfälle 1, 3 und 6 durch und trage die Ergebnisse ein.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm bei Text oder leerer Eingabe in allen drei Zahlenfeldern eine Meldung zeigt, statt abzustürzen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Baue von außen nach innen: erst nur die Strecke mit <code>if … else</code>, starten, testen. Dann den Verbrauch <strong>in</strong> den <code>if</code>-Block setzen, wieder testen. Das <code>if</code> lernst du in Kapitel 7 genau kennen – hier genügt das Muster.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Der Teil nach der Namenseingabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Strecke in km: &quot;</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">kilometer</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Verbrauch (l/100 km, z. B. 6,4): &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">verbrauch</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Spritpreis (EUR/l, z. B. 1,79): &quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">decimal</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">literpreis</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">liter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kilometer</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">verbrauch</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">decimal</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">decimal</span><span class="p">)</span><span class="n">liter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">literpreis</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fahrt von &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Benötigt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">liter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Liter&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Gesamt:   &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Der Spritpreis war keine gültige Zahl.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Der Verbrauch war keine gültige Zahl.&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Die Strecke war keine gültige ganze Zahl.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>TryParse</code> kommt mit <code>null</code> zurecht – deshalb sind die Warnungen aus Etappe 3 verschwunden. Die tiefe Verschachtelung ist unschön; in Kapitel 8 lernst du, wie das Programm stattdessen einfach <strong>noch einmal fragt</strong>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Optionale Angaben und null · 30 min</summary>
+<ol>
+<li><strong>Mitfahrende:</strong> Lege <code>int? mitfahrende = null;</code> an und frage die Anzahl ab. Nur wenn <code>TryParse</code> gelingt, bekommt die Variable einen Wert – hier darfst du den <code>else</code>-Teil des Musters einfach weglassen. Berechne daraus die Personenzahl (Fahrer plus Mitfahrende) – mit <code>??</code> kommst du sicher an eine Zahl. Setze den <code>??</code>-Ausdruck dabei in Klammern: <code>1 + (mitfahrende ?? 0)</code>. Ohne Klammern würde C# zuerst addieren und erst danach <code>??</code> anwenden.</li>
+<li>Gib die Kosten pro Person und die Personenzahl aus, außerdem mit <code>HasValue</code>, ob eine Angabe gemacht wurde.</li>
+<li><strong>Name:</strong> Ändere die Namenseingabe so, dass <code>name</code> den Typ <code>string</code> (ohne Fragezeichen) hat und trotzdem keine Warnung entsteht.</li>
+<li>Untersuche: Liefert <code>Console.ReadLine()</code> bei einem einfachen <span class="keys"><kbd class="key-enter">Enter</kbd></span> den Wert <code>null</code> oder den leeren Text <code>""</code>? Gib zur Probe <code>name.Length</code> (die Anzahl der Zeichen) aus.</li>
+<li>Führe die Testfälle 4 und 5 durch.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm ohne Warnungen baut und bei leerer Mitfahrer-Angabe mit einer Person rechnet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>mitfahrende ?? 0</code> bedeutet: „der Wert – oder 0, falls keine Angabe". Für den Namen hilft der Kasten zur grünen Wellenlinie in Abschnitt 5.5: <code>Console.ReadLine() ?? "Unbekannt"</code>. Die Abfrage der Mitfahrenden gehört in den innersten „hat geklappt"-Block, vor die Berechnung.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Fahrtkosten</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Name: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">()</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s">&quot;Unbekannt&quot;</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Strecke in km: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">kilometer</span><span class="p">))</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Verbrauch (l/100 km, z. B. 6,4): &quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">verbrauch</span><span class="p">))</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Spritpreis (EUR/l, z. B. 1,79): &quot;</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">decimal</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">decimal</span><span class="w"> </span><span class="n">literpreis</span><span class="p">))</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Mitfahrende (leer = keine): &quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="kt">int?</span><span class="w"> </span><span class="n">mitfahrende</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="p">))</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">mitfahrende</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span>
+<span class="w">                        </span><span class="p">}</span>
+
+<span class="w">                        </span><span class="kt">double</span><span class="w"> </span><span class="n">liter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kilometer</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">verbrauch</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">                        </span><span class="kt">decimal</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">decimal</span><span class="p">)</span><span class="n">liter</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">literpreis</span><span class="p">;</span>
+<span class="w">                        </span><span class="kt">int</span><span class="w"> </span><span class="n">personen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">mitfahrende</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">                        </span><span class="kt">decimal</span><span class="w"> </span><span class="n">proPerson</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">personen</span><span class="p">;</span>
+
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fahrt von &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Benötigt:   &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">liter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Liter&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Gesamt:     &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Pro Person: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">proPerson</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR (&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">personen</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Personen)&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Mitfahrende angegeben: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mitfahrende</span><span class="p">.</span><span class="n">HasValue</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="k">else</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Der Spritpreis war keine gültige Zahl.&quot;</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">else</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Der Verbrauch war keine gültige Zahl.&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Die Strecke war keine gültige ganze Zahl.&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Zu 4: Ein einfaches Enter liefert den <strong>leeren Text</strong> <code>""</code> – <code>name.Length</code> ist dann <code>0</code>, und „Unbekannt" erscheint nicht. <code>null</code> kommt von <code>ReadLine()</code> nur, wenn gar keine Eingabe mehr möglich ist. <code>null</code> und <code>""</code> sind zwei verschiedene Dinge; einen leeren Namen abzufangen gelingt mit den Verzweigungen aus Kapitel 7.</p>
+<p>Testfälle 4 und 5: jeweils <code>5 Liter</code>, <code>10 EUR</code> gesamt, <code>10 EUR</code> pro Person bei 1 Person; <code>Mitfahrende angegeben: False</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Testprotokoll, Grenzfälle und Abschluss-Check · 30 min</summary>
+<ol>
+<li><strong>Testen (15 min):</strong> Führe alle sechs Testfälle noch einmal mit dem fertigen Programm durch und fülle die Spalte „tatsächliches Ergebnis" vollständig aus. Vergleiche jede Ausgabe Zeichen für Zeichen mit deiner Erwartung.</li>
+<li>Ergänze zwei Grenzfälle und probiere sie aus: Mitfahrende <code>-1</code> und Strecke <code>0</code>. Was passiert? Notiere, ob das ein Fehler des Programms ist.</li>
+<li>Beantworte schriftlich: Bei <code>6.4</code> rechnet das Programm mit 64. Ist das ein Programmfehler? Nenne zwei Möglichkeiten, die Benutzer davor zu schützen.</li>
+<li><strong>Abschluss-Check (15 min):</strong> Denke dir drei weitere „gemeine" Eingaben aus, probiere sie aus und trage sie ins Protokoll ein. Hake danach ab:</li>
+<li>Bei keiner Texteingabe stürzt das Programm ab.</li>
+<li>Jede Meldung sagt, <strong>welche</strong> Eingabe ungültig war.</li>
+<li>Das Testprotokoll ist vollständig; jede Abweichung ist erklärt.</li>
+<li>Das Programm baut ohne Warnungen.</li>
+</ol>
+<p><strong>Reflexion:</strong> Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<p><strong>Fertig, wenn:</strong> dein Testprotokoll vollständig ist, jede Abweichung zwischen erwartet und tatsächlich erklärt ist und deine Reflexion notiert ist.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Zu 2:</strong></p>
+<ul>
+<li>Mitfahrende <code>-1</code>: Die Personenzahl wird <code>0</code>, die Division <code>gesamt / personen</code> löst eine <strong><code>DivideByZeroException</code></strong> aus – das Programm stürzt ab. <code>TryParse</code> prüft nur, ob der Text eine Zahl <strong>ist</strong>, nicht, ob sie <strong>sinnvoll</strong> ist. Das ist eine echte Lücke; schließen lässt sie sich mit einer Bedingung aus Kapitel 7.</li>
+<li>Strecke <code>0</code>: <code>0 Liter</code> und Kosten von 0 Euro – rechnerisch korrekt, fachlich sinnlos, aber kein Absturz.</li>
+</ul>
+<p><strong>Zu 3:</strong> Das Programm arbeitet korrekt nach den Regeln der deutschen Kultur – für die Benutzer ist das Ergebnis trotzdem falsch. Schutzmöglichkeiten: das Format in der Eingabeaufforderung nennen („z. B. 6,4"), den gelesenen Wert zur Kontrolle wieder ausgeben oder Werte auf Plausibilität prüfen (ein Verbrauch über 30 l/100 km ist unrealistisch).</p>
+<p><strong>Zu 4:</strong> Lohnende „gemeine" Eingaben sind zum Beispiel nur Leerzeichen, ein Minuszeichen allein oder eine Zahl mit Einheit (<code>240 km</code>). <code>TryParse</code> lehnt sie alle ab, ohne dass das Programm abstürzt.</p>
+<p><strong>Merke:</strong> „Stürzt nicht ab" und „rechnet das Richtige" sind zwei verschiedene Qualitätsziele. Für beide brauchst du Testfälle.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Auf ganze Euro runden · 20 min</summary>
+<p>Die Fahrgemeinschaft möchte zusätzlich einen glatten Betrag sehen.</p>
+<ol>
+<li>Gib die Gesamtkosten zusätzlich einmal mit <code>(int)gesamt</code> und einmal mit <code>Convert.ToInt32(gesamt)</code> aus.</li>
+<li>Sage für diese drei Eingaben <strong>vorher</strong> beide Werte voraus und probiere sie dann aus (Strecke / Verbrauch / Preis):</li>
+<li><code>240</code> / <code>6,4</code> / <code>1,79</code></li>
+<li><code>100</code> / <code>5</code> / <code>2,7</code></li>
+<li><code>100</code> / <code>5</code> / <code>2,5</code></li>
+<li>Erkläre die Unterschiede mit der Vergleichstabelle aus Abschnitt 5.4.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> du erklären kannst, warum 13,5 und 12,5 unterschiedlich behandelt werden.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Abgeschnitten: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Gerundet:      &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="n">gesamt</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Gesamt</th>
+<th><code>(int)gesamt</code></th>
+<th><code>Convert.ToInt32(gesamt)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27,4944</td>
+<td>27</td>
+<td>27</td>
+</tr>
+<tr>
+<td>13,5</td>
+<td>13</td>
+<td>14</td>
+</tr>
+<tr>
+<td>12,5</td>
+<td>12</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>Der Cast schneidet immer ab. <code>Convert</code> rundet – und bei genau ,5 zur <strong>geraden</strong> Zahl (<em>Banker's Rounding</em>): 13,5 → 14, aber 12,5 → 12.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Kontrollausgabe gegen Tippfehler · 15 min</summary>
+<ol>
+<li>Gib direkt nach den drei Zahleneingaben eine Kontrollzeile aus, z. B. <code>Gelesen: 240 km, 6,4 l/100 km, 1,79 EUR/l</code>. Wandle die Zahlen dafür ausdrücklich mit <code>ToString()</code> in Text um.</li>
+<li>Starte mit dem Verbrauch <code>6.4</code>. Woran erkennt die Benutzerin jetzt den Fehler?</li>
+<li>Starte mit dem Spritpreis <code>1.799</code>. Was zeigt die Kontrollzeile, und warum?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Kontrollzeile bei <code>6.4</code> den Wert <code>64</code> zeigt.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Gelesen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">kilometer</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; km, &quot;</span>
+<span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="n">verbrauch</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; l/100 km, &quot;</span>
+<span class="w">    </span><span class="o">+</span><span class="w"> </span><span class="n">literpreis</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; EUR/l&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Zu 2: In der Kontrollzeile steht <code>64 l/100 km</code> – der Tippfehler ist sofort sichtbar.</p>
+<p>Zu 3: Die Kontrollzeile zeigt <code>1799 EUR/l</code>. Der Punkt gilt auf einem deutschen System als Tausendertrennzeichen und wird beim Einlesen einfach überlesen.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Abschlussquiz: Konvertierungen und Null-Werte&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Welche Konvertierung führt der Compiler automatisch durch?&quot;, &quot;options&quot;: [&quot;`double` → `int`&quot;, &quot;`int` → `double`&quot;, &quot;`string` → `int`&quot;, &quot;`long` → `int`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Implizit geht es nur, wenn garantiert nichts verloren geht – jeder `int` lässt sich als `double` darstellen.&quot;}, {&quot;q&quot;: &quot;Auf einem deutschen Windows: Was ergibt `double.Parse(\&quot;2.5\&quot;)`?&quot;, &quot;options&quot;: [&quot;2,5&quot;, &quot;25&quot;, &quot;Eine FormatException&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;In der Kultur de-DE ist der Punkt das Tausendertrennzeichen und wird überlesen. Die Kommazahl müsste als \&quot;2,5\&quot; eingegeben werden.&quot;}, {&quot;q&quot;: &quot;Was passiert bei diesem Code, wenn der Benutzer `abc` eingibt?&quot;, &quot;code&quot;: &quot;string? eingabe = Console.ReadLine();\nbool ok = int.TryParse(eingabe, out int wert);\nConsole.WriteLine(ok + \&quot; \&quot; + wert);\n&quot;, &quot;options&quot;: [&quot;Das Programm stürzt mit einer FormatException ab&quot;, &quot;Ausgabe: False 0&quot;, &quot;Ausgabe: True abc&quot;, &quot;Das Programm lässt sich nicht kompilieren&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`TryParse` wirft keine Ausnahme. Es gibt `false` zurück und setzt die `out`-Variable auf 0.&quot;}, {&quot;q&quot;: &quot;Worin unterscheiden sich `\&quot;\&quot;` und `null`?&quot;, &quot;options&quot;: [&quot;Gar nicht – beides bedeutet leerer Text&quot;, &quot;`\&quot;\&quot;` ist ein vorhandener Text ohne Zeichen, `null` bedeutet, dass es gar keinen Text gibt&quot;, &quot;`null` ist die Zahl 0&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Bei `\&quot;\&quot;` liefert `.Length` den Wert 0. Bei `null` führt derselbe Zugriff zu einer `NullReferenceException`.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen über `int?` stimmen?&quot;, &quot;options&quot;: [&quot;Eine `int?`-Variable kann `null` enthalten&quot;, &quot;`.HasValue` verrät, ob ein Wert vorhanden ist&quot;, &quot;`int?` ist dasselbe wie `string`&quot;, &quot;`.Value` ist immer gefahrlos möglich&quot;], &quot;correct&quot;: [0, 1], &quot;explain&quot;: &quot;`int?` ist ein `int` mit der zusätzlichen Möglichkeit „kein Wert“. `.Value` wirft eine Ausnahme, wenn `null` drinsteht – sicherer ist `??`.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel4/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 4 – Variablen und Datentypen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 4 – Variablen und Datentypen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel6/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 6 – Operatoren">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 6 – Operatoren
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

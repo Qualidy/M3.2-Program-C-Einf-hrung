@@ -1,0 +1,2042 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../kapitel2/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 1 – Programmiersprachen und C# - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-1-programmiersprachen-und-c" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 1 – Programmiersprachen und C#
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-wozu-so-viele-programmiersprachen" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Wozu so viele Programmiersprachen?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Wozu so viele Programmiersprachen?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#von-der-maschine-zur-hochsprache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Von der Maschine zur Hochsprache
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fur-jede-aufgabe-das-passende-werkzeug" class="md-nav__link">
+    <span class="md-ellipsis">
+      Für jede Aufgabe das passende Werkzeug
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-programmierparadigmen" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Programmierparadigmen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Programmierparadigmen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dieselbe-aufgabe-drei-denkweisen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dieselbe Aufgabe, drei Denkweisen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mehrere-paradigmen-in-einer-sprache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Mehrere Paradigmen in einer Sprache
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-compiler-und-interpreter" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Compiler und Interpreter
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Compiler und Interpreter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#der-weg-eines-c-programms" class="md-nav__link">
+    <span class="md-ellipsis">
+      Der Weg eines C#-Programms
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#was-ist-net" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was ist .NET?
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-c-im-uberblick" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 C# im Überblick
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 C# im Überblick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automatische-speicherverwaltung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Automatische Speicherverwaltung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wo-c-eingesetzt-wird" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wo C# eingesetzt wird
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-c-und-python-im-vergleich" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 C# und Python im Vergleich
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-statisch-oder-dynamisch-typisiert" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Statisch oder dynamisch typisiert?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-1-programmiersprachen-und-c">Kapitel 1 – Programmiersprachen und C#<a class="headerlink" href="#kapitel-1-programmiersprachen-und-c" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Erklären, warum es Programmiersprachen gibt, und sie nach <strong>Zweck</strong> und <strong>Paradigma</strong> einordnen (imperativ, objektorientiert, funktional, Skript)</li>
+<li>Den Unterschied zwischen <strong>Compiler</strong> und <strong>Interpreter</strong> erklären</li>
+<li>Beschreiben, wie aus C#-Quellcode ein laufendes Programm wird (<strong>.NET</strong>, IL, CLR)</li>
+<li><strong>C#</strong> im Vergleich zu <strong>Python</strong> verorten und typische Einsatzszenarien nennen</li>
+<li>Den Unterschied zwischen <strong>statischer</strong> und <strong>dynamischer Typisierung</strong> an einem Beispiel zeigen</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Welche Programmiersprachen kennst du bereits – auch nur dem Namen nach? Schreib sie in den Chat.
+Danach überlegen wir im Call: <strong>Warum gibt es eigentlich so viele verschiedene Sprachen?</strong></p>
+</div>
+<hr />
+<h2 id="11-wozu-so-viele-programmiersprachen">1.1 Wozu so viele Programmiersprachen?<a class="headerlink" href="#11-wozu-so-viele-programmiersprachen" title="Permanent link">&para;</a></h2>
+<p>Ein Prozessor kann erstaunlich wenig: Zahlen aus dem Speicher holen, sie addieren oder vergleichen, das Ergebnis ablegen und zu einer anderen Stelle im Programm springen. Jeder dieser Befehle ist für ihn nur ein Muster aus Nullen und Einsen – der <strong>Maschinencode</strong>.</p>
+<p>Menschen können so nicht arbeiten. Programmiersprachen sind deshalb eine <strong>Brücke</strong>: Wir schreiben auf, was wir meinen, und ein Übersetzungsprogramm macht daraus Befehle für die Maschine. Je weiter eine Sprache vom Prozessor entfernt ist, desto bequemer ist sie für uns.</p>
+<h3 id="von-der-maschine-zur-hochsprache">Von der Maschine zur Hochsprache<a class="headerlink" href="#von-der-maschine-zur-hochsprache" title="Permanent link">&para;</a></h3>
+<p>Dieselbe Aufgabe – „zähle zwei Zahlen zusammen und merke dir das Ergebnis" – auf drei Ebenen:</p>
+<table>
+<thead>
+<tr>
+<th>Ebene</th>
+<th>So sieht es aus</th>
+<th>Für wen gemacht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maschinencode</strong></td>
+<td><code>10001011 01000101 11111100 00000011 …</code></td>
+<td>für den Prozessor</td>
+</tr>
+<tr>
+<td><strong>Assembler</strong></td>
+<td><code>mov eax, [a]</code> · <code>add eax, [b]</code> · <code>mov [summe], eax</code></td>
+<td>für Menschen, aber sehr nah an der Maschine</td>
+</tr>
+<tr>
+<td><strong>Hochsprache</strong> (z. B. C#)</td>
+<td><code>int summe = a + b;</code></td>
+<td>für Menschen</td>
+</tr>
+</tbody>
+</table>
+<p>Die Hochsprache hat drei Vorteile: Sie ist <strong>lesbar</strong>, sie ist <strong>kürzer</strong>, und derselbe Quellcode lässt sich für <strong>verschiedene Prozessoren</strong> übersetzen. C#, Python, Java und JavaScript sind alle Hochsprachen.</p>
+<h3 id="fur-jede-aufgabe-das-passende-werkzeug">Für jede Aufgabe das passende Werkzeug<a class="headerlink" href="#fur-jede-aufgabe-das-passende-werkzeug" title="Permanent link">&para;</a></h3>
+<p>Trotzdem gibt es nicht <em>die eine</em> Hochsprache. Ein Werkzeugkasten enthält auch nicht nur einen Hammer: Die Aufgaben sind zu verschieden.</p>
+<table>
+<thead>
+<tr>
+<th>Zweck</th>
+<th>Worauf es ankommt</th>
+<th>Typische Sprachen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geschäftsanwendungen, Web-Backends</td>
+<td>Wartbarkeit, große Teams, Stabilität</td>
+<td><strong>C#</strong>, Java</td>
+</tr>
+<tr>
+<td>Datenanalyse, KI, Automatisierung</td>
+<td>schnell etwas ausprobieren, viele Bibliotheken</td>
+<td>Python, R</td>
+</tr>
+<tr>
+<td>Webseiten im Browser</td>
+<td>läuft in jedem Browser</td>
+<td>JavaScript, TypeScript</td>
+</tr>
+<tr>
+<td>Betriebssysteme, Treiber, Embedded</td>
+<td>Geschwindigkeit, Kontrolle über Hardware</td>
+<td>C, C++, Rust</td>
+</tr>
+<tr>
+<td>Systemadministration</td>
+<td>Abläufe automatisieren</td>
+<td>PowerShell, Bash</td>
+</tr>
+<tr>
+<td>Datenbankabfragen</td>
+<td>Daten beschreiben und abfragen</td>
+<td>SQL</td>
+</tr>
+</tbody>
+</table>
+<p>In der Praxis entscheidet selten die Sprache allein. Mindestens genauso wichtig sind: Auf welcher <strong>Plattform</strong> soll das Programm laufen? Welche Sprache beherrscht das <strong>Team</strong>? Gibt es fertige <strong>Bibliotheken</strong> für das Problem? Und wie <strong>lange</strong> muss die Software gepflegt werden?</p>
+<p>Die Frage ist deshalb nie „Welche Sprache ist die beste?", sondern <strong>„Welche Sprache passt zu dieser Aufgabe?"</strong></p>
+<details class="info">
+<summary>Exkurs: Welche Sprache ist die beliebteste?</summary>
+<p>Dazu gibt es regelmäßig Ranglisten – und sie widersprechen sich. Der <strong>TIOBE-Index</strong> zählt Suchanfragen, die <strong>Stack-Overflow-Umfrage</strong> fragt Entwicklerinnen und Entwickler direkt, <strong>GitHub</strong> wertet aus, in welchen Sprachen öffentlicher Code geschrieben wird.</p>
+<p>Je nach Messmethode liegt eine andere Sprache vorn. Seit vielen Jahren tauchen aber dieselben Namen im oberen Bereich auf: Python, JavaScript, Java, C, C++ und C#. Für dich heißt das: Mit C# lernst du eine Sprache, die verbreitet ist und bleibt – und wer eine Sprache gründlich kann, lernt die zweite deutlich schneller.</p>
+</details>
+<hr />
+<h2 id="12-programmierparadigmen">1.2 Programmierparadigmen<a class="headerlink" href="#12-programmierparadigmen" title="Permanent link">&para;</a></h2>
+<p>Drei Leute sollen dasselbe Problem lösen und kommen mit drei völlig verschieden aufgebauten Programmen zurück – alle richtig. Der Unterschied liegt nicht in der Sprache, sondern in der <strong>Denkweise</strong>. Eine solche Denkweise heißt <strong>Paradigma</strong>: die Art, wie man ein Problem in ein Programm zerlegt.</p>
+<table>
+<thead>
+<tr>
+<th>Paradigma</th>
+<th>Grundidee</th>
+<th>Beispiel-Sprachen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Imperativ / prozedural</strong></td>
+<td>Das Programm ist eine Folge von Anweisungen: „Tu erst dies, dann das." Variablen werden Schritt für Schritt verändert.</td>
+<td>C, Pascal</td>
+</tr>
+<tr>
+<td><strong>Objektorientiert (OOP)</strong></td>
+<td>Daten und das dazugehörige Verhalten werden zu <strong>Objekten</strong> gebündelt. Baupläne dafür heißen <strong>Klassen</strong>.</td>
+<td>C#, Java</td>
+</tr>
+<tr>
+<td><strong>Funktional</strong></td>
+<td>Das Programm besteht aus <strong>Funktionen</strong>, die Eingaben auf Ausgaben abbilden – möglichst ohne Daten zu verändern.</td>
+<td>Haskell, F#</td>
+</tr>
+<tr>
+<td><strong>Skriptsprachen</strong></td>
+<td>Kein eigenes Paradigma, sondern ein Einsatzzweck: kurze Programme, die schnell geschrieben und direkt ausgeführt werden.</td>
+<td>Python, PowerShell, Bash, JavaScript</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Bild aus der Küche hilft: <strong>Imperativ</strong> ist ein Rezept – Schritt 1, Schritt 2, Schritt 3. <strong>Objektorientiert</strong> ist eine Restaurantküche, in der jede Station (Grill, Salat, Dessert) ihre Zutaten hat und weiß, was sie damit tut. <strong>Funktional</strong> ist eine Formel: Aus denselben Zutaten entsteht immer dasselbe Ergebnis, und die Zutaten selbst bleiben unverändert.</p>
+<h3 id="dieselbe-aufgabe-drei-denkweisen">Dieselbe Aufgabe, drei Denkweisen<a class="headerlink" href="#dieselbe-aufgabe-drei-denkweisen" title="Permanent link">&para;</a></h3>
+<p>Die Aufgabe lautet: „Berechne die Summe der Zahlen 1 bis 5." Alle drei Fassungen sind C# – du musst den Code noch nicht verstehen, achte nur auf den <strong>Aufbau</strong>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Imperativ</label><label for="__tabbed_1_2">Objektorientiert</label><label for="__tabbed_1_3">Funktional</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w">       </span><span class="c1">// Zustand Schritt für Schritt verändern</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">summe</span><span class="p">);</span><span class="w">    </span><span class="c1">// 15</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Ein Objekt kennt seine Daten und kann selbst etwas damit tun.</span>
+<span class="c1">// Die Klasse Zahlenreihe müsste man dafür erst schreiben.</span>
+<span class="n">Zahlenreihe</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Zahlenreihe</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">reihe</span><span class="p">.</span><span class="n">BerechneSumme</span><span class="p">());</span><span class="w">    </span><span class="c1">// 15</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Beschreiben, WAS berechnet wird – nicht WIE Schritt für Schritt.</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Enumerable</span><span class="p">.</span><span class="n">Range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">).</span><span class="n">Sum</span><span class="p">());</span><span class="w">    </span><span class="c1">// 15</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Im imperativen Programm siehst du jeden einzelnen Schritt. Im objektorientierten fragst du ein Objekt nach dem Ergebnis. Im funktionalen beschreibst du nur noch das Ziel.</p>
+<h3 id="mehrere-paradigmen-in-einer-sprache">Mehrere Paradigmen in einer Sprache<a class="headerlink" href="#mehrere-paradigmen-in-einer-sprache" title="Permanent link">&para;</a></h3>
+<p>Die meisten modernen Sprachen legen sich nicht fest. <strong>C# ist eine Multiparadigmen-Sprache</strong>: Sie wurde objektorientiert entworfen, erlaubt aber genauso imperative und funktionale Programmierung – wie die drei Beispiele zeigen. Dasselbe gilt für Python und JavaScript.</p>
+<p>In dieser Woche arbeiten wir fast ausschließlich <strong>imperativ</strong> – das ist die Grundlage für alles Weitere. Objektorientierung folgt in einem späteren Modul.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Welches Paradigma steckt dahinter?&quot;, &quot;prompt&quot;: &quot;Ordne jede Aussage dem passenden Begriff zu.&quot;, &quot;categories&quot;: [&quot;Imperativ&quot;, &quot;Objektorientiert&quot;, &quot;Funktional&quot;, &quot;Skriptsprache&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Das Programm ist eine Folge von Anweisungen, die Variablen Schritt für Schritt verändern.&quot;, &quot;cat&quot;: &quot;Imperativ&quot;}, {&quot;text&quot;: &quot;Daten und das zugehörige Verhalten werden in Klassen und Objekten gebündelt.&quot;, &quot;cat&quot;: &quot;Objektorientiert&quot;}, {&quot;text&quot;: &quot;Funktionen bilden Eingaben auf Ausgaben ab – möglichst ohne vorhandene Daten zu verändern.&quot;, &quot;cat&quot;: &quot;Funktional&quot;}, {&quot;text&quot;: &quot;Ein Admin schreibt 15 Zeilen PowerShell, die jede Nacht alte Logdateien löschen.&quot;, &quot;cat&quot;: &quot;Skriptsprache&quot;, &quot;explain&quot;: &quot;Kurz, zweckgebunden, wird direkt ausgeführt – der klassische Einsatz einer Skriptsprache.&quot;}, {&quot;text&quot;: &quot;„Erst die Eingabe lesen, dann den Wert verdoppeln, dann das Ergebnis ausgeben.“&quot;, &quot;cat&quot;: &quot;Imperativ&quot;, &quot;explain&quot;: &quot;Eine feste Abfolge von Befehlen – das ist imperatives Denken.&quot;}, {&quot;text&quot;: &quot;Ein `Kunde` hat einen Namen und eine Adresse und kann selbst eine `Bestellung` aufgeben.&quot;, &quot;cat&quot;: &quot;Objektorientiert&quot;}, {&quot;text&quot;: &quot;Haskell und F# sind typische Vertreter.&quot;, &quot;cat&quot;: &quot;Funktional&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="13-compiler-und-interpreter">1.3 Compiler und Interpreter<a class="headerlink" href="#13-compiler-und-interpreter" title="Permanent link">&para;</a></h2>
+<p>Quellcode ist nur Text. Damit daraus ein laufendes Programm wird, muss ihn jemand in Maschinencode übersetzen. Dafür gibt es zwei Grundansätze – vergleichbar mit einem Buch und einem Gespräch:</p>
+<ul>
+<li>Ein <strong>Compiler</strong> arbeitet wie eine Buchübersetzerin: Sie übersetzt das <strong>ganze Werk vorab</strong>. Danach kann es jeder lesen, ohne dass sie dabei sein muss.</li>
+<li>Ein <strong>Interpreter</strong> arbeitet wie ein Simultandolmetscher: Er übersetzt <strong>Satz für Satz</strong>, während gesprochen wird – und muss bei jedem Gespräch wieder dabei sein.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Compiler</th>
+<th>Interpreter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arbeitsweise</td>
+<td>Übersetzt das <strong>gesamte Programm vorab</strong></td>
+<td>Liest und führt das Programm <strong>Anweisung für Anweisung</strong> aus</td>
+</tr>
+<tr>
+<td>Fehler</td>
+<td>Viele Fehler fallen <strong>vor dem Start</strong> auf</td>
+<td>Fehler fallen oft erst auf, <strong>wenn die Zeile erreicht wird</strong></td>
+</tr>
+<tr>
+<td>Geschwindigkeit</td>
+<td>Ausführung meist schneller</td>
+<td>Ausführung meist langsamer</td>
+</tr>
+<tr>
+<td>Komfort</td>
+<td>Zusätzlicher Übersetzungsschritt (Build)</td>
+<td>Sofort ausprobieren, kein Build</td>
+</tr>
+<tr>
+<td>Typische Vertreter</td>
+<td>C, C++, Rust</td>
+<td>Bash, PowerShell, klassisches JavaScript</td>
+</tr>
+</tbody>
+</table>
+<p>Der wichtigste Unterschied für den Alltag steckt in der Zeile „Fehler": Ein Compiler liest das ganze Programm, bevor irgendetwas läuft. Ein Tippfehler in Zeile 500 fällt deshalb sofort auf – auch wenn diese Zeile nur einmal im Jahr ausgeführt würde.</p>
+<h3 id="der-weg-eines-c-programms">Der Weg eines C#-Programms<a class="headerlink" href="#der-weg-eines-c-programms" title="Permanent link">&para;</a></h3>
+<p><strong>C#</strong> nutzt eine Mischform mit Zwischencode:</p>
+<pre class="mermaid"><code>flowchart LR
+    A([Quellcode&lt;br&gt;Program.cs]) --&gt;|C#-Compiler&lt;br&gt;beim Build| B([Zwischencode IL&lt;br&gt;.dll / .exe])
+    B --&gt;|CLR mit JIT-Compiler&lt;br&gt;beim Start| C([Maschinencode])
+    C --&gt; D([Programm läuft])</code></pre>
+<ol>
+<li>Du schreibst <strong>Quellcode</strong> in einer <code>.cs</code>-Datei.</li>
+<li>Beim <strong>Build</strong> übersetzt der <strong>C#-Compiler</strong> den Code in <strong>IL</strong> (<em>Intermediate Language</em>). Dabei prüft er Syntax und Typen – Fehler erscheinen sofort in Visual Studio.</li>
+<li>Beim Start übersetzt die <strong>CLR</strong> (<em>Common Language Runtime</em>, die Laufzeitumgebung von .NET) den IL-Code mit dem <strong>JIT-Compiler</strong> (<em>Just in Time</em>) in Maschinencode für genau diesen Rechner.</li>
+</ol>
+<p>Warum dieser Umweg? Der Zwischencode ist an <strong>keinen bestimmten Prozessor</strong> gebunden: Dieselbe <code>.dll</code> läuft unter Windows, Linux und macOS, weil erst die CLR vor Ort den passenden Maschinencode erzeugt. Trotzdem hat der Compiler vorher schon alle Fehler gefunden, die sich am Text erkennen lassen. C# verbindet so die Strenge des Compilers mit der Flexibilität eines Zwischencodes.</p>
+<h3 id="was-ist-net">Was ist .NET?<a class="headerlink" href="#was-ist-net" title="Permanent link">&para;</a></h3>
+<p>C# ist die <strong>Sprache</strong>, .NET ist die <strong>Plattform</strong>, auf der C#-Programme laufen. Zu .NET gehören drei Dinge:</p>
+<ul>
+<li>die <strong>Laufzeitumgebung</strong> (CLR), die Programme ausführt und den Speicher verwaltet,</li>
+<li>eine große <strong>Klassenbibliothek</strong> mit fertigen Bausteinen (z. B. <code>Console</code> für Ein- und Ausgabe, <code>Math</code> für Mathematik),</li>
+<li><strong>Werkzeuge</strong> wie der Compiler.</li>
+</ul>
+<p>.NET ist kostenlos, Open Source und läuft auf Windows, Linux und macOS. Jedes Jahr im November erscheint eine neue Version; die geraden Versionen (.NET 8, .NET 10) werden besonders lange gepflegt und heißen <strong>LTS</strong> (<em>Long Term Support</em>).</p>
+<details class="info">
+<summary>Exkurs: Wie sieht der Zwischencode aus?</summary>
+<p>Aus der C#-Zeile <code>int summe = a + b;</code> macht der Compiler ungefähr diese IL-Befehle:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>ldloc.0     // Wert der ersten Variable (a) laden
+ldloc.1     // Wert der zweiten Variable (b) laden
+add         // beide addieren
+stloc.2     // Ergebnis in der dritten Variable (summe) speichern
+</code></pre></div></td></tr></table></div>
+<p>Das ist schon viel näher an der Maschine als C#, aber noch unabhängig vom Prozessor. Erst der JIT-Compiler macht daraus beim Start echte Maschinenbefehle – und zwar nur für die Programmteile, die tatsächlich gebraucht werden. Mit Werkzeugen wie <em>ILSpy</em> kannst du dir den IL-Code jeder .NET-Datei ansehen.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Compiler, Interpreter und .NET&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Du vertippst dich und schreibst `Console.WriteLin(\&quot;Hallo\&quot;);`. Wann fällt der Fehler in C# auf?&quot;, &quot;options&quot;: [&quot;Erst wenn der Kunde das Programm benutzt&quot;, &quot;Beim Build – der Compiler meldet den Fehler, bevor das Programm startet&quot;, &quot;Gar nicht, C# korrigiert solche Tippfehler automatisch&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Der C#-Compiler prüft den gesamten Code vor dem Start. Unbekannte Methoden wie `WriteLin` verhindern den Build.&quot;}, {&quot;q&quot;: &quot;Was erzeugt der C#-Compiler beim Build?&quot;, &quot;options&quot;: [&quot;Direkt Maschinencode für genau deinen Prozessor&quot;, &quot;Zwischencode (IL), der in einer .dll- oder .exe-Datei liegt&quot;, &quot;Eine Python-Datei&quot;, &quot;Gar nichts – C# wird Zeile für Zeile interpretiert&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Der Compiler erzeugt IL (Intermediate Language). Erst die CLR übersetzt diesen Zwischencode beim Start in Maschinencode.&quot;}, {&quot;q&quot;: &quot;Welche Aufgabe hat die CLR (Common Language Runtime)?&quot;, &quot;options&quot;: [&quot;Sie ist der Editor, in dem man C#-Code schreibt&quot;, &quot;Sie führt den IL-Code aus und übersetzt ihn per JIT-Compiler in Maschinencode&quot;, &quot;Sie prüft die Rechtschreibung in Kommentaren&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Die CLR ist die Laufzeitumgebung von .NET. Sie führt Programme aus, verwaltet den Speicher und übersetzt IL „just in time“.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen über .NET stimmen?&quot;, &quot;options&quot;: [&quot;.NET läuft nur unter Windows&quot;, &quot;.NET bringt eine große Klassenbibliothek mit (z. B. `Console`, `Math`)&quot;, &quot;.NET ist kostenlos und Open Source&quot;, &quot;.NET ist eine eigene Programmiersprache&quot;], &quot;correct&quot;: [1, 2], &quot;explain&quot;: &quot;.NET ist eine Plattform (keine Sprache), läuft auf Windows, Linux und macOS und ist Open Source. C# ist die wichtigste Sprache für .NET.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="14-c-im-uberblick">1.4 C# im Überblick<a class="headerlink" href="#14-c-im-uberblick" title="Permanent link">&para;</a></h2>
+<p>C# (gesprochen <em>„C Sharp"</em>) wurde von Microsoft entwickelt und erschien 2002 zusammen mit der ersten Version von .NET. Seitdem wird die Sprache laufend weiterentwickelt – etwa einmal im Jahr kommt eine neue Version mit zusätzlichen Möglichkeiten. Alter Code läuft dabei in aller Regel weiter.</p>
+<table>
+<thead>
+<tr>
+<th>Eigenschaft</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kompiliert</strong></td>
+<td>Quellcode → IL → Maschinencode (siehe 1.3)</td>
+</tr>
+<tr>
+<td><strong>Statisch typisiert</strong></td>
+<td>Jede Variable hat einen festen Datentyp, der schon beim Build geprüft wird (mehr in 1.6)</td>
+</tr>
+<tr>
+<td><strong>Objektorientiert</strong> – und mehr</td>
+<td>Unterstützt auch imperative und funktionale Programmierung</td>
+</tr>
+<tr>
+<td><strong>Typsicher</strong></td>
+<td>Der Compiler verhindert z. B., dass du Text in eine Zahl-Variable schreibst</td>
+</tr>
+<tr>
+<td><strong>Automatische Speicherverwaltung</strong></td>
+<td>Der <em>Garbage Collector</em> räumt nicht mehr benötigten Speicher auf</td>
+</tr>
+</tbody>
+</table>
+<h3 id="automatische-speicherverwaltung">Automatische Speicherverwaltung<a class="headerlink" href="#automatische-speicherverwaltung" title="Permanent link">&para;</a></h3>
+<p>In Sprachen wie C muss man Speicher selbst anfordern und wieder freigeben. Vergisst man das Freigeben, wird das Programm immer größer, bis nichts mehr geht; gibt man zu früh frei, stürzt es ab. In C# übernimmt das der <strong>Garbage Collector</strong> (wörtlich „Müllabfuhr"): Er erkennt selbstständig, welche Daten niemand mehr braucht, und gibt deren Speicher frei. Eine ganze Klasse von Fehlern entfällt damit.</p>
+<h3 id="wo-c-eingesetzt-wird">Wo C# eingesetzt wird<a class="headerlink" href="#wo-c-eingesetzt-wird" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Technik</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows-Anwendungen</td>
+<td>WPF, WinForms, .NET MAUI</td>
+<td>Fachanwendung in einem Unternehmen, z. B. Auftragsverwaltung</td>
+</tr>
+<tr>
+<td>Web-Anwendungen und Schnittstellen</td>
+<td>ASP.NET Core, Blazor</td>
+<td>Kundenportal, Web-API für eine App</td>
+</tr>
+<tr>
+<td>Spiele</td>
+<td>Unity</td>
+<td>Die Spiele-Engine Unity verwendet C# für die Spiellogik</td>
+</tr>
+<tr>
+<td>Cloud und Hintergrunddienste</td>
+<td>Azure Functions, Worker Services</td>
+<td>Dienst, der nachts Rechnungen erzeugt</td>
+</tr>
+<tr>
+<td>Mobile Apps</td>
+<td>.NET MAUI</td>
+<td>Eine App für Android, iOS und Windows aus einer Codebasis</td>
+</tr>
+<tr>
+<td>Konsolenprogramme</td>
+<td>.NET</td>
+<td>Werkzeuge für die Kommandozeile – <strong>damit starten wir</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Für Fachinformatikerinnen und Fachinformatiker ist C# vor allem in Unternehmen wichtig, die mit Microsoft-Technik arbeiten: Windows, Azure, SQL Server. Dort sind Fachanwendungen und Web-Backends in C# Alltag.</p>
+<details class="info">
+<summary>Exkurs: Woher kommt der Name C#?</summary>
+<p>Das Zeichen <code>#</code> steht für das Kreuz aus der Musik: Ein <em>cis</em> (englisch <em>C sharp</em>) ist ein C, das um einen Halbton erhöht wurde – C# als „erhöhtes C". Gleichzeitig sieht <code>#</code> aus wie vier übereinandergelegte Pluszeichen, eine Anspielung auf C++.</p>
+<p>Chefentwickler war Anders Hejlsberg, der vorher Turbo Pascal und Delphi entworfen hatte. Anfangs lief .NET nur unter Windows. Seit 2016 gibt es mit <em>.NET Core</em> eine quelloffene Fassung für Windows, Linux und macOS; seit 2020 heißt sie einfach <strong>.NET</strong> und ist der Standard.</p>
+</details>
+<p>Im folgenden Baustein gehst du ein kleines C#-Programm Zeile für Zeile durch:</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Ein erstes C#-Programm&quot;, &quot;intro&quot;: &quot;Klicke auf **Weiter** und beobachte rechts die Variablen und die Konsole.&quot;, &quot;code&quot;: &quot;string name = \&quot;Ada\&quot;;\nint geburtsjahr = 1990;\nint jahr = 2026;\nint alter = jahr - geburtsjahr;\nConsole.WriteLine(\&quot;Hallo \&quot; + name + \&quot;!\&quot;);\nConsole.WriteLine(\&quot;Du wirst dieses Jahr \&quot; + alter + \&quot;.\&quot;);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;name&quot;: &quot;\&quot;Ada\&quot;&quot;}, &quot;note&quot;: &quot;Eine Variable `name` vom Typ `string` (Text) wird angelegt und bekommt den Wert \&quot;Ada\&quot;.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;geburtsjahr&quot;: &quot;1990&quot;}, &quot;note&quot;: &quot;`int` steht für ganze Zahlen. Der Typ steht in C# immer **vor** dem Variablennamen.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;jahr&quot;: &quot;2026&quot;}, &quot;note&quot;: &quot;Noch eine ganze Zahl.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;alter&quot;: &quot;36&quot;}, &quot;note&quot;: &quot;Erst wird rechts gerechnet: 2026 − 1990 = 36. Dann wird das Ergebnis in `alter` gespeichert.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;Hallo Ada!\n&quot;, &quot;note&quot;: &quot;`Console.WriteLine` schreibt eine Zeile in die Konsole. Mit `+` werden Texte aneinandergehängt.&quot;}, {&quot;line&quot;: 6, &quot;out&quot;: &quot;Du wirst dieses Jahr 36.\n&quot;, &quot;note&quot;: &quot;Die Zahl 36 wird beim Zusammenfügen automatisch in Text umgewandelt.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="15-c-und-python-im-vergleich">1.5 C# und Python im Vergleich<a class="headerlink" href="#15-c-und-python-im-vergleich" title="Permanent link">&para;</a></h2>
+<p>Python ist die Sprache, mit der viele heute anfangen – und in Datenanalyse und KI der Standard. Ein direkter Vergleich zeigt gut, was C# ausmacht. Dasselbe Programm in beiden Sprachen: Es fragt nach dem Alter und gibt aus, ob die Person volljährig ist.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">C#</label><label for="__tabbed_2_2">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie alt bist du? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Du bist volljährig.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Du bist minderjährig.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">alter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Wie alt bist du? &quot;</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">alter</span> <span class="o">&gt;=</span> <span class="mi">18</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist volljährig.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Du bist minderjährig.&quot;</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Beide Programme tun dasselbe und sind gleich aufgebaut: fragen, Eingabe in eine Zahl umwandeln, vergleichen, ausgeben. Die Unterschiede liegen in der <strong>Schreibweise</strong>: C# nennt den Datentyp (<code>int alter</code>), beendet jede Anweisung mit einem Semikolon und fasst zusammengehörige Zeilen mit geschweiften Klammern ein. Python verzichtet auf all das und nutzt stattdessen die Einrückung.</p>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>C#</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Übersetzung</td>
+<td>Build vorab (Compiler → IL), dann CLR</td>
+<td>Wird beim Start direkt vom Interpreter ausgeführt</td>
+</tr>
+<tr>
+<td>Typisierung</td>
+<td><strong>Statisch</strong>: <code>int alter</code> – der Typ steht fest</td>
+<td><strong>Dynamisch</strong>: <code>alter</code> kann später auch Text enthalten</td>
+</tr>
+<tr>
+<td>Blöcke</td>
+<td>Geschweifte Klammern <code>{ }</code></td>
+<td>Einrückung</td>
+</tr>
+<tr>
+<td>Anweisungsende</td>
+<td>Semikolon <code>;</code></td>
+<td>Zeilenende</td>
+</tr>
+<tr>
+<td>Fehler finden</td>
+<td>Viele schon <strong>beim Build</strong></td>
+<td>Viele erst <strong>zur Laufzeit</strong></td>
+</tr>
+<tr>
+<td>Stärken</td>
+<td>Große, langlebige Anwendungen; Performance; Werkzeugunterstützung</td>
+<td>Schnelles Ausprobieren; Datenanalyse; KI; Skripte</td>
+</tr>
+</tbody>
+</table>
+<p>Gemeinsam ist beiden: Sie laufen auf Windows, Linux und macOS und unterstützen mehrere Paradigmen – auch die Objektorientierung. Python ist kürzer, C# ist strenger. Die Strenge hilft: Der Compiler findet Tipp- und Typfehler, <strong>bevor</strong> das Programm beim Kunden abstürzt.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Ich teile meinen Bildschirm und zeige beide Programme nebeneinander:</p>
+<ol>
+<li>Das Python-Programm starten – es läuft sofort, ohne Build.</li>
+<li>Das C#-Programm erstellen und starten – erst Build, dann Ausführung.</li>
+<li>In beiden einen Tippfehler in die <strong>letzte</strong> Ausgabezeile einbauen (<code>prnt</code> bzw. <code>Console.WriteLin</code>).</li>
+<li>Beide mit der Eingabe <code>30</code> starten: Python läuft fehlerfrei durch, C# lässt sich gar nicht erst erstellen. Schreibt in den Chat, <strong>warum</strong>.</li>
+</ol>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;C#, Python – oder beide?&quot;, &quot;prompt&quot;: &quot;Auf welche Sprache trifft die Aussage zu?&quot;, &quot;categories&quot;: [&quot;C#&quot;, &quot;Python&quot;, &quot;Beide&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Der Datentyp einer Variable wird bei der Deklaration festgelegt und ändert sich nie.&quot;, &quot;cat&quot;: &quot;C#&quot;, &quot;explain&quot;: &quot;Statische Typisierung – `int alter` bleibt für immer eine ganze Zahl.&quot;}, {&quot;text&quot;: &quot;Blöcke werden durch Einrückung gebildet.&quot;, &quot;cat&quot;: &quot;Python&quot;}, {&quot;text&quot;: &quot;Blöcke werden durch geschweifte Klammern gebildet.&quot;, &quot;cat&quot;: &quot;C#&quot;}, {&quot;text&quot;: &quot;Anweisungen enden mit einem Semikolon.&quot;, &quot;cat&quot;: &quot;C#&quot;}, {&quot;text&quot;: &quot;Typfehler fallen häufig erst auf, wenn die betroffene Zeile ausgeführt wird.&quot;, &quot;cat&quot;: &quot;Python&quot;, &quot;explain&quot;: &quot;Dynamische Typisierung – der Typ wird erst zur Laufzeit geprüft.&quot;}, {&quot;text&quot;: &quot;Unterstützt objektorientierte Programmierung.&quot;, &quot;cat&quot;: &quot;Beide&quot;, &quot;explain&quot;: &quot;Beide Sprachen sind Multiparadigmen-Sprachen und kennen Klassen und Objekte.&quot;}, {&quot;text&quot;: &quot;Läuft auf Windows, Linux und macOS.&quot;, &quot;cat&quot;: &quot;Beide&quot;}, {&quot;text&quot;: &quot;Vor dem Start gibt es einen Build-Schritt, der den gesamten Code prüft.&quot;, &quot;cat&quot;: &quot;C#&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="16-statisch-oder-dynamisch-typisiert">1.6 Statisch oder dynamisch typisiert?<a class="headerlink" href="#16-statisch-oder-dynamisch-typisiert" title="Permanent link">&para;</a></h2>
+<p>Im Live-Coding lief das fehlerhafte Python-Programm problemlos, solange die kaputte Zeile nicht erreicht wurde. Dahinter steckt der wichtigste Unterschied zwischen beiden Sprachen – und der Grund, warum du in C# so oft Datentypen hinschreiben musst.</p>
+<p>Ein <strong>Datentyp</strong> legt fest, welche Art von Wert in einer Variable liegt: eine ganze Zahl, ein Text, ein Wahrheitswert. Die Frage ist, <strong>wann</strong> dieser Typ feststeht und geprüft wird.</p>
+<ul>
+<li><strong>Statisch typisiert</strong> (C#): Der Typ gehört zur <strong>Variable</strong>. Du legst ihn beim Anlegen fest, und er ändert sich nie. Der Compiler prüft <strong>vor dem Start</strong>, ob alles zusammenpasst.</li>
+<li><strong>Dynamisch typisiert</strong> (Python): Der Typ gehört zum <strong>Wert</strong>. Dieselbe Variable kann erst eine Zahl und später einen Text enthalten. Geprüft wird erst <strong>während der Ausführung</strong>, wenn die Zeile an der Reihe ist.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">C# – statisch</label><label for="__tabbed_3_2">Python – dynamisch</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;drei&quot;</span><span class="p">;</span><span class="w">     </span><span class="c1">// Compilerfehler: Text passt nicht in eine int-Variable</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">anzahl</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="s2">&quot;drei&quot;</span>      <span class="c1"># erlaubt – die Variable enthält jetzt Text</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>In C# startet das Programm gar nicht erst: Der Fehler steht mit Zeilennummer in der Fehlerliste. In Python sind beide Zeilen gültig. Ein Problem entsteht dort erst später, falls mit <code>anzahl</code> gerechnet werden soll – und nur, wenn diese Stelle im Programm tatsächlich ausgeführt wird.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Statisch (C#)</th>
+<th>Dynamisch (Python)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Der Typ steht fest …</td>
+<td>beim Schreiben des Codes</td>
+<td>erst zur Laufzeit</td>
+</tr>
+<tr>
+<td>Typfehler fallen auf …</td>
+<td>beim Build – immer, überall</td>
+<td>erst, wenn die Zeile läuft</td>
+</tr>
+<tr>
+<td>Schreibaufwand</td>
+<td>etwas mehr</td>
+<td>weniger</td>
+</tr>
+<tr>
+<td>Besonders stark bei …</td>
+<td>großen, langlebigen Programmen</td>
+<td>kurzen Skripten, schnellem Ausprobieren</td>
+</tr>
+</tbody>
+</table>
+<p>Statische Typisierung hat noch einen zweiten Vorteil: Weil Visual Studio den Typ jeder Variable kennt, kann es beim Tippen <strong>passende Vorschläge</strong> machen und Fehler schon rot unterstreichen, während du schreibst.</p>
+<p><strong>Merke:</strong> In C# darf sich der <strong>Wert</strong> einer Variable ändern, ihr <strong>Typ</strong> nie. Was das für die tägliche Arbeit bedeutet, siehst du ab Kapitel 4 in fast jeder Zeile.</p>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Sprachen einordnen</summary>
+<p>Erstelle eine Tabelle mit den Spalten <strong>Sprache</strong>, <strong>typischer Einsatzzweck</strong> und <strong>kompiliert oder interpretiert?</strong> für:</p>
+<p>C#, Python, JavaScript, C, PowerShell, SQL</p>
+<p>Alle Angaben findest du in den Tabellen der Abschnitte 1.1, 1.3 und 1.5. Einzige Ausnahme: <strong>SQL</strong> passt in keine der beiden Schubladen – eine Abfrage wird vom Datenbanksystem ausgewertet. Trage das so in die dritte Spalte ein.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Den Einsatzzweck liefert Abschnitt 1.1, die Übersetzung die Zeile „Typische Vertreter" in Abschnitt 1.3. Für C# und Python hilft die Vergleichstabelle in Abschnitt 1.5 – bei C# lohnt ein genauer Blick auf den Zwischencode.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Sprache</th>
+<th>Typischer Einsatzzweck</th>
+<th>Kompiliert / interpretiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C#</td>
+<td>Geschäftsanwendungen, Web-Backends, Spiele (Unity)</td>
+<td>kompiliert (zu IL, dann JIT)</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>Datenanalyse, KI, Automatisierung</td>
+<td>interpretiert</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>Webseiten im Browser</td>
+<td>interpretiert (moderne Browser beschleunigen zusätzlich per JIT)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Betriebssysteme, Treiber, Embedded</td>
+<td>kompiliert (direkt zu Maschinencode)</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>Systemadministration</td>
+<td>interpretiert</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Datenbankabfragen</td>
+<td>wird vom Datenbanksystem ausgewertet</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Der Weg vom Quellcode zum Programm</summary>
+<p>Erkläre einer Person ohne IT-Kenntnisse in <strong>5–6 Sätzen</strong>, was passiert, wenn du in Visual Studio ein C#-Programm startest.</p>
+<p>Verwende dabei die Begriffe <strong>Quellcode</strong>, <strong>Compiler</strong>, <strong>IL</strong>, <strong>CLR</strong> und <strong>Maschinencode</strong>.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Orientiere dich am Diagramm in Abschnitt 1.3. Ein Vergleich aus dem Alltag hilft – z. B. ein Buch, das erst in eine Zwischensprache und dann vor Ort für das Publikum übersetzt wird.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mögliche Lösung:</p>
+<p>Ich schreibe mein Programm als <strong>Quellcode</strong> – das ist Text, den Menschen lesen können. Beim Erstellen übersetzt der <strong>Compiler</strong> diesen Text in einen Zwischencode namens <strong>IL</strong> und prüft dabei, ob ich Fehler gemacht habe. Dieser Zwischencode ist noch nicht an einen bestimmten Computer gebunden. Wenn ich das Programm starte, übernimmt die <strong>CLR</strong>, die Laufzeitumgebung von .NET. Sie übersetzt den Zwischencode genau in dem Moment, in dem er gebraucht wird, in <strong>Maschinencode</strong> für meinen Rechner. Erst diesen Maschinencode führt der Prozessor tatsächlich aus.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Statisch oder dynamisch?</summary>
+<p>Betrachte diese beiden Programme:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Python</span>
+<span class="n">alter</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="n">alter</span> <span class="o">=</span> <span class="s2">&quot;dreißig&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">alter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// C#</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;dreißig&quot;</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Gut zu wissen: Python kann einen Text und eine Zahl <strong>nicht</strong> mit <code>+</code> verbinden – das führt dort zu einem Fehler (<code>TypeError</code>).</p>
+<ol>
+<li>Was passiert jeweils – und <strong>wann</strong> fällt das Problem auf?</li>
+<li>Welchen Vorteil und welchen Nachteil hat das Verhalten von C#?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Überlege für jede Zeile: Wird sie überhaupt ausgeführt? In C# entscheidet darüber schon der Build.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>
+<p><strong>Python:</strong> Zeile 1 und 2 laufen problemlos – die Variable wechselt einfach ihren Typ. Erst in Zeile 3 bricht das Programm <strong>zur Laufzeit</strong> mit einem <code>TypeError</code> ab, weil Text und Zahl nicht addiert werden können.
+   <strong>C#:</strong> Das Programm startet gar nicht. Der <strong>Compiler</strong> meldet schon beim Build in Zeile 2 einen Fehler, weil ein <code>string</code> nicht in eine <code>int</code>-Variable passt.</p>
+</li>
+<li>
+<p><strong>Vorteil:</strong> Der Fehler wird gefunden, bevor irgendjemand das Programm benutzt – auch in Programmteilen, die selten ausgeführt werden.
+   <strong>Nachteil:</strong> Man muss mehr schreiben (Typen angeben) und kann nicht „mal eben" etwas ausprobieren, ohne dass der Compiler zufrieden ist.</p>
+</li>
+</ol>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Technologie-Beratung im Softwarehaus</strong> · ca. 2,5 Stunden</p>
+<p>Du arbeitest in einem kleinen Softwarehaus. Bevor programmiert wird, müssen Kunden beraten werden: Welche Sprache passt zu welchem Vorhaben – und warum? In diesem Praxis-Teil baust du dir Schritt für Schritt die Grundlage dafür auf und gibst am Ende eine begründete Empfehlung ab.</p>
+<p>Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Lege ein Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende liegt eine überarbeitete, begründete Empfehlung für drei Kunden vor. Eine Entwicklungsumgebung brauchst du heute noch nicht.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Sprach-Steckbriefe recherchieren · 30 min</summary>
+<p>Erstelle zwei Steckbriefe: einen für <strong>C#</strong> und einen für eine zweite Sprache deiner Wahl aus dieser Liste: Python, JavaScript, Java, C, PowerShell.</p>
+<ol>
+<li>Lege für jede Sprache eine Tabelle mit diesen Zeilen an: <strong>Erscheinungsjahr</strong>, <strong>entwickelt von</strong>, <strong>typische Einsatzgebiete</strong> (mindestens drei), <strong>kompiliert oder interpretiert</strong>, <strong>statisch oder dynamisch typisiert</strong>, <strong>unterstützte Paradigmen</strong>, <strong>ein bekanntes Produkt, das damit entwickelt wurde</strong>.</li>
+<li>Die Angaben zu C# stehen fast alle in diesem Kapitel (Abschnitte 1.2 bis 1.5). Den Rest und die zweite Sprache recherchierst du im Netz: Als Quellen genügen der <strong>Wikipedia-Artikel</strong> der Sprache und ihre <strong>offizielle Webseite bzw. Dokumentation</strong>. Suchbegriffe: „<Sprache> Programmiersprache", „<Sprache> Typisierung", „<Sprache> Paradigmen", „mit <Sprache> entwickelt". Notiere zu jeder Angabe, <strong>woher</strong> sie stammt (Link oder Abschnitt im Wiki).</li>
+<li>Markiere zwei Angaben, bei denen du unterschiedliche oder unklare Aussagen gefunden hast.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> beide Steckbriefe vollständig sind und jede Zeile eine Quelle hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>In Wikipedia-Artikeln stehen Erscheinungsjahr, Entwickler, Typisierung und Paradigmen meist gesammelt im Infokasten rechts oben. Bei „kompiliert oder interpretiert" findest du oft widersprüchliche Aussagen – das ist normal, viele Sprachen nutzen Mischformen (siehe Abschnitt 1.3).</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mustersteckbrief C#:</p>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>C#</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erscheinungsjahr</td>
+<td>2002</td>
+</tr>
+<tr>
+<td>Entwickelt von</td>
+<td>Microsoft</td>
+</tr>
+<tr>
+<td>Einsatzgebiete</td>
+<td>Geschäftsanwendungen, Web-Backends (ASP.NET Core), Spiele (Unity), Cloud-Dienste</td>
+</tr>
+<tr>
+<td>Kompiliert / interpretiert</td>
+<td>kompiliert: Quellcode → IL → Maschinencode (JIT)</td>
+</tr>
+<tr>
+<td>Typisierung</td>
+<td>statisch</td>
+</tr>
+<tr>
+<td>Paradigmen</td>
+<td>imperativ, objektorientiert, funktional</td>
+</tr>
+<tr>
+<td>Bekanntes Produkt</td>
+<td>viele Unity-Spiele, die Webseite Stack Overflow</td>
+</tr>
+</tbody>
+</table>
+<p>Kurzfassung für die zweite Sprache:</p>
+<table>
+<thead>
+<tr>
+<th>Sprache</th>
+<th>Jahr</th>
+<th>Entwickelt von</th>
+<th>Einsatzgebiete</th>
+<th>Übersetzung</th>
+<th>Typisierung</th>
+<th>Paradigmen</th>
+<th>Bekanntes Produkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>1991</td>
+<td>Guido van Rossum</td>
+<td>Datenanalyse, KI, Automatisierung</td>
+<td>interpretiert (intern über Bytecode)</td>
+<td>dynamisch</td>
+<td>imperativ, objektorientiert, funktional</td>
+<td>Backend von Instagram</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>1995</td>
+<td>Brendan Eich (Netscape)</td>
+<td>Webseiten im Browser, Web-Server (Node.js), Apps</td>
+<td>interpretiert, in modernen Browsern mit JIT</td>
+<td>dynamisch</td>
+<td>imperativ, objektorientiert, funktional</td>
+<td>Weboberflächen wie Google Maps</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>1995</td>
+<td>Sun Microsystems (heute Oracle)</td>
+<td>Unternehmenssoftware, Web-Backends, Android-Apps</td>
+<td>kompiliert zu Bytecode, der in der JVM läuft – ähnlich wie C#</td>
+<td>statisch</td>
+<td>objektorientiert, imperativ, funktional</td>
+<td>Minecraft (Java Edition)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1972</td>
+<td>Dennis Ritchie (Bell Labs)</td>
+<td>Betriebssysteme, Treiber, Embedded</td>
+<td>kompiliert direkt zu Maschinencode</td>
+<td>statisch</td>
+<td>imperativ / prozedural</td>
+<td>Linux-Kernel</td>
+</tr>
+<tr>
+<td>PowerShell</td>
+<td>2006</td>
+<td>Microsoft</td>
+<td>Systemadministration, Automatisierung, Cloud-Verwaltung</td>
+<td>interpretiert</td>
+<td>dynamisch</td>
+<td>imperativ, objektorientiert</td>
+<td>Verwaltungsskripte für Windows-Netzwerke</td>
+</tr>
+</tbody>
+</table>
+<p>Bewertungskriterien: alle Zeilen ausgefüllt, Quellen angegeben, mindestens drei unterschiedliche Einsatzgebiete, Mischformen bei der Übersetzung erkannt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Fremden Code lesen und vergleichen · 30 min</summary>
+<p>Ein Kollege hat dieselbe kleine Aufgabe in zwei Sprachen gelöst:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// C#</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">summe</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Versandkostenfrei&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Python</span>
+<span class="n">preis</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">anzahl</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">summe</span> <span class="o">=</span> <span class="n">preis</span> <span class="o">*</span> <span class="n">anzahl</span>
+<span class="k">if</span> <span class="n">summe</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Versandkostenfrei&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Summe: &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">summe</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+<p>Lesehilfe: <code>*</code> bedeutet „mal", <code>&gt;</code> „größer als". <code>str(…)</code> wandelt in Python eine Zahl in Text um; die Zeile unter <code>if</code> wird nur ausgeführt, wenn die Bedingung stimmt.</p>
+<ol>
+<li>Beschreibe in zwei Sätzen, <strong>was</strong> das Programm tut, und notiere die <strong>Ausgabe</strong>.</li>
+<li>Finde mindestens <strong>fünf Unterschiede</strong> in der Schreibweise und trage sie in eine Tabelle ein (Spalten: Merkmal, C#, Python).</li>
+<li>Gedankenexperiment: In beiden Programmen wird die erste Zeile so geändert, dass <code>preis</code> den Text <code>"vier"</code> statt der Zahl <code>4</code> bekommt. Was passiert jeweils – und <strong>wann</strong> fällt das Problem auf?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Ausgabe, Unterschiedstabelle und die Antwort zum Gedankenexperiment im Dokument stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Achte auf: Zeilenende, Blöcke, Angabe von Datentypen, Kommentarzeichen, Name des Ausgabebefehls. Für Teil 3 hilft die Kurzübung „Statisch oder dynamisch?".</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Ausgabe (beide Programme):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Versandkostenfrei
+Summe: 12
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>C#</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datentyp</td>
+<td>wird angegeben (<code>int preis</code>)</td>
+<td>wird nicht angegeben</td>
+</tr>
+<tr>
+<td>Anweisungsende</td>
+<td>Semikolon</td>
+<td>Zeilenende</td>
+</tr>
+<tr>
+<td>Blöcke</td>
+<td>geschweifte Klammern</td>
+<td>Doppelpunkt und Einrückung</td>
+</tr>
+<tr>
+<td>Bedingung</td>
+<td>in runden Klammern</td>
+<td>ohne Klammern</td>
+</tr>
+<tr>
+<td>Ausgabe</td>
+<td><code>Console.WriteLine(…)</code></td>
+<td><code>print(…)</code></td>
+</tr>
+<tr>
+<td>Kommentar</td>
+<td><code>//</code></td>
+<td><code>#</code></td>
+</tr>
+<tr>
+<td>Zahl an Text hängen</td>
+<td>geht direkt mit <code>+</code></td>
+<td>braucht <code>str(…)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gedankenexperiment:</strong> In C# meldet der <strong>Compiler</strong> schon beim Build einen Fehler – ein Text passt nicht in eine <code>int</code>-Variable; das Programm startet gar nicht. In Python startet das Programm und bricht erst <strong>zur Laufzeit</strong> ab, sobald mit dem Text wie mit einer Zahl gearbeitet wird. (Für Neugierige, das musstest du nicht wissen: <code>"vier" * 3</code> ergibt in Python sogar den Text <code>vierviervier</code>; der Abbruch mit <code>TypeError</code> kommt erst beim Vergleich <code>summe &gt; 10</code>.)</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Den Weg des Codes erklären · 25 min</summary>
+<p>Der Geschäftsführer eines Kunden fragt: „Warum müssen Sie das Programm erst ‚bauen'? Bei unserem Excel-Makro tippt man einfach los."</p>
+<ol>
+<li>Zeichne ein Schaubild (Papier, Whiteboard-Tool oder Folie), das den Weg eines C#-Programms vom <strong>Quellcode</strong> bis zum <strong>laufenden Programm</strong> zeigt. Es muss die Begriffe <strong>Compiler</strong>, <strong>IL</strong>, <strong>CLR/JIT</strong> und <strong>Maschinencode</strong> enthalten.</li>
+<li>Schreibe darunter eine Erklärung in <strong>höchstens sechs Sätzen</strong> – ohne Fachbegriff, der nicht im selben Satz erklärt wird.</li>
+<li>Ergänze zwei Vorteile und einen Nachteil des Build-Schritts aus Sicht des Kunden.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> eine Person ohne IT-Kenntnisse dein Schaubild in einer Minute nacherzählen könnte.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ein Alltagsvergleich hilft: Ein Bauplan wird vor Baubeginn vom Statiker geprüft – Fehler fallen auf, bevor das Haus steht.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Schaubild: <strong>Quellcode (.cs)</strong> → <em>Compiler beim Build</em> → <strong>IL (.dll/.exe)</strong> → <em>CLR mit JIT beim Start</em> → <strong>Maschinencode</strong> → Programm läuft.</p>
+<p>Mögliche Erklärung: „Wir schreiben das Programm als Text, den Menschen lesen können. Ein Übersetzungsprogramm, der Compiler, prüft diesen Text vollständig und wandelt ihn in eine Zwischenform um. Findet er dabei Fehler, erfahren wir das sofort – nicht erst Ihre Mitarbeitenden. Beim Start übersetzt die Laufzeitumgebung die Zwischenform in die Sprache genau Ihres Rechners."</p>
+<p>Vorteile: Viele Fehler fallen vor der Auslieferung auf; das Programm läuft schnell. Nachteil: Jede Änderung braucht einen zusätzlichen Schritt, bevor man sie ausprobieren kann.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Drei Kunden, drei Empfehlungen · 30 min</summary>
+<p>Drei Kunden fragen an:</p>
+<ul>
+<li><strong>Kunde A – Tischlerei (12 Mitarbeitende):</strong> möchte eine Windows-Anwendung zur Auftragsverwaltung, die mindestens zehn Jahre genutzt werden soll.</li>
+<li><strong>Kunde B – Marktforschungsinstitut:</strong> möchte Umfragedaten aus Excel-Dateien auswerten und Diagramme erzeugen. Die Auswertungen ändern sich fast wöchentlich.</li>
+<li>
+<p><strong>Kunde C – IT-Abteilung eines Mittelständlers:</strong> möchte, dass jede Nacht automatisch Benutzerkonten aus einer Liste angelegt werden.</p>
+</li>
+<li>
+<p>Empfiehl für jeden Kunden eine Sprache und begründe in <strong>2–3 Sätzen</strong>. Verwende je mindestens zwei dieser Kriterien: Typisierung, Wartbarkeit, Entwicklungsgeschwindigkeit, Plattform, vorhandene Bibliotheken.</p>
+</li>
+<li>Nenne für jeden Kunden <strong>eine Alternative</strong> und erkläre, warum du sie nicht gewählt hast.</li>
+<li>Formuliere pro Kunde <strong>eine Rückfrage</strong>, die du vor der endgültigen Entscheidung stellen würdest.</li>
+</ul>
+<p><strong>Fertig, wenn:</strong> für alle drei Kunden Empfehlung, Alternative und Rückfrage im Dokument stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Es gibt nicht die eine richtige Lösung – entscheidend ist die Begründung. Denke auch daran, wer die Software später pflegen soll. Deine Steckbriefe aus Etappe 1 liefern die Argumente.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Kunde</th>
+<th>Empfehlung</th>
+<th>Begründung</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><strong>C#</strong> (.NET)</td>
+<td>Langlebige Windows-Fachanwendung: statische Typisierung und gute Werkzeuge erleichtern die Wartung über viele Jahre</td>
+<td>Python – schneller begonnen, aber Typfehler fallen erst zur Laufzeit auf</td>
+</tr>
+<tr>
+<td>B</td>
+<td><strong>Python</strong></td>
+<td>Häufig wechselnde Auswertungen: schnelles Ausprobieren, starke Bibliotheken für Daten und Diagramme</td>
+<td>C# – möglich, aber für wöchentlich neue Einmal-Auswertungen zu aufwendig</td>
+</tr>
+<tr>
+<td>C</td>
+<td><strong>PowerShell</strong></td>
+<td>Administrative Automatisierung unter Windows: direkter Zugriff auf die Benutzerverwaltung, wenige Zeilen genügen</td>
+<td>C# – für ein kurzes nächtliches Skript überdimensioniert</td>
+</tr>
+</tbody>
+</table>
+<p>Sinnvolle Rückfragen zielen auf Rahmenbedingungen: vorhandene Systeme, Kenntnisse im Haus, Budget, Betriebssystem, wer die Lösung später pflegt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Die eigenen Empfehlungen auf die Probe stellen · 20 min</summary>
+<p>Mach eine kurze Pause und lies deine drei Empfehlungen danach so, als hätte sie jemand anderes geschrieben.</p>
+<ol>
+<li>Prüfe je Kunde: Sind <strong>zwei Kriterien</strong> genannt? Ist die Begründung <strong>nachvollziehbar</strong> oder nur behauptet („ist besser", „ist moderner")?</li>
+<li>Schlüpfe in die Rolle des Kunden: Schreibe zu jeder Empfehlung <strong>ein Gegenargument</strong> oder <strong>eine kritische Nachfrage</strong> auf.</li>
+<li>Überarbeite deine Empfehlungen so, dass sie diese Einwände beantworten oder offen benennen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> zu jeder Empfehlung ein Einwand notiert ist und du deine Fassung mindestens an einer Stelle verbessert hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Gute Einwände sind konkret: nicht „zu teuer?", sondern „Wer im Betrieb kann die Anwendung in fünf Jahren noch pflegen?"</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Kriterien für die Selbstprüfung: Jede Empfehlung nennt zwei Kriterien, und Behauptungen wie „ist besser" sind durch eine Begründung ersetzt.</p>
+<p>Typische Einwände:</p>
+<table>
+<thead>
+<tr>
+<th>Kunde</th>
+<th>Möglicher Einwand</th>
+<th>Mögliche Antwort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>„C# kennt bei uns niemand."</td>
+<td>Die Anwendung pflegt das Softwarehaus; entscheidend ist die langfristige Wartbarkeit</td>
+</tr>
+<tr>
+<td>B</td>
+<td>„Unsere Leute arbeiten nur mit Excel."</td>
+<td>Python liest Excel-Dateien direkt; für einfache Auswertungen kann Excel vorerst genügen – als Rückfrage festhalten</td>
+</tr>
+<tr>
+<td>C</td>
+<td>„Läuft das auch auf unseren Linux-Servern?"</td>
+<td>PowerShell gibt es auch für Linux; reine Linux-Umgebungen nutzen eher Bash – als Rückfrage festhalten</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Dokument anhand dieser Checkliste:</p>
+<ul>
+<li>Die Steckbriefe aus Etappe 1 sind vollständig.</li>
+<li>Der Codevergleich aus Etappe 2 enthält die Ausgabe, mindestens fünf Unterschiede und die Antwort zum Gedankenexperiment.</li>
+<li>Das Schaubild aus Etappe 3 kommt ohne unerklärte Fachbegriffe aus.</li>
+<li>Jede der drei Empfehlungen nennt Sprache, zwei Kriterien, eine verworfene Alternative und eine Rückfrage.</li>
+</ul>
+<p>Schreibe zum Schluss <strong>2–3 Sätze</strong>: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Reflexion im Dokument steht.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Eine gute Empfehlung nennt zuerst die Empfehlung, dann die Begründung – nicht umgekehrt. Sie kommt ohne unerklärte Fachbegriffe aus und sagt offen, was noch geklärt werden muss.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Ein vierter Kunde · 20 min</summary>
+<p><strong>Kunde D – Start-up:</strong> möchte ein Spiel für PC und Konsole entwickeln und sucht dafür eine Engine samt Sprache.</p>
+<ol>
+<li>Recherchiere zwei verbreitete Spiele-Engines und die Sprachen, mit denen man in ihnen programmiert. Eine Engine kennst du aus Abschnitt 1.4 (Unity). Suchbegriffe: „Spiele-Engine Vergleich", „Unity Programmiersprache", „Unreal Engine Programmiersprache"; als Quellen genügen die Webseiten der Hersteller und die Wikipedia-Artikel der Engines.</li>
+<li>Gib eine Empfehlung ab – nach demselben Muster wie in Etappe 4.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Empfehlung, Alternative und Rückfrage für Kunde D im Dokument stehen.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Naheliegend: <strong>Unity mit C#</strong> – große Community, viele Lernmaterialien, automatische Speicherverwaltung. Alternative: <strong>Unreal Engine mit C++</strong> – sehr leistungsfähig, aber deutlich steilere Lernkurve. Rückfrage: Welche Vorkenntnisse hat das Team, und wie anspruchsvoll soll die Grafik werden?</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Paradigmen im eigenen Alltag · 15 min</summary>
+<p>Beschreibe einen Ablauf aus deinem Alltag (z. B. Kaffee kochen, Wäsche waschen) auf zwei Arten:</p>
+<ol>
+<li><strong>Imperativ:</strong> als nummerierte Folge von Anweisungen.</li>
+<li><strong>Objektorientiert:</strong> Welche „Objekte" gibt es, welche Eigenschaften haben sie, was können sie tun?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> beide Beschreibungen vorliegen und du in einem Satz sagen kannst, worin sie sich unterscheiden.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Beispiel Kaffee kochen. <strong>Imperativ:</strong> 1. Wasser einfüllen, 2. Filter einsetzen, 3. Pulver einfüllen, 4. Maschine einschalten, 5. warten, 6. Kaffee eingießen. <strong>Objektorientiert:</strong> Die <code>Kaffeemaschine</code> hat einen Wasserstand und einen Zustand (an/aus) und kann <code>Bruehen</code>; die <code>Tasse</code> hat ein Fassungsvermögen und kann gefüllt werden.</p>
+<p>Unterschied: Imperativ steht die <strong>Reihenfolge der Schritte</strong> im Mittelpunkt, objektorientiert die <strong>beteiligten Dinge</strong> mit ihren Daten und Fähigkeiten.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 1 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Was bedeutet „statisch typisiert“?&quot;, &quot;options&quot;: [&quot;Variablen können ihren Wert nie ändern&quot;, &quot;Der Datentyp jeder Variable steht schon vor der Ausführung fest und wird vom Compiler geprüft&quot;, &quot;Das Programm läuft nur auf einem bestimmten Rechner&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Der *Wert* darf sich ändern, der *Typ* nicht. Genau das prüft der Compiler beim Build.&quot;}, {&quot;q&quot;: &quot;Ein Team soll eine große Lagerverwaltung entwickeln, die viele Jahre gewartet wird. Was spricht für C#?&quot;, &quot;options&quot;: [&quot;C# braucht keinen Compiler&quot;, &quot;Strenge Typprüfung, gute Werkzeuge und eine große Klassenbibliothek&quot;, &quot;C#-Programme sind immer kürzer als Python-Programme&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Bei großen, langlebigen Anwendungen zahlen sich Typsicherheit und Werkzeugunterstützung aus.&quot;}, {&quot;q&quot;: &quot;Eine Datenanalystin möchte schnell eine CSV-Datei auswerten und ein Diagramm erzeugen. Welche Sprache liegt nahe?&quot;, &quot;options&quot;: [&quot;Python&quot;, &quot;C&quot;, &quot;SQL allein&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Für explorative Datenanalyse ist Python mit seinen Bibliotheken das übliche Werkzeug.&quot;}, {&quot;q&quot;: &quot;Welche Paradigmen unterstützt C#?&quot;, &quot;options&quot;: [&quot;Nur objektorientiert&quot;, &quot;Nur imperativ&quot;, &quot;Imperativ, objektorientiert und funktional&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;C# ist eine Multiparadigmen-Sprache. Wir starten imperativ.&quot;}, {&quot;q&quot;: &quot;In welcher Reihenfolge entsteht ein laufendes C#-Programm?&quot;, &quot;options&quot;: [&quot;Quellcode → Maschinencode → IL&quot;, &quot;Quellcode → IL → Maschinencode&quot;, &quot;IL → Quellcode → Maschinencode&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Der Compiler erzeugt IL, die CLR macht daraus per JIT Maschinencode.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Übersicht">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Übersicht
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel2/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 2 – Vom Pseudocode zum ersten Programm">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 2 – Vom Pseudocode zum ersten Programm
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

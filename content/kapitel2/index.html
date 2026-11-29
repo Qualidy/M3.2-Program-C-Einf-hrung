@@ -1,0 +1,2177 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel1/">
+      
+      
+        <link rel="next" href="../kapitel3/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 2 – Vom Pseudocode zum ersten Programm - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-2-vom-pseudocode-zum-ersten-programm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 2 – Vom Pseudocode zum ersten Programm
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-pseudocode-und-das-eva-prinzip" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Pseudocode und das EVA-Prinzip
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Pseudocode und das EVA-Prinzip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regeln-fur-guten-pseudocode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Regeln für guten Pseudocode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#das-eva-prinzip" class="md-nav__link">
+    <span class="md-ellipsis">
+      Das EVA-Prinzip
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-vom-pseudocode-zu-c-und-zu-testfallen" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Vom Pseudocode zu C# – und zu Testfällen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Vom Pseudocode zu C# – und zu Testfällen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zeile-fur-zeile-ubersetzen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zeile für Zeile übersetzen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testfalle-aus-dem-pseudocode-ableiten" class="md-nav__link">
+    <span class="md-ellipsis">
+      Testfälle aus dem Pseudocode ableiten
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-visual-studio-projekt-anlegen-build-und-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Visual Studio: Projekt anlegen, Build und Run
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Visual Studio: Projekt anlegen, Build und Run">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#die-oberflache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die Oberfläche
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-und-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build und Run
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-ausgaben-in-der-konsole" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Ausgaben in der Konsole
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Ausgaben in der Konsole">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#texte-und-variablen-verbinden" class="md-nav__link">
+    <span class="md-ellipsis">
+      Texte und Variablen verbinden
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-eingaben-von-der-tastatur" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Eingaben von der Tastatur
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Eingaben von der Tastatur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fragen-lesen-umwandeln" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fragen – lesen – umwandeln
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-ein-ganzes-programm-und-erste-hilfe" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Ein ganzes Programm – und erste Hilfe
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6 Ein ganzes Programm – und erste Hilfe">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wenn-es-nicht-klappt" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wenn es nicht klappt
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-2-vom-pseudocode-zum-ersten-programm">Kapitel 2 – Vom Pseudocode zum ersten Programm<a class="headerlink" href="#kapitel-2-vom-pseudocode-zum-ersten-programm" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Abläufe in <strong>sprachneutralem Pseudocode</strong> beschreiben – zur Planung, zur Verständigung und als Grundlage für <strong>Testfälle</strong></li>
+<li>Aus Pseudocode Schritt für Schritt <strong>gut lesbaren C#-Code</strong> ableiten</li>
+<li><strong>Visual Studio</strong> einrichten, dich in der Oberfläche zurechtfinden, ein Konsolenprojekt anlegen, erstellen (<strong>Build</strong>) und starten (<strong>Run</strong>)</li>
+<li>Mit <code>Console.Write</code>, <code>Console.WriteLine</code> und <code>Console.ReadLine</code> Texte <strong>aus- und eingeben</strong></li>
+<li>Ein vollständiges kleines Programm nach dem <strong>EVA-Prinzip</strong> lesen und typische Anfangsprobleme selbst beheben</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Lege das erste Projekt in Visual Studio <strong>wirklich mit an</strong> – nur lesen reicht hier nicht.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong>. Im <strong>Praxis-Teil</strong> arbeitest du danach mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Du erklärst einer Kollegin im Call, wie sie die Fläche eines Zimmers berechnet – ohne Fachbegriffe, Schritt für Schritt.
+<strong>Schreib deine Schritte in den Chat.</strong> Wir vergleichen: Welche Reihenfolge? Was muss sie vorher wissen?</p>
+</div>
+<hr />
+<h2 id="21-pseudocode-und-das-eva-prinzip">2.1 Pseudocode und das EVA-Prinzip<a class="headerlink" href="#21-pseudocode-und-das-eva-prinzip" title="Permanent link">&para;</a></h2>
+<p>Niemand baut ein Haus, indem er einfach anfängt zu mauern – erst kommt der Plan. Beim Programmieren ist die Versuchung groß, sofort zu tippen. Das rächt sich: Man kämpft gleichzeitig mit dem Problem <strong>und</strong> mit Semikolons und Klammern. Der Bauplan eines Programms heißt <strong>Pseudocode</strong>.</p>
+<p>Pseudocode beschreibt einen Ablauf in einer Mischung aus Alltagssprache und festen Schlüsselwörtern. Er ist <strong>sprachneutral</strong> – derselbe Pseudocode lässt sich in C#, Python oder Java umsetzen. Du kennst ihn aus M3.2; hier dient er als Bauplan für echten Code und erfüllt drei Zwecke:</p>
+<ul>
+<li><strong>Planung:</strong> Du löst zuerst das Problem und kümmerst dich erst danach um Semikolons und Klammern.</li>
+<li><strong>Verständigung:</strong> Auch Personen ohne C#-Kenntnisse können den Ablauf lesen und prüfen.</li>
+<li><strong>Testfälle:</strong> Aus jedem Schritt und jeder Bedingung ergibt sich, was später getestet werden muss.</li>
+</ul>
+<h3 id="regeln-fur-guten-pseudocode">Regeln für guten Pseudocode<a class="headerlink" href="#regeln-fur-guten-pseudocode" title="Permanent link">&para;</a></h3>
+<p>Pseudocode ist nicht genormt, aber ein paar Regeln haben sich bewährt – auch in Prüfungen:</p>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Eine Anweisung pro Zeile</strong></td>
+<td><code>EINGABE bestellwert</code></td>
+</tr>
+<tr>
+<td><strong>Schlüsselwörter großschreiben</strong></td>
+<td><code>EINGABE</code>, <code>AUSGABE</code>, <code>WENN … DANN … SONST … ENDE WENN</code></td>
+</tr>
+<tr>
+<td><strong>Zuweisung mit Pfeil</strong></td>
+<td><code>rabatt ← 10</code> (lies: „rabatt wird zu 10")</td>
+</tr>
+<tr>
+<td><strong>Sprechende Namen</strong></td>
+<td><code>bestellwert</code> statt <code>b</code></td>
+</tr>
+<tr>
+<td><strong>Einrücken, was zusammengehört</strong></td>
+<td>die Zeilen zwischen <code>WENN</code> und <code>ENDE WENN</code></td>
+</tr>
+<tr>
+<td><strong>Keine sprachspezifischen Details</strong></td>
+<td>kein <code>int</code>, kein <code>;</code>, kein <code>Console.WriteLine</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ein Online-Shop gibt ab 100 Euro Bestellwert 10 Prozent Rabatt. Zwei Versuche, das aufzuschreiben:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">So nicht</label><label for="__tabbed_1_2">Pseudocode</label><label for="__tabbed_1_3">Struktogramm</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Der Benutzer gibt was ein und dann schauen wir, ob es mehr als 100 ist,
+dann gibt es Rabatt, sonst nicht. int r = 10; Am Ende ausgeben.
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>EINGABE bestellwert
+WENN bestellwert &gt;= 100 DANN
+    rabatt ← 10
+SONST
+    rabatt ← 0
+ENDE WENN
+AUSGABE rabatt
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<p><div class="nsd">
+  <div class="nsd-action">Eingabe: bestellwert</div>
+  <div class="nsd-condition">bestellwert &gt;= 100 ?</div>
+  <div class="nsd-branches">
+    <div class="nsd-branch"><div class="nsd-branch-label">Ja</div><div class="nsd-branch-body">rabatt ← 10</div></div>
+    <div class="nsd-branch"><div class="nsd-branch-label">Nein</div><div class="nsd-branch-body">rabatt ← 0</div></div>
+  </div>
+  <div class="nsd-action">Ausgabe: rabatt</div>
+</div></p>
+</div>
+</div>
+</div>
+<p>Der erste Versuch ist ein Fließtext: Die Reihenfolge ist unklar („mehr als 100" oder „mindestens 100"?), Namen fehlen, und mittendrin steht plötzlich C#. Der zweite sagt in sieben Zeilen eindeutig, was passiert. Das <strong>Struktogramm</strong> zeigt denselben Ablauf als Bild – beide Darstellungen sind gleichwertig.</p>
+<h3 id="das-eva-prinzip">Das EVA-Prinzip<a class="headerlink" href="#das-eva-prinzip" title="Permanent link">&para;</a></h3>
+<p>Fast jedes Programm – vom Taschenrechner bis zum Online-Shop – folgt demselben Grundmuster:</p>
+<pre class="mermaid"><code>flowchart LR
+    E([Eingabe&lt;br&gt;Welche Daten kommen hinein?]) --&gt; V([Verarbeitung&lt;br&gt;Was passiert damit?]) --&gt; A([Ausgabe&lt;br&gt;Was wird sichtbar?])</code></pre>
+<p>Im Rabatt-Beispiel ist der Bestellwert die <strong>Eingabe</strong>, das Prüfen und Festlegen des Rabatts die <strong>Verarbeitung</strong> und der angezeigte Rabatt die <strong>Ausgabe</strong>. Bevor du Pseudocode schreibst, beantworte diese drei Fragen in je einem Satz. Gelingt das nicht, ist die Aufgabe noch nicht klar genug – dann hilft auch kein Code.</p>
+<details class="info">
+<summary>Exkurs: Struktogramm oder Programmablaufplan?</summary>
+<p>Für die grafische Darstellung von Abläufen gibt es zwei genormte Formen. Das <strong>Struktogramm</strong> (Nassi-Shneiderman-Diagramm, DIN 66261) besteht aus ineinander geschachtelten Kästen – so wie oben. Der <strong>Programmablaufplan</strong> (PAP, DIN 66001) verbindet Symbole mit Pfeilen: Rechtecke für Anweisungen, Rauten für Entscheidungen.</p>
+<p>Das Struktogramm erzwingt einen sauberen Aufbau, weil es keine Pfeile gibt, mit denen man kreuz und quer springen könnte. Der PAP ist für Laien oft leichter zu lesen. In der Abschlussprüfung können beide Formen und Pseudocode vorkommen – der Ablauf dahinter ist immer derselbe.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Eingabe, Verarbeitung oder Ausgabe?&quot;, &quot;prompt&quot;: &quot;Ein Programm berechnet den Endpreis einer Bestellung. Ordne jeden Schritt einer EVA-Phase zu.&quot;, &quot;categories&quot;: [&quot;Eingabe&quot;, &quot;Verarbeitung&quot;, &quot;Ausgabe&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;Der Benutzer tippt die Stückzahl ein.&quot;, &quot;cat&quot;: &quot;Eingabe&quot;}, {&quot;text&quot;: &quot;`gesamt ← stueckzahl * einzelpreis`&quot;, &quot;cat&quot;: &quot;Verarbeitung&quot;}, {&quot;text&quot;: &quot;In der Konsole erscheint „Zu zahlen: 45 €“.&quot;, &quot;cat&quot;: &quot;Ausgabe&quot;}, {&quot;text&quot;: &quot;Das Programm prüft, ob der Bestellwert mindestens 100 € beträgt.&quot;, &quot;cat&quot;: &quot;Verarbeitung&quot;, &quot;explain&quot;: &quot;Prüfen und Entscheiden gehört zur Verarbeitung – es wird weder etwas eingelesen noch angezeigt.&quot;}, {&quot;text&quot;: &quot;Der Einzelpreis wird von der Tastatur gelesen.&quot;, &quot;cat&quot;: &quot;Eingabe&quot;}, {&quot;text&quot;: &quot;`Console.WriteLine(gesamt);`&quot;, &quot;cat&quot;: &quot;Ausgabe&quot;}, {&quot;text&quot;: &quot;`Console.ReadLine()`&quot;, &quot;cat&quot;: &quot;Eingabe&quot;}, {&quot;text&quot;: &quot;Vom Bestellwert werden 10 % Rabatt abgezogen.&quot;, &quot;cat&quot;: &quot;Verarbeitung&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="22-vom-pseudocode-zu-c-und-zu-testfallen">2.2 Vom Pseudocode zu C# – und zu Testfällen<a class="headerlink" href="#22-vom-pseudocode-zu-c-und-zu-testfallen" title="Permanent link">&para;</a></h2>
+<p>Ein guter Plan macht das Programmieren fast zur Übersetzungsarbeit. Wir planen ein Programm, das Länge und Breite eines Rechtecks abfragt und die Fläche ausgibt. Jede Pseudocode-Zeile wird zu <strong>einer</strong> C#-Zeile; Namen und Reihenfolge bleiben erhalten. So kann jeder beide Fassungen nebeneinanderlegen und vergleichen.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Pseudocode</label><label for="__tabbed_2_2">C#</label><label for="__tabbed_2_3">Testfälle</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>AUSGABE &quot;Länge in cm: &quot;
+EINGABE laenge
+AUSGABE &quot;Breite in cm: &quot;
+EINGABE breite
+flaeche ← laenge * breite
+AUSGABE &quot;Fläche: &quot;, flaeche, &quot; cm²&quot;
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Länge in cm: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Breite in cm: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fläche: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; cm²&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Länge</th>
+<th>Breite</th>
+<th>Erwartete Ausgabe</th>
+<th>Warum dieser Test?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>400</td>
+<td>300</td>
+<td><code>Fläche: 120000 cm²</code></td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td><code>Fläche: 1 cm²</code></td>
+<td>kleinster sinnvoller Wert</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>250</td>
+<td><code>Fläche: 0 cm²</code></td>
+<td>Grenzfall: eine Seite ist 0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>abc</td>
+<td>–</td>
+<td><em>im Pseudocode nicht geregelt</em></td>
+<td>Fehleingabe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<h3 id="zeile-fur-zeile-ubersetzen">Zeile für Zeile übersetzen<a class="headerlink" href="#zeile-fur-zeile-ubersetzen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pseudocode</th>
+<th>C#</th>
+<th>Was neu ist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUSGABE "Text"</code></td>
+<td><code>Console.Write("Text");</code></td>
+<td>fester Befehl, Klammern, Semikolon</td>
+</tr>
+<tr>
+<td><code>EINGABE laenge</code></td>
+<td><code>int laenge = int.Parse(Console.ReadLine());</code></td>
+<td>ein <strong>Datentyp</strong> (<code>int</code> für ganze Zahlen) und die Umwandlung von Text in eine Zahl</td>
+</tr>
+<tr>
+<td><code>flaeche ← laenge * breite</code></td>
+<td><code>int flaeche = laenge * breite;</code></td>
+<td><code>=</code> statt Pfeil</td>
+</tr>
+</tbody>
+</table>
+<p>Neu in C# sind nur Details: ein <strong>Datentyp</strong> (<code>int</code> für ganze Zahlen), <code>=</code> statt Pfeil, Klammern und das <strong>Semikolon</strong> am Zeilenende. Gerechnet wird in beiden Fassungen mit <code>+</code>, <code>-</code>, <code>*</code> (mal) und <code>/</code> (geteilt); es gilt Punkt vor Strich, und runde Klammern wirken wie in der Mathematik: <code>2 * (laenge + breite)</code>. Die einzelnen Befehle erklären die Abschnitte 2.4 und 2.5 genau.</p>
+<h3 id="testfalle-aus-dem-pseudocode-ableiten">Testfälle aus dem Pseudocode ableiten<a class="headerlink" href="#testfalle-aus-dem-pseudocode-ableiten" title="Permanent link">&para;</a></h3>
+<p>Die Testfälle entstehen schon <strong>vor</strong> dem Programmieren. Ein Testfall besteht immer aus konkreten <strong>Eingaben</strong> und dem <strong>erwarteten Ergebnis</strong>, das du von Hand ausgerechnet hast. Drei Arten solltest du immer dabeihaben:</p>
+<ul>
+<li><strong>Normalfall:</strong> typische Werte, mit denen das Programm im Alltag arbeitet.</li>
+<li><strong>Grenzfall:</strong> der kleinste oder größte sinnvolle Wert, die Null, genau die Schwelle einer Bedingung.</li>
+<li><strong>Fehleingabe:</strong> etwas, das eigentlich nicht vorgesehen ist – Text statt Zahl, eine leere Eingabe.</li>
+</ul>
+<p>Testfall 4 zeigt den Wert des Vorgehens: Der Pseudocode regelt nicht, was bei Text statt Zahl passiert. Solche Lücken findest du auf dem Papier, nicht erst beim Kunden.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;parsons&quot;, &quot;title&quot;: &quot;Vom Pseudocode zum C#-Code&quot;, &quot;prompt&quot;: &quot;Bringe die C#-Zeilen in die Reihenfolge des Pseudocodes: Erst wird die **Länge** erfragt und gelesen, dann die **Breite**, danach wird gerechnet und ausgegeben.&quot;, &quot;lines&quot;: [&quot;Console.Write(\&quot;Länge in cm: \&quot;);&quot;, &quot;int laenge = int.Parse(Console.ReadLine());&quot;, &quot;Console.Write(\&quot;Breite in cm: \&quot;);&quot;, &quot;int breite = int.Parse(Console.ReadLine());&quot;, &quot;int flaeche = laenge * breite;&quot;, &quot;Console.WriteLine(\&quot;Fläche: \&quot; + flaeche + \&quot; cm²\&quot;);&quot;], &quot;explain&quot;: &quot;Erst fragen, dann lesen – und rechnen kann das Programm erst, wenn beide Werte da sind. Die Reihenfolge entspricht genau dem EVA-Prinzip.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="23-visual-studio-projekt-anlegen-build-und-run">2.3 Visual Studio: Projekt anlegen, Build und Run<a class="headerlink" href="#23-visual-studio-projekt-anlegen-build-und-run" title="Permanent link">&para;</a></h2>
+<p>Theoretisch könntest du C#-Code im Windows-Editor schreiben und den Compiler von Hand aufrufen. Praktisch macht das niemand: Eine <strong>Entwicklungsumgebung</strong> (<em>IDE</em>, Integrated Development Environment) bündelt Editor, Compiler und Fehlersuche in einem Programm. Für C# ist das <strong>Visual Studio</strong> von Microsoft.</p>
+<p>Installiere die kostenlose <strong>Community Edition</strong> (2022 oder neuer) und wähle im Installer die Workload <strong>„.NET-Desktopentwicklung"</strong>. Auf macOS und Linux nutzt du stattdessen Visual Studio Code mit dem <em>C# Dev Kit</em> und legst das Projekt mit <code>dotnet new console --use-program-main</code> an.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Ich teile meinen Bildschirm – klicke jeden Schritt direkt mit:</p>
+<ol>
+<li>Visual Studio starten → <strong>„Neues Projekt erstellen"</strong></li>
+<li>Vorlage <strong>„Konsolen-App"</strong> mit dem Etikett <strong>C#</strong> wählen (nicht „.NET Framework")</li>
+<li>Projektname <code>ErstesProgramm</code>, Framework <strong>.NET 8</strong> oder neuer</li>
+<li>Häkchen bei <strong>„Keine Anweisungen der obersten Ebene verwenden"</strong> setzen → <em>Erstellen</em></li>
+<li>Mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> starten – in der Konsole erscheint <code>Hello, World!</code></li>
+</ol>
+</div>
+<p>Durch das Häkchen zeigt Visual Studio in <code>Program.cs</code> das vollständige Grundgerüst mit <code>namespace</code>, <code>class</code> und <code>Main</code> – die Details klären wir in Kapitel 3. Für heute gilt: <strong>Dein Code steht zwischen den geschweiften Klammern von <code>Main</code></strong>, dort, wo jetzt <code>Console.WriteLine("Hello, World!");</code> steht.</p>
+<h3 id="die-oberflache">Die Oberfläche<a class="headerlink" href="#die-oberflache" title="Permanent link">&para;</a></h3>
+<p>Visual Studio wirkt am Anfang überladen. Für diese Woche brauchst du nur vier Bereiche:</p>
+<table>
+<thead>
+<tr>
+<th>Bereich</th>
+<th>Wo</th>
+<th>Wozu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Editor</strong></td>
+<td>Mitte</td>
+<td>Hier schreibst du den Code. Farben zeigen, was der Editor erkannt hat; Wellenlinien markieren Probleme.</td>
+</tr>
+<tr>
+<td><strong>Projektmappen-Explorer</strong></td>
+<td>rechts</td>
+<td>Zeigt alle Dateien des Projekts. Ein Doppelklick auf <code>Program.cs</code> öffnet den Code.</td>
+</tr>
+<tr>
+<td><strong>Fehlerliste</strong></td>
+<td>unten</td>
+<td>Listet nach dem Build alle Fehler und Warnungen mit Zeilennummer auf.</td>
+</tr>
+<tr>
+<td><strong>Konsolenfenster</strong></td>
+<td>eigenes Fenster</td>
+<td>Erscheint beim Start – hier läuft dein Programm.</td>
+</tr>
+</tbody>
+</table>
+<p>Beim Tippen schlägt der Editor passende Befehle vor: Nach <code>Console.</code> erscheint eine Liste, aus der du mit den Pfeiltasten auswählst und mit <span class="keys"><kbd class="key-tab">Tab</kbd></span> übernimmst. Das spart Tipparbeit und verhindert Schreibfehler.</p>
+<h3 id="build-und-run">Build und Run<a class="headerlink" href="#build-und-run" title="Permanent link">&para;</a></h3>
+<p>Der Code muss übersetzt werden, bevor er läuft (Kapitel 1). In Visual Studio sind das zwei Schritte, die meist zusammen ausgelöst werden: Beim <strong>Build</strong> („Erstellen") prüft und übersetzt der Compiler den Code. Beim <strong>Run</strong> („Starten") wird das fertige Programm ausgeführt.</p>
+<table>
+<thead>
+<tr>
+<th>Tasten</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span></td>
+<td><strong>erstellt</strong> nur (Build) – gut, um schnell auf Fehler zu prüfen</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-f5">F5</kbd></span></td>
+<td>erstellt und startet <strong>mit</strong> Debugger (Werkzeug zur Fehlersuche, kommt später)</td>
+</tr>
+<tr>
+<td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span></td>
+<td>erstellt und startet <strong>ohne</strong> Debugger – unser Standard in dieser Woche</td>
+</tr>
+</tbody>
+</table>
+<p>Schlägt der Build fehl, startet nichts. Dann steht in der <strong>Fehlerliste</strong> am unteren Rand, in welcher Zeile das Problem liegt. Eine <strong>rote</strong> Wellenlinie im Code markiert einen Fehler, eine <strong>grüne</strong> nur eine Warnung.</p>
+<details class="info">
+<summary>Exkurs: Was beim Build auf der Festplatte passiert</summary>
+<p>Im Projektordner legt Visual Studio beim Build zwei Unterordner an. In <strong><code>obj</code></strong> liegen Zwischenergebnisse des Compilers – die kannst du ignorieren. In <strong><code>bin\Debug\net8.0</code></strong> (die Zahl hängt von der .NET-Version ab) liegt das fertige Programm: <code>ErstesProgramm.dll</code> enthält den IL-Code aus Kapitel 1, <code>ErstesProgramm.exe</code> ist ein kleiner Starter dafür.</p>
+<p>Du kannst die <code>.exe</code> per Doppelklick starten – ganz ohne Visual Studio. Beide Ordner darfst du jederzeit löschen; beim nächsten Build entstehen sie neu.</p>
+</details>
+<hr />
+<h2 id="24-ausgaben-in-der-konsole">2.4 Ausgaben in der Konsole<a class="headerlink" href="#24-ausgaben-in-der-konsole" title="Permanent link">&para;</a></h2>
+<p>Ein Programm, das rechnet, aber nichts anzeigt, nützt niemandem. Die einfachste Form der Ausgabe ist Text in der <strong>Konsole</strong> – dem Textfenster, in dem unser Programm läuft. Dafür gibt es zwei Befehle, die sich nur in einem Punkt unterscheiden:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Guten &quot;</span><span class="p">);</span><span class="w">            </span><span class="c1">// bleibt in derselben Zeile</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Morgen!&quot;</span><span class="p">);</span><span class="w">       </span><span class="c1">// schreibt und springt in die nächste Zeile</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span><span class="w">                </span><span class="c1">// ganz ohne Text: eine Leerzeile</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bis bald.&quot;</span><span class="p">);</span>
+
+<span class="c1">// Ausgabe:</span>
+<span class="c1">// Guten Morgen!</span>
+<span class="c1">//</span>
+<span class="c1">// Bis bald.</span>
+</code></pre></div></td></tr></table></div>
+<p><code>Console.WriteLine("Text");</code> gibt Text aus und springt <strong>in die nächste Zeile</strong>. <code>Console.Write("Text");</code> bleibt <strong>in derselben Zeile</strong> – praktisch für eine Frage, hinter der direkt getippt werden soll. <code>Console.WriteLine();</code> ganz ohne Text gibt eine <strong>Leerzeile</strong> aus.</p>
+<p>Der Text steht immer in <strong>doppelten Anführungszeichen</strong>. Alles dazwischen wird Zeichen für Zeichen ausgegeben – auch Leerzeichen. Vergisst du das Leerzeichen hinter <code>"Guten "</code>, steht in der Konsole <code>GutenMorgen!</code>.</p>
+<h3 id="texte-und-variablen-verbinden">Texte und Variablen verbinden<a class="headerlink" href="#texte-und-variablen-verbinden" title="Permanent link">&para;</a></h3>
+<p>Meist soll nicht nur fester Text erscheinen, sondern auch ein berechneter Wert. Dafür gibt es zwei Wege:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Mia&quot;</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">31</span><span class="p">;</span>
+
+<span class="c1">// Weg 1: Verkettung mit +</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;, du bist &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Jahre alt.&quot;</span><span class="p">);</span>
+
+<span class="c1">// Weg 2: String-Interpolation mit $</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Hallo {name}, du bist {alter} Jahre alt.&quot;</span><span class="p">);</span>
+
+<span class="c1">// Beide geben aus: Hallo Mia, du bist 31 Jahre alt.</span>
+</code></pre></div></td></tr></table></div>
+<p>Bei der <strong>Verkettung</strong> hängt <code>+</code> Texte und Werte aneinander. Das funktioniert, wird bei längeren Sätzen aber unübersichtlich: viele Anführungszeichen, und die Leerzeichen vergisst man leicht.</p>
+<p>Bei der <strong>String-Interpolation</strong> steht vor dem Anführungszeichen ein <code>$</code>, und alles in geschweiften Klammern wird durch den Wert der Variable ersetzt. Der Satz bleibt als Ganzes lesbar. In den Klammern darf sogar gerechnet werden: <code>{alter + 1}</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Das vergessene Dollarzeichen</p>
+<p>Ohne das <code>$</code> ist <code>"Hallo {name}"</code> ein ganz normaler Text – in der Konsole steht dann wörtlich <code>Hallo {name}</code>. Der Compiler meldet dabei <strong>keinen</strong> Fehler. Siehst du geschweifte Klammern in deiner Ausgabe, fehlt fast immer das <code>$</code>.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Anführungszeichen und Zeilenumbrüche im Text</summary>
+<p>Wie gibt man ein Anführungszeichen aus, wenn es doch das Ende des Textes markiert? Mit einem vorangestellten Rückstrich (<em>Backslash</em>). Solche Kombinationen heißen <strong>Escape-Zeichen</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Schreibweise</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\"</code></td>
+<td>ein Anführungszeichen im Text</td>
+</tr>
+<tr>
+<td><code>\n</code></td>
+<td>Zeilenumbruch</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Tabulator (Einrückung)</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>ein einzelner Rückstrich</td>
+</tr>
+</tbody>
+</table>
+<p><code>Console.WriteLine("Sie sagte: \"Hallo\"");</code> gibt <code>Sie sagte: "Hallo"</code> aus. Und <code>Console.WriteLine("Zeile 1\nZeile 2");</code> schreibt mit einem Befehl zwei Zeilen.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Write oder WriteLine?&quot;, &quot;code&quot;: &quot;Console.Write(\&quot;A\&quot;);\nConsole.Write(\&quot;B\&quot;);\nConsole.WriteLine(\&quot;C\&quot;);\nConsole.WriteLine(\&quot;D\&quot; + \&quot;E\&quot;);\nConsole.Write(\&quot;F\&quot;);\n&quot;, &quot;answer&quot;: &quot;ABC\nDE\nF\n&quot;, &quot;hint&quot;: &quot;Nur WriteLine springt nach der Ausgabe in die nächste Zeile.&quot;, &quot;explain&quot;: &quot;`Write` bleibt in der Zeile, deshalb stehen A, B und C nebeneinander. Erst das `WriteLine` nach C beendet die Zeile. `\&quot;D\&quot; + \&quot;E\&quot;` wird zu einem Text verbunden.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="25-eingaben-von-der-tastatur">2.5 Eingaben von der Tastatur<a class="headerlink" href="#25-eingaben-von-der-tastatur" title="Permanent link">&para;</a></h2>
+<p>Bisher stehen alle Werte fest im Code. Wirklich nützlich wird ein Programm erst, wenn es auf den Menschen vor dem Bildschirm reagiert. Den Gegenpart zu <code>WriteLine</code> bildet <code>Console.ReadLine()</code>.</p>
+<p><code>Console.ReadLine()</code> hält das Programm an, bis der Benutzer etwas tippt und <span class="keys"><kbd class="key-enter">Enter</kbd></span> drückt. Das Ergebnis ist <strong>immer Text</strong> (<code>string</code>) – auch wenn <code>42</code> getippt wurde. Einen Text speicherst du direkt in einer <code>string</code>-Variable; zum Rechnen wandelst du ihn mit <code>int.Parse(…)</code> in eine ganze Zahl um:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie heißt du? &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie alt bist du? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{name}, nächstes Jahr bist du {alter + 1}.&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="fragen-lesen-umwandeln">Fragen – lesen – umwandeln<a class="headerlink" href="#fragen-lesen-umwandeln" title="Permanent link">&para;</a></h3>
+<p>Für jede Eingabe wiederholt sich dasselbe Muster aus zwei Zeilen: Erst stellt <code>Console.Write</code> die <strong>Frage</strong>, dann <strong>liest</strong> <code>Console.ReadLine()</code> die Antwort. Ohne die Frage sähe der Benutzer nur einen blinkenden Cursor und wüsste nicht, was das Programm von ihm will.</p>
+<p>Soll mit der Antwort gerechnet werden, kommt als dritter Schritt das <strong>Umwandeln</strong> dazu. <code>int.Parse(Console.ReadLine())</code> liest von innen nach außen: Erst liefert <code>ReadLine</code> den Text <code>"42"</code>, dann macht <code>int.Parse</code> daraus die Zahl <code>42</code>.</p>
+<p>Warum ist das nötig? Für den Computer sind <code>"42"</code> und <code>42</code> zwei völlig verschiedene Dinge: ein Text aus den Zeichen 4 und 2 – und eine Zahl, mit der man rechnen kann. Vergisst du das Umwandeln, lehnt der Compiler die Zeile ab:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span><span class="w">    </span><span class="c1">// Compilerfehler: Text passt nicht in eine int-Variable</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Grüne Wellenlinie unter ReadLine</p>
+<p>Visual Studio unterstreicht <code>Console.ReadLine()</code> hier grün. Das ist eine <strong>Warnung</strong>, kein Fehler – dein Programm läuft. Tippt jemand bei <code>int.Parse</code> etwas wie <code>abc</code> ein, bricht das Programm ab; in der Konsole steht dann eine Meldung mit <code>System.FormatException</code>. Was hinter beidem steckt und wie du den Abbruch verhinderst, klären wir in <strong>Kapitel 5</strong>.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Ein Programm mit Benutzereingabe&quot;, &quot;intro&quot;: &quot;Der Benutzer tippt nacheinander `Mia`, `400` und `300`. Klicke auf **Weiter** und beobachte Variablen und Konsole.&quot;, &quot;code&quot;: &quot;Console.Write(\&quot;Wie heißt du? \&quot;);\nstring name = Console.ReadLine();\nConsole.Write(\&quot;Länge in cm: \&quot;);\nint laenge = int.Parse(Console.ReadLine());\nConsole.Write(\&quot;Breite in cm: \&quot;);\nint breite = int.Parse(Console.ReadLine());\nint flaeche = laenge * breite;\nConsole.WriteLine($\&quot;Hallo {name}, die Fläche beträgt {flaeche} cm².\&quot;);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;out&quot;: &quot;Wie heißt du? &quot;, &quot;note&quot;: &quot;`Write` gibt die Frage aus und bleibt in derselben Zeile – der Cursor wartet direkt dahinter.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;name&quot;: &quot;\&quot;Mia\&quot;&quot;}, &quot;out&quot;: &quot;Mia\n&quot;, &quot;note&quot;: &quot;Das Programm **hält an**, bis der Benutzer `Mia` tippt und Enter drückt. `ReadLine` liefert den Text, er wird in `name` gespeichert.&quot;}, {&quot;line&quot;: 3, &quot;out&quot;: &quot;Länge in cm: &quot;, &quot;note&quot;: &quot;Die nächste Frage erscheint.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;laenge&quot;: &quot;400&quot;}, &quot;out&quot;: &quot;400\n&quot;, &quot;note&quot;: &quot;Der Benutzer tippt `400`. `ReadLine` liefert den **Text** \&quot;400\&quot;, `int.Parse` macht daraus die **Zahl** 400.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;Breite in cm: &quot;, &quot;note&quot;: &quot;Und die dritte Frage.&quot;}, {&quot;line&quot;: 6, &quot;set&quot;: {&quot;breite&quot;: &quot;300&quot;}, &quot;out&quot;: &quot;300\n&quot;, &quot;note&quot;: &quot;Wieder Text lesen und in eine Zahl umwandeln.&quot;}, {&quot;line&quot;: 7, &quot;set&quot;: {&quot;flaeche&quot;: &quot;120000&quot;}, &quot;note&quot;: &quot;Verarbeitung: 400 · 300 = 120000. Das Ergebnis landet in `flaeche`.&quot;}, {&quot;line&quot;: 8, &quot;out&quot;: &quot;Hallo Mia, die Fläche beträgt 120000 cm².\n&quot;, &quot;note&quot;: &quot;Ausgabe mit String-Interpolation: `{name}` und `{flaeche}` werden durch die Werte der Variablen ersetzt.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="26-ein-ganzes-programm-und-erste-hilfe">2.6 Ein ganzes Programm – und erste Hilfe<a class="headerlink" href="#26-ein-ganzes-programm-und-erste-hilfe" title="Permanent link">&para;</a></h2>
+<p>Zum Schluss alles zusammen: ein vollständiges Programm, das den Weg dieses Kapitels zeigt. Es berechnet, was ein Kinobesuch kostet. Die grauen Zeilen hinter <code>//</code> sind <strong>Kommentare</strong> – Notizen für Menschen, die der Compiler ignoriert (mehr dazu in Kapitel 3).</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Eingabe</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Welcher Film? &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">film</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Karten? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">karten</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Preis pro Karte in Euro: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">kartenpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="c1">// Verarbeitung</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">gesamtpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">karten</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kartenpreis</span><span class="p">;</span>
+
+<span class="c1">// Ausgabe</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{karten} Karten für {film} kosten {gesamtpreis} Euro.&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Mit den Eingaben <code>Dune</code>, <code>3</code> und <code>12</code> erscheint nach einer Leerzeile <code>3 Karten für Dune kosten 36 Euro.</code> Das <strong>EVA-Prinzip</strong> ist direkt im Code sichtbar: Erst werden alle Daten eingelesen, dann wird gerechnet, zuletzt ausgegeben. Halte diese Reihenfolge ein – Programme, die Eingabe, Rechnung und Ausgabe wild mischen, sind schwer zu lesen und schwer zu testen.</p>
+<h3 id="wenn-es-nicht-klappt">Wenn es nicht klappt<a class="headerlink" href="#wenn-es-nicht-klappt" title="Permanent link">&para;</a></h3>
+<p>Am ersten Tag stolpert fast jeder über dieselben Dinge. Bevor du im Chat fragst, wirf einen Blick in diese Tabelle:</p>
+<table>
+<thead>
+<tr>
+<th>Was du siehst</th>
+<th>Wahrscheinliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Das Programm startet nicht, rote Wellenlinie im Code</td>
+<td>Compilerfehler</td>
+<td><strong>Fehlerliste</strong> lesen: Sie nennt die Zeile. Meist fehlt ein Semikolon, eine Klammer oder ein Anführungszeichen.</td>
+</tr>
+<tr>
+<td>In der Ausgabe steht <code>{name}</code> statt des Namens</td>
+<td>Das <code>$</code> vor dem Text fehlt</td>
+<td><code>$</code> ergänzen</td>
+</tr>
+<tr>
+<td>Wörter kleben aneinander (<code>HalloMia</code>)</td>
+<td>Leerzeichen im Text vergessen</td>
+<td>Leerzeichen <strong>innerhalb</strong> der Anführungszeichen ergänzen</td>
+</tr>
+<tr>
+<td>Das Programm wartet und tut nichts</td>
+<td>Es steht bei <code>ReadLine</code> und wartet auf deine Eingabe</td>
+<td>etwas tippen und <span class="keys"><kbd class="key-enter">Enter</kbd></span> drücken</td>
+</tr>
+<tr>
+<td>Das Programm bricht nach einer Eingabe ab</td>
+<td>Text statt Zahl bei <code>int.Parse</code> eingegeben</td>
+<td>nur ganze Zahlen eingeben – die saubere Lösung kommt in Kapitel 5</td>
+</tr>
+<tr>
+<td>Der Build schlägt fehl, obwohl der Code stimmt</td>
+<td>Das Programm läuft noch in einem offenen Konsolenfenster</td>
+<td>Konsolenfenster schließen, neu starten</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Pseudocode und Testfälle für eine Summe</summary>
+<p>Ein Programm soll <strong>drei ganze Zahlen</strong> einlesen und ihre <strong>Summe</strong> ausgeben.</p>
+<ol>
+<li>Schreibe den Ablauf als <strong>Pseudocode</strong> (Schlüsselwörter groß, eine Anweisung pro Zeile, sprechende Namen).</li>
+<li>Markiere am Rand, welche Zeilen zu <strong>E</strong>, <strong>V</strong> und <strong>A</strong> gehören.</li>
+<li>Leite <strong>drei Testfälle</strong> ab (Eingaben + erwartete Ausgabe). Mindestens einer soll ein Grenzfall sein.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Grenzfälle sind z. B. die Zahl 0, negative Zahlen oder sehr große Zahlen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mögliche Lösung:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>EINGABE zahl1                      (E)
+EINGABE zahl2                      (E)
+EINGABE zahl3                      (E)
+summe ← zahl1 + zahl2 + zahl3      (V)
+AUSGABE &quot;Summe: &quot;, summe           (A)
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Eingaben</th>
+<th>Erwartete Ausgabe</th>
+<th>Art</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2, 3, 5</td>
+<td>Summe: 10</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0, 0, 0</td>
+<td>Summe: 0</td>
+<td>Grenzfall Null</td>
+</tr>
+<tr>
+<td>3</td>
+<td>-4, 10, -6</td>
+<td>Summe: 0</td>
+<td>negative Zahlen</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Begrüßungsprogramm in Visual Studio</summary>
+<p>Lege in Visual Studio ein neues Konsolenprojekt <code>Begruessung</code> an (Häkchen „Keine Anweisungen der obersten Ebene verwenden" setzen).</p>
+<p>Das Programm soll:</p>
+<ol>
+<li>nach dem <strong>Vornamen</strong> fragen und ihn einlesen,</li>
+<li>nach dem <strong>Wohnort</strong> fragen und ihn einlesen,</li>
+<li>ausgeben: <code>Hallo &lt;Vorname&gt; aus &lt;Wohnort&gt;, willkommen im C#-Kurs!</code></li>
+</ol>
+<p>Die Fragen sollen so ausgegeben werden, dass der Benutzer <strong>in derselben Zeile</strong> antwortet. Verwende für die Ausgabe <strong>String-Interpolation</strong>.</p>
+<p>Starte das Programm mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> und teste es mit zwei verschiedenen Eingaben.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>Console.Write</code> für die Fragen, <code>Console.ReadLine()</code> zum Einlesen (Abschnitt 2.5 zeigt beides am Beispiel <code>name</code>). Die Variablen sind vom Typ <code>string</code>. Vor dem Anführungszeichen der Ausgabe steht ein <code>$</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Begruessung</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie heißt du mit Vornamen? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">vorname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wo wohnst du? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">wohnort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Hallo {vorname} aus {wohnort}, willkommen im C#-Kurs!&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Die grüne Wellenlinie unter <code>Console.ReadLine()</code> ist eine Warnung und darf vorerst ignoriert werden (siehe Kapitel 5).</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Pseudocode übersetzen und testen</summary>
+<p>Gegeben ist dieser Pseudocode für einen einfachen Bestellrechner (Preise in ganzen Euro):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>AUSGABE &quot;Artikel: &quot;
+EINGABE artikel
+AUSGABE &quot;Stückzahl: &quot;
+EINGABE stueckzahl
+AUSGABE &quot;Einzelpreis in Euro: &quot;
+EINGABE einzelpreis
+gesamt ← stueckzahl * einzelpreis
+AUSGABE stueckzahl, &quot; x &quot;, artikel, &quot; kosten &quot;, gesamt, &quot; Euro.&quot;
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Leite <strong>vor dem Programmieren</strong> eine Testfalltabelle mit mindestens <strong>vier</strong> Testfällen ab (Normalfall, Grenzfälle, eine Fehleingabe).</li>
+<li>Übersetze den Pseudocode <strong>Zeile für Zeile</strong> in C#. Übernimm die Variablennamen.</li>
+<li>Starte das Programm für jeden Testfall mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> und trage ein, ob es sich wie erwartet verhält. Was passiert bei der Fehleingabe? Notiere, welche Meldung in der Konsole erscheint.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>artikel</code> ist Text (<code>string</code>), <code>stueckzahl</code> und <code>einzelpreis</code> sind ganze Zahlen (<code>int</code>) – dort brauchst du <code>int.Parse</code>. Die letzte Pseudocode-Zeile wird am lesbarsten mit String-Interpolation. Was bei der Fehleingabe passiert, steht im Warnkasten von Abschnitt 2.5.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Testfälle (Beispiel):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Artikel</th>
+<th>Stückzahl</th>
+<th>Einzelpreis</th>
+<th>Erwartete Ausgabe</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Maus</td>
+<td>3</td>
+<td>15</td>
+<td><code>3 x Maus kosten 45 Euro.</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kabel</td>
+<td>1</td>
+<td>1</td>
+<td><code>1 x Kabel kosten 1 Euro.</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Monitor</td>
+<td>0</td>
+<td>200</td>
+<td><code>0 x Monitor kosten 0 Euro.</code></td>
+<td>✓ (fachlich fragwürdig – sollte 0 erlaubt sein?)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Maus</td>
+<td>drei</td>
+<td>–</td>
+<td><em>im Pseudocode nicht geregelt</em></td>
+<td>Absturz mit <code>System.FormatException</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Programm:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Bestellrechner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Artikel: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">artikel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Stückzahl: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">stueckzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Einzelpreis in Euro: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">einzelpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stueckzahl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">einzelpreis</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{stueckzahl} x {artikel} kosten {gesamt} Euro.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Erkenntnis:</strong> Testfall 4 deckt eine Lücke im Pseudocode auf. <code>int.Parse</code> kann den Text „drei" nicht umwandeln und das Programm bricht mit einer <code>FormatException</code> ab. Wie man das abfängt, ist Thema von Kapitel 5.</p>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Renovierungsrechner</strong> · ca. 2,75 Stunden</p>
+<p>Ein Malerbetrieb möchte am Telefon schnell sagen können, was das Streichen eines Raums kostet. Du entwickelst dafür ein Konsolenprogramm: Es fragt die Maße des Raums und den Preis pro Quadratmeter ab und gibt Wandfläche und Kosten aus.</p>
+<p>Du gehst dabei genau den Weg aus diesem Kapitel: <strong>erst Pseudocode, dann Testfälle, dann C#</strong>. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, Testprotokoll und ein laufendes Programm vor. Alle Maße sind <strong>ganze Meter</strong>, alle Preise <strong>ganze Euro</strong>.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Planen mit EVA und Pseudocode · 30 min</summary>
+<p>Noch <strong>kein</strong> Visual Studio – nur Papier oder ein Textdokument.</p>
+<ol>
+<li>Beantworte die drei EVA-Fragen in je einem Satz: Was wird eingegeben? Was wird berechnet? Was wird ausgegeben?</li>
+<li>Das Programm soll abfragen: <strong>Name des Raums</strong>, <strong>Länge</strong>, <strong>Breite</strong>, <strong>Höhe</strong> und <strong>Preis pro m²</strong>.</li>
+<li>Berechnet wird in drei Schritten: der <strong>Umfang</strong> des Raums (<code>2 * (laenge + breite)</code>), daraus die <strong>Wandfläche</strong> aller vier Wände (Umfang mal Höhe – ohne Decke; Fenster und Türen ignorieren wir) und daraus die <strong>Kosten</strong> (Wandfläche mal Preis pro m²).</li>
+<li>Schreibe den vollständigen Ablauf als <strong>Pseudocode</strong> nach den Regeln aus Abschnitt 2.1.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Pseudocode jede Eingabe, jede Berechnung und jede Ausgabe als eigene Zeile enthält – und kein einziges C#-Wort.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Warum Umfang mal Höhe? Zwei Wände sind <code>laenge * hoehe</code> groß, zwei <code>breite * hoehe</code> – zusammen <code>2 * (laenge + breite) * hoehe</code>. Als Vorlage für Aufbau und Schreibweise dient der Pseudocode in Abschnitt 2.2.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>EVA:</strong> Eingegeben werden Raumname, Länge, Breite, Höhe und Preis pro m². Berechnet werden Wandfläche und Kosten. Ausgegeben werden Raumname, Wandfläche und Kosten.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code>AUSGABE &quot;Für welchen Raum? &quot;
+EINGABE raum
+AUSGABE &quot;Länge in m: &quot;
+EINGABE laenge
+AUSGABE &quot;Breite in m: &quot;
+EINGABE breite
+AUSGABE &quot;Höhe in m: &quot;
+EINGABE hoehe
+AUSGABE &quot;Preis pro m² in Euro: &quot;
+EINGABE preisProQm
+umfang ← 2 * (laenge + breite)
+wandflaeche ← umfang * hoehe
+kosten ← wandflaeche * preisProQm
+AUSGABE &quot;Raum: &quot;, raum
+AUSGABE &quot;Wandfläche: &quot;, wandflaeche, &quot; m²&quot;
+AUSGABE &quot;Kosten: &quot;, kosten, &quot; Euro&quot;
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Testfälle ableiten · 20 min</summary>
+<p>Leite aus deinem Pseudocode Testfälle ab – <strong>bevor</strong> du programmierst.</p>
+<ol>
+<li>Lege eine Tabelle an: Nr., Raum, Länge, Breite, Höhe, Preis, <strong>erwartete Wandfläche</strong>, <strong>erwartete Kosten</strong>, Warum dieser Test?, tatsächliches Ergebnis (bleibt noch leer).</li>
+<li>Trage mindestens <strong>fünf Testfälle</strong> ein: einen Normalfall, den kleinsten sinnvollen Raum, zwei Grenzfälle (z. B. Höhe 0, Preis 0) und eine Fehleingabe (Text statt Zahl).</li>
+<li>Rechne die erwarteten Werte <strong>von Hand</strong> aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> fünf Testfälle mit handgerechneten Erwartungswerten in der Tabelle stehen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Wähle für den Normalfall Zahlen, die du gut im Kopf rechnen kannst. Bei der Fehleingabe darfst du als Erwartung schreiben: „im Pseudocode nicht geregelt".</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Raum</th>
+<th>Länge</th>
+<th>Breite</th>
+<th>Höhe</th>
+<th>Preis</th>
+<th>Wandfläche</th>
+<th>Kosten</th>
+<th>Warum?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Wohnzimmer</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>6</td>
+<td>54 m²</td>
+<td>324 Euro</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Kammer</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>4 m²</td>
+<td>4 Euro</td>
+<td>kleinster sinnvoller Raum</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Keller</td>
+<td>4</td>
+<td>3</td>
+<td>0</td>
+<td>6</td>
+<td>0 m²</td>
+<td>0 Euro</td>
+<td>Grenzfall: Höhe 0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Flur</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>28 m²</td>
+<td>0 Euro</td>
+<td>Grenzfall: Preis 0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Bad</td>
+<td>abc</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><em>nicht geregelt</em></td>
+<td><em>nicht geregelt</em></td>
+<td>Fehleingabe</td>
+</tr>
+</tbody>
+</table>
+<p>Rechnung zu Test 1: Umfang 2 · (5 + 4) = 18, Wandfläche 18 · 3 = 54, Kosten 54 · 6 = 324.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Projekt anlegen und Eingaben programmieren · 35 min</summary>
+<p>Jetzt in Visual Studio.</p>
+<ol>
+<li>Lege ein neues Projekt <strong>Konsolen-App (C#)</strong> mit dem Namen <code>Renovierungsrechner</code> an. Setze das Häkchen bei <strong>„Keine Anweisungen der obersten Ebene verwenden"</strong>.</li>
+<li>Starte das unveränderte Projekt einmal mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span>, um zu prüfen, dass alles funktioniert.</li>
+<li>Ersetze die Zeile mit <code>Hello, World!</code> durch eine Überschrift, z. B. <code>=== Renovierungsrechner ===</code>.</li>
+<li>Übersetze den <strong>Eingabeteil</strong> deines Pseudocodes Zeile für Zeile in C#: Raumname als <code>string</code>, die vier Zahlen als <code>int</code>.</li>
+<li>Gib zur Kontrolle vorläufig alle fünf eingelesenen Werte wieder aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm alle fünf Fragen stellt und die eingegebenen Werte unverändert wieder anzeigt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Starte nach <strong>jeder</strong> neuen Frage einmal das Programm – so findest du Tippfehler sofort. Die grüne Wellenlinie unter <code>Console.ReadLine()</code> ist nur eine Warnung.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Stand nach dieser Etappe (Inhalt von <code>Main</code>):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Renovierungsrechner ===&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Für welchen Raum? &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">raum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Länge in m: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Breite in m: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Höhe in m: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">hoehe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Preis pro m² in Euro: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">preisProQm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="c1">// Kontrollausgabe – wird in Etappe 4 ersetzt</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;{raum}: {laenge} x {breite} x {hoehe} m, {preisProQm} Euro pro m²&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Verarbeitung und Ausgabe · 35 min</summary>
+<ol>
+<li>Entferne die Kontrollausgabe aus Etappe 3.</li>
+<li>Übersetze die drei <strong>Berechnungszeilen</strong> deines Pseudocodes (Umfang, Wandfläche, Kosten) in C#. Lege für jedes Zwischenergebnis eine eigene <code>int</code>-Variable an.</li>
+<li>Gib nach einer Leerzeile das Ergebnis in drei Zeilen aus: Raum, Wandfläche, Kosten. Verwende <strong>String-Interpolation</strong>.</li>
+<li>Vergleiche dein Programm Zeile für Zeile mit dem Pseudocode: Stimmen Reihenfolge und Namen überein?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm für Wohnzimmer, 5, 4, 3 und 6 die Wandfläche 54 m² und Kosten von 324 Euro ausgibt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Leerzeile und Klammern in Berechnungen: siehe Abschnitte 2.4 und 2.2. Starte nach jeder neuen Zeile einmal das Programm.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Renovierungsrechner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Eingabe</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Renovierungsrechner ===&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Für welchen Raum? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">raum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Länge in m: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Breite in m: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Höhe in m: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">hoehe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Preis pro m² in Euro: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">preisProQm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="c1">// Verarbeitung</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">umfang</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">laenge</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">breite</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">wandflaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">umfang</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hoehe</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">kosten</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wandflaeche</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">preisProQm</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// Ausgabe</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Raum: {raum}&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Wandfläche: {wandflaeche} m²&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Kosten: {kosten} Euro&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Testen und selbst gegenlesen · 30 min</summary>
+<ol>
+<li>Führe <strong>alle</strong> Testfälle aus Etappe 2 durch und trage das tatsächliche Ergebnis in die Tabelle ein.</li>
+<li>Weicht etwas ab? Entscheide: Liegt der Fehler im <strong>Programm</strong> oder in deiner <strong>Handrechnung</strong>? Korrigiere und teste <strong>erneut</strong>.</li>
+<li>Führe den Fehleingabe-Test durch (Start mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span>, die Meldung erscheint in der Konsole). Notiere, was genau passiert und welches Wort in der Meldung auf die Ursache hinweist.</li>
+<li>Lege Pseudocode und C#-Code nebeneinander und hake ab: Findest du <strong>jede</strong> Pseudocode-Zeile im Code wieder – in derselben Reihenfolge? Heißen die Variablen in beiden Fassungen gleich, und sind die Namen sprechend?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Testprotokoll vollständig ausgefüllt ist und jede Pseudocode-Zeile im Code abgehakt ist.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Das Programm soll bei der Fehleingabe heute noch abstürzen – das ist kein Fehler deiner Lösung, sondern eine Lücke im Ablauf. Wie man sie schließt, lernst du in Kapitel 5.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Die Testfälle 1–4 liefern genau die erwarteten Werte aus Etappe 2 (54/324, 4/4, 0/0, 28/0).</p>
+<p>Bei Testfall 5 bricht das Programm bei der Eingabe <code>abc</code> mit einer <strong><code>FormatException</code></strong> ab: <code>int.Parse</code> kann den Text nicht in eine Zahl umwandeln. Dasselbe passiert bei <code>3,5</code> – das Programm erwartet ganze Zahlen. Das ist ein <strong>Laufzeitfehler</strong>: Der Build war fehlerfrei, das Problem tritt erst während der Ausführung auf.</p>
+<p>Ins Protokoll gehört: „Fehleingabe führt zum Abbruch – im Pseudocode nicht geregelt, offener Punkt."</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis anhand dieser Checkliste:</p>
+<ul>
+<li>Der Pseudocode enthält kein einziges C#-Wort.</li>
+<li>Jede Pseudocode-Zeile hat genau eine passende C#-Zeile.</li>
+<li>Das Programm lässt sich ohne Fehler erstellen und mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> starten.</li>
+<li>Alle Testfälle sind durchgeführt, die Ergebnisse stehen im Protokoll.</li>
+<li>Der offene Punkt „Fehleingabe" ist im Protokoll festgehalten.</li>
+</ul>
+<p>Schreibe zum Schluss <strong>2–3 Sätze</strong>: Was lief gut? Was war schwierig? Welcher Fehler ist dir unterwegs passiert, und wie hast du ihn gefunden?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Reflexion unter dem Testprotokoll steht.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Wenn ein Punkt der Checkliste nicht erfüllt ist: zurück in die passende Etappe, korrigieren und die betroffenen Testfälle <strong>erneut</strong> durchführen. Eine gute Reflexion nennt einen konkreten Fehler („Semikolon vergessen, in der Fehlerliste gefunden") statt allgemeiner Aussagen.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Decke mitstreichen · 20 min</summary>
+<p>Der Malerbetrieb möchte auch die Decke anbieten.</p>
+<ol>
+<li>Ergänze <strong>zuerst den Pseudocode</strong>: Deckenfläche und Gesamtfläche (Wände + Decke).</li>
+<li>Ergänze zwei Testfälle mit handgerechneten Werten.</li>
+<li>Setze die Änderung in C# um: Die Ausgabe zeigt jetzt Wandfläche, Deckenfläche, Gesamtfläche und Kosten für die Gesamtfläche.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm für Wohnzimmer, 5, 4, 3 und 6 eine Gesamtfläche von 74 m² und Kosten von 444 Euro ausgibt.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Geänderte Verarbeitung und Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">umfang</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">laenge</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">breite</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">wandflaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">umfang</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">hoehe</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">deckenflaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">gesamtflaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wandflaeche</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">deckenflaeche</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">kosten</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gesamtflaeche</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">preisProQm</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Raum: {raum}&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Wandfläche: {wandflaeche} m²&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Deckenfläche: {deckenflaeche} m²&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Gesamtfläche: {gesamtflaeche} m²&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Kosten: {kosten} Euro&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Rechnung: Wände 54 m², Decke 5 · 4 = 20 m², gesamt 74 m², Kosten 74 · 6 = 444 Euro.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Ein Angebot wie vom Profi · 20 min</summary>
+<p>Gestalte die Ausgabe als kleines Angebot:</p>
+<ol>
+<li>Frage zu Beginn zusätzlich den <strong>Namen des Kunden</strong> ab.</li>
+<li>Gib das Ergebnis mit einer Überschrift, Trennlinien aus Bindestrichen und einer Anrede aus, z. B. „Angebot für Frau Demir".</li>
+<li>Ergänze eine Zeile mit den Kosten <strong>pro Wand</strong> für den Fall, dass alle vier Wände gleich teuer wären (Kosten geteilt durch 4, in C# mit <code>/</code>). Teste auch mit Werten, bei denen die Kosten 30 Euro betragen – was fällt dir auf, wenn die Kosten nicht durch 4 teilbar sind? Notiere deine Beobachtung.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Angebot sauber formatiert ist und deine Beobachtung zu Schritt 3 im Protokoll steht.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Name des Kunden: &quot;</span><span class="p">);</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">kunde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="c1">// … Eingaben und Berechnungen wie bisher …</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;------------------------------&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Angebot für {kunde}&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;------------------------------&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Raum: {raum}&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Wandfläche: {wandflaeche} m²&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Kosten: {kosten} Euro&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">$&quot;Pro Wand: {kosten / 4} Euro&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;------------------------------&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Beobachtung: Bei Kosten von 30 Euro zeigt das Programm 7 Euro pro Wand statt 7,50 – beim Teilen zweier ganzer Zahlen fallen die Nachkommastellen weg. Warum das so ist, klärt Kapitel 6.</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 2 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Wofür steht EVA?&quot;, &quot;options&quot;: [&quot;Entwurf – Validierung – Abnahme&quot;, &quot;Eingabe – Verarbeitung – Ausgabe&quot;, &quot;Editor – Visual Studio – Assembly&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Fast jedes Programm nimmt Daten entgegen, verarbeitet sie und gibt ein Ergebnis aus.&quot;}, {&quot;q&quot;: &quot;Was liefert `Console.ReadLine()`, wenn der Benutzer `42` eintippt?&quot;, &quot;options&quot;: [&quot;Die ganze Zahl 42&quot;, &quot;Den Text \&quot;42\&quot;&quot;, &quot;Einen Fehler, weil Zahlen nicht erlaubt sind&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`ReadLine` liefert immer Text (`string`). Zum Rechnen brauchst du `int.Parse(…)`.&quot;}, {&quot;q&quot;: &quot;Was gibt diese Zeile aus?&quot;, &quot;code&quot;: &quot;string name = \&quot;Tom\&quot;;\nConsole.WriteLine(\&quot;Hallo {name}!\&quot;);\n&quot;, &quot;options&quot;: [&quot;Hallo Tom!&quot;, &quot;Hallo {name}!&quot;, &quot;Nichts – das ist ein Compilerfehler&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Ohne das `$` vor dem Anführungszeichen ist es ein ganz normaler Text. Richtig wäre `$\&quot;Hallo {name}!\&quot;`.&quot;}, {&quot;q&quot;: &quot;Du hast aus dem Pseudocode einen Testfall „Eingabe abc statt einer Zahl“ abgeleitet, der Pseudocode regelt diesen Fall aber nicht. Was ist die beste Reaktion?&quot;, &quot;options&quot;: [&quot;Den Testfall streichen – er stört nur&quot;, &quot;Die Lücke festhalten und den Ablauf ergänzen, bevor programmiert wird&quot;, &quot;Sofort losprogrammieren, das klärt sich später&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Genau dafür leitet man Testfälle früh ab – Lücken im Ablauf fallen auf dem Papier auf und sind dort am billigsten zu schließen.&quot;}, {&quot;q&quot;: &quot;Welche Tastenkombination erstellt und startet das Programm ohne Debugger?&quot;, &quot;options&quot;: [&quot;Strg + F5&quot;, &quot;Strg + Umschalt + B&quot;, &quot;Alt + F4&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Strg + F5 erstellt und startet ohne Debugger. Strg + Umschalt + B erstellt nur, Alt + F4 schließt das Fenster.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel1/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 1 – Programmiersprachen und C#">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 1 – Programmiersprachen und C#
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel3/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 3 – Grundgerüst und Syntax">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 3 – Grundgerüst und Syntax
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

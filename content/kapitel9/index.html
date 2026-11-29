@@ -1,0 +1,2806 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel8/">
+      
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 9 – Methoden - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-9-methoden" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 9 – Methoden
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#91-warum-methoden-und-wie-sie-aufgebaut-sind" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 Warum Methoden – und wie sie aufgebaut sind
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.1 Warum Methoden – und wie sie aufgebaut sind">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#der-aufbau-einer-methode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Der Aufbau einer Methode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-aufruf-parameter-und-ruckgabewert" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 Aufruf, Parameter und Rückgabewert
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.2 Aufruf, Parameter und Rückgabewert">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-und-argumente" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parameter und Argumente
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#return-und-void" class="md-nav__link">
+    <span class="md-ellipsis">
+      return und void
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-wertubergabe-und-lokale-variablen" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 Wertübergabe und lokale Variablen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.3 Wertübergabe und lokale Variablen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#argumente-werden-kopiert" class="md-nav__link">
+    <span class="md-ellipsis">
+      Argumente werden kopiert
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arrays-als-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Arrays als Parameter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lokale-variablen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lokale Variablen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-signatur-und-uberladung" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Signatur und Überladung
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-ein-programm-mit-methoden-strukturieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 Ein Programm mit Methoden strukturieren
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96-dokumentieren-und-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.6 Dokumentieren und testen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.6 Dokumentieren und testen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dokumentieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dokumentieren
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Testen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-9-methoden">Kapitel 9 – Methoden<a class="headerlink" href="#kapitel-9-methoden" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Programme in überschaubare <strong>Anweisungsfolgen</strong> gliedern und Logik in <strong>Methoden</strong> kapseln</li>
+<li>Methoden mit <strong>Parametern</strong> und <strong>Rückgabewerten</strong> schreiben und aufrufen</li>
+<li>Erklären, was bei der <strong>Übergabe</strong> von Werten passiert und wo Variablen einer Methode gültig sind</li>
+<li>Erklären, was eine <strong>Signatur</strong> ist, und <strong>Überladung</strong> im Überblick einordnen</li>
+<li>Eine kleine Anwendung nach dem Muster <strong>Eingabe → Verarbeitung → Ausgabe</strong> aufbauen, <strong>dokumentieren</strong> und <strong>testen</strong></li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte 9.1 bis 9.6 und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong>.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe.</li>
+<li>Schließe die Woche mit dem <strong>Wochenrückblick-Quiz</strong> ab.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Im Praxis-Teil gestern stand der Block „fragen, prüfen, wiederholen" dreimal fast identisch im Programm.
+Schreib in den Chat: <strong>Was passiert, wenn darin ein Fehler steckt – oder die Fehlermeldung anders lauten soll?</strong></p>
+</div>
+<hr />
+<h2 id="91-warum-methoden-und-wie-sie-aufgebaut-sind">9.1 Warum Methoden – und wie sie aufgebaut sind<a class="headerlink" href="#91-warum-methoden-und-wie-sie-aufgebaut-sind" title="Permanent link">&para;</a></h2>
+<p>Bisher stand dein gesamter Code in <code>Main</code>. Bei zwanzig Zeilen ist das in Ordnung, bei zweihundert findet niemand mehr etwas wieder. Dazu kommt das Problem aus dem Einstieg: Kopierter Code enthält kopierte Fehler – und jede Änderung muss an jeder Kopie einzeln erfolgen.</p>
+<p>Eine <strong>Methode</strong> ist ein benannter Block von Anweisungen. Du schreibst ihn <strong>einmal</strong> und rufst ihn über seinen Namen <strong>beliebig oft</strong> auf.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Vorher: alles in Main</label><label for="__tabbed_1_2">Nachher: mit Methode</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">flaecheBad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bad: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaecheBad</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m²&quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">flaecheKueche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Küche: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaecheKueche</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m²&quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">flaecheFlur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Flur: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaecheFlur</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m²&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ZeigeFlaeche</span><span class="p">(</span><span class="s">&quot;Bad&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">          </span><span class="c1">// Bad: 6 m²</span>
+<span class="w">    </span><span class="n">ZeigeFlaeche</span><span class="p">(</span><span class="s">&quot;Küche&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">        </span><span class="c1">// Küche: 12 m²</span>
+<span class="w">    </span><span class="n">ZeigeFlaeche</span><span class="p">(</span><span class="s">&quot;Flur&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w">         </span><span class="c1">// Flur: 5 m²</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ZeigeFlaeche</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">raum</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">raum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m²&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Soll die Ausgabe künftig „qm" statt „m²" lauten, änderst du in der zweiten Fassung <strong>eine</strong> Zeile. Methoden bringen damit drei Vorteile: <strong>keine Wiederholungen</strong>, ein <code>Main</code>, das sich liest wie ein <strong>Inhaltsverzeichnis</strong>, und Bausteine, die sich <strong>einzeln testen</strong> lassen.</p>
+<p>Du benutzt Methoden schon seit Montag: <code>Console.WriteLine(...)</code>, <code>int.Parse(...)</code> und <code>Main</code> selbst. Neu ist nur, dass du jetzt eigene schreibst.</p>
+<h3 id="der-aufbau-einer-methode">Der Aufbau einer Methode<a class="headerlink" href="#der-aufbau-einer-methode" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">ergebnis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">       </span><span class="c1">// Aufruf</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">ergebnis</span><span class="p">);</span><span class="w">        </span><span class="c1">// 7</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Methodenkopf: Modifizierer, Rückgabetyp, Name, Parameterliste</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Addiere</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">                  </span><span class="c1">// Rumpf</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">summe</span><span class="p">;</span><span class="w">                       </span><span class="c1">// Ergebnis zurückgeben</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Die erste Zeile einer Methode heißt <strong>Methodenkopf</strong>. Er besteht aus vier Teilen:</p>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Im Beispiel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modifizierer</strong></td>
+<td><code>static</code></td>
+<td>Die Methode lässt sich direkt aus <code>Main</code> aufrufen. Die Details folgen im OOP-Modul – bis dahin schreiben wir es immer dazu.</td>
+</tr>
+<tr>
+<td><strong>Rückgabetyp</strong></td>
+<td><code>int</code></td>
+<td>Datentyp des Ergebnisses. Liefert die Methode nichts zurück, steht dort <code>void</code>.</td>
+</tr>
+<tr>
+<td><strong>Name</strong></td>
+<td><code>Addiere</code></td>
+<td>PascalCase, beginnt mit einem Verb – <code>BerechneSumme</code>, <code>ZeigeMenue</code>, <code>IstGueltig</code>.</td>
+</tr>
+<tr>
+<td><strong>Parameterliste</strong></td>
+<td><code>(int a, int b)</code></td>
+<td>Welche Werte die Methode erwartet. Leere Klammern <code>()</code>, wenn sie nichts braucht.</td>
+</tr>
+</tbody>
+</table>
+<p>Methoden stehen <strong>in der Klasse neben <code>Main</code></strong> – nie in <code>Main</code> hinein. Ihre Reihenfolge ist egal, und jede Methode darf selbst weitere Methoden aufrufen.</p>
+<div class="admonition info">
+<p class="admonition-title">DRY – Don't Repeat Yourself</p>
+<p>Wenn du Code <strong>kopierst und leicht anpasst</strong>, fehlt fast immer eine Methode. Was sich zwischen den Kopien unterscheidet, wird zum <strong>Parameter</strong>.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;cloze&quot;, &quot;title&quot;: &quot;Methodenköpfe vervollständigen&quot;, &quot;prompt&quot;: &quot;Ergänze Rückgabetypen, Parametertyp und das fehlende Schlüsselwort.&quot;, &quot;code&quot;: &quot;static [[int]] Verdopple([[int]] zahl)\n{\n    [[return]] zahl * 2;\n}\n\nstatic [[void]] Begruesse(string name)\n{\n    Console.WriteLine(\&quot;Hallo \&quot; + name + \&quot;!\&quot;);\n}\n\nstatic [[bool]] IstVolljaehrig(int alter)\n{\n    return alter &gt;= 18;\n}\n&quot;, &quot;explain&quot;: &quot;`Verdopple` liefert eine ganze Zahl zurück, `Begruesse` gibt nur etwas aus (`void`), und ein Vergleich wie `alter &gt;= 18` ergibt immer einen `bool`.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="92-aufruf-parameter-und-ruckgabewert">9.2 Aufruf, Parameter und Rückgabewert<a class="headerlink" href="#92-aufruf-parameter-und-ruckgabewert" title="Permanent link">&para;</a></h2>
+<p>Eine Methode zu schreiben bewirkt noch nichts – sie läuft erst, wenn sie <strong>aufgerufen</strong> wird. Was passiert bei <code>int ergebnis = Addiere(3, 4);</code> genau?</p>
+<ol>
+<li>Das Programm <strong>springt</strong> aus <code>Main</code> in die Methode <code>Addiere</code>.</li>
+<li>Die Parameter erhalten die übergebenen Werte: <code>a</code> wird 3, <code>b</code> wird 4.</li>
+<li>Der Rumpf läuft von oben nach unten.</li>
+<li><code>return summe;</code> beendet die Methode und schickt den Wert 7 <strong>zurück an die Aufrufstelle</strong>.</li>
+<li>Dort steht jetzt sinngemäß <code>int ergebnis = 7;</code> – <code>Main</code> läuft weiter.</li>
+</ol>
+<h3 id="parameter-und-argumente">Parameter und Argumente<a class="headerlink" href="#parameter-und-argumente" title="Permanent link">&para;</a></h3>
+<p>Die <strong>Parameter</strong> <code>a</code> und <code>b</code> sind die Platzhalter in der Definition. Die <strong>Argumente</strong> <code>3</code> und <code>4</code> sind die konkreten Werte beim Aufruf. Anzahl, Reihenfolge und Typen müssen zusammenpassen – sonst meldet der Compiler einen Fehler:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">          </span><span class="c1">// passt: zwei int-Werte</span>
+<span class="n">Addiere</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span><span class="w">             </span><span class="c1">// Fehler: ein Argument fehlt</span>
+<span class="n">Addiere</span><span class="p">(</span><span class="s">&quot;3&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">        </span><span class="c1">// Fehler: string passt nicht zum Parameter int</span>
+</code></pre></div></td></tr></table></div>
+<p>Als Argument darf alles stehen, was den passenden Typ liefert: ein Literal, eine Variable, eine Rechnung oder sogar ein weiterer Methodenaufruf – <code>Addiere(preis, 2 * menge)</code>.</p>
+<h3 id="return-und-void"><code>return</code> und <code>void</code><a class="headerlink" href="#return-und-void" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Mit Rückgabewert</label><label for="__tabbed_2_2">Ohne Rückgabewert (void)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Verdopple</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Aufruf: Das Ergebnis wird weiterverwendet</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">doppelt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Verdopple</span><span class="p">(</span><span class="mi">21</span><span class="p">);</span><span class="w">            </span><span class="c1">// 42</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Verdopple</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span><span class="w">        </span><span class="c1">// 10 – direkt ausgeben geht auch</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ZeigeTrennlinie</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;--------------------&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Aufruf: steht als eigene Anweisung</span>
+<span class="n">ZeigeTrennlinie</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<ul>
+<li><code>return</code> <strong>beendet</strong> die Methode sofort. Eine Methode mit Rückgabetyp muss auf jedem Weg mit <code>return wert;</code> enden.</li>
+<li>Eine Methode mit Rückgabewert <strong>liefert</strong> nur – sie gibt nichts aus. Wer das Ergebnis nicht speichert oder weiterverwendet, verliert es.</li>
+<li>Eine <code>void</code>-Methode <strong>tut</strong> etwas (zum Beispiel ausgeben), liefert aber nichts. <code>int x = ZeigeTrennlinie();</code> ist deshalb ein Fehler.</li>
+</ul>
+<p>Enthält die Methode eine Verzweigung, braucht <strong>jeder</strong> Weg ein <code>return</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">Bewerte</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">punkte</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">punkte</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;bestanden&quot;</span><span class="p">;</span><span class="w">     </span><span class="c1">// Methode endet hier</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;nicht bestanden&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">// wird nur erreicht, wenn die Bedingung falsch war</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Ein Methodenaufruf Schritt für Schritt&quot;, &quot;intro&quot;: &quot;Beobachte, wie beim Aufruf neue Variablen entstehen – und wieder verschwinden, sobald die Methode endet.&quot;, &quot;code&quot;: &quot;static void Main(string[] args)\n{\n    int x = 4;\n    int ergebnis = Quadrat(x);\n    Console.WriteLine(ergebnis);\n}\n\nstatic int Quadrat(int zahl)\n{\n    int produkt = zahl * zahl;\n    return produkt;\n}\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;note&quot;: &quot;Jedes Programm beginnt in `Main` – egal, in welcher Reihenfolge die Methoden in der Datei stehen.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;x&quot;: &quot;4&quot;}}, {&quot;line&quot;: 4, &quot;note&quot;: &quot;Um `ergebnis` einen Wert zu geben, muss erst die rechte Seite ausgewertet werden: Aufruf von `Quadrat` mit dem Argument `x`. `Main` pausiert an dieser Stelle.&quot;}, {&quot;line&quot;: 8, &quot;set&quot;: {&quot;Quadrat › zahl&quot;: &quot;4&quot;}, &quot;note&quot;: &quot;Sprung in die Methode. Der Parameter `zahl` ist eine neue, lokale Variable und erhält eine **Kopie** des Arguments: 4.&quot;}, {&quot;line&quot;: 10, &quot;set&quot;: {&quot;Quadrat › produkt&quot;: &quot;16&quot;}, &quot;note&quot;: &quot;`produkt` ist ebenfalls lokal – `Main` kennt diese Variable nicht.&quot;}, {&quot;line&quot;: 11, &quot;note&quot;: &quot;`return produkt;` beendet die Methode und gibt den Wert 16 an die Aufrufstelle zurück.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;ergebnis&quot;: &quot;16&quot;}, &quot;del&quot;: [&quot;Quadrat › zahl&quot;, &quot;Quadrat › produkt&quot;], &quot;note&quot;: &quot;Zurück in `Main`. Der Aufruf `Quadrat(x)` steht jetzt für den Wert 16. Die lokalen Variablen der Methode existieren nicht mehr.&quot;}, {&quot;line&quot;: 5, &quot;out&quot;: &quot;16\n&quot;, &quot;note&quot;: &quot;`Main` läuft dort weiter, wo es unterbrochen wurde.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="93-wertubergabe-und-lokale-variablen">9.3 Wertübergabe und lokale Variablen<a class="headerlink" href="#93-wertubergabe-und-lokale-variablen" title="Permanent link">&para;</a></h2>
+<p>Eine Methode soll den Punktestand verdoppeln. Sie rechnet richtig – und trotzdem steht danach der alte Wert da. Dieser Effekt überrascht fast jeden, der mit Methoden anfängt.</p>
+<h3 id="argumente-werden-kopiert">Argumente werden kopiert<a class="headerlink" href="#argumente-werden-kopiert" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">    </span><span class="n">VerdoppleFalsch</span><span class="p">(</span><span class="n">punkte</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">punkte</span><span class="p">);</span><span class="w">          </span><span class="c1">// 10 – unverändert!</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">VerdoppleFalsch</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">zahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">                    </span><span class="c1">// ändert nur die Kopie</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Argumente werden <strong>kopiert</strong>: Der Parameter <code>zahl</code> ist eine eigene Variable, die beim Aufruf den Wert 10 bekommt. Ändert die Methode ihren Parameter, bleibt die Variable des Aufrufers unverändert. Ein Ergebnis kommt nur über <code>return</code> zurück – richtig wäre also <code>punkte = Verdopple(punkte);</code> mit der Methode aus 9.2.</p>
+<h3 id="arrays-als-parameter">Arrays als Parameter<a class="headerlink" href="#arrays-als-parameter" title="Permanent link">&para;</a></h3>
+<p>Bei Referenztypen aus Kapitel 4 wird ebenfalls kopiert – aber nur der <strong>Verweis</strong>. Kopie und Original zeigen auf dasselbe Array, und Änderungen an den Elementen sind auch außerhalb sichtbar:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">werte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">SetzeErstenAufNull</span><span class="p">(</span><span class="n">werte</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">werte</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w">        </span><span class="c1">// 0 – das Array wurde verändert</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SetzeErstenAufNull</span><span class="p">(</span><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">zahlen</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">zahlen</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                      </span><span class="c1">// der kopierte Verweis zeigt auf dasselbe Array</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="lokale-variablen">Lokale Variablen<a class="headerlink" href="#lokale-variablen" title="Permanent link">&para;</a></h3>
+<p>Parameter und Variablen einer Methode sind <strong>lokal</strong>: Sie existieren nur, solange die Methode läuft, und sind außerhalb unbekannt. Das ist die Block-Regel aus Kapitel 7 – der Rumpf einer Methode ist ein Block.</p>
+<table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Antwort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kennt <code>Main</code> die Variable <code>summe</code> aus <code>Addiere</code>?</td>
+<td>Nein – der Compiler meldet, dass der Name nicht vorhanden ist.</td>
+</tr>
+<tr>
+<td>Dürfen zwei Methoden je eine Variable <code>summe</code> haben?</td>
+<td>Ja – es sind zwei völlig verschiedene Variablen.</td>
+</tr>
+<tr>
+<td>Wie kommt ein Wert <strong>hinein</strong> in eine Methode?</td>
+<td>Als Argument über einen Parameter.</td>
+</tr>
+<tr>
+<td>Wie kommt ein Wert <strong>heraus</strong>?</td>
+<td>Über <code>return</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Diese Abschottung ist gewollt: Eine Methode kann nicht versehentlich Variablen einer anderen verändern. Du musst beim Schreiben nur die Methode selbst im Kopf haben, nicht das ganze Programm.</p>
+<details class="info">
+<summary>Exkurs: <code>ref</code> und <code>out</code> – wenn die Methode doch das Original ändern soll</summary>
+<p><code>out</code> kennst du von <code>int.TryParse(text, out zahl)</code>: Die Methode liefert ihr Ergebnis nicht nur per <code>return</code>, sondern schreibt zusätzlich in eine Variable des Aufrufers. Mit <code>ref</code> übergibst du eine Variable so, dass die Methode sie lesen <strong>und</strong> ändern kann:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Verdopple</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">zahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Aufruf: auch hier muss ref stehen</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">punkte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">Verdopple</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">punkte</span><span class="p">);</span><span class="w">          </span><span class="c1">// punkte ist jetzt 20</span>
+</code></pre></div></td></tr></table></div>
+<p>Für eigene Methoden ist <code>return</code> fast immer die klarere Lösung. <code>ref</code> und <code>out</code> begegnen dir vor allem in fertigen Bibliotheksmethoden.</p>
+</details>
+<hr />
+<h2 id="94-signatur-und-uberladung">9.4 Signatur und Überladung<a class="headerlink" href="#94-signatur-und-uberladung" title="Permanent link">&para;</a></h2>
+<p>Du hast <code>Addiere</code> für zwei ganze Zahlen geschrieben. Jetzt brauchst du dasselbe für drei Zahlen und für Kommazahlen. Müssen die Methoden <code>AddiereDrei</code> und <code>AddiereKommazahlen</code> heißen? Nein – sie dürfen alle <code>Addiere</code> heißen.</p>
+<p>Die <strong>Signatur</strong> einer Methode besteht aus ihrem <strong>Namen</strong> und den <strong>Typen ihrer Parameter in ihrer Reihenfolge</strong>. Rückgabetyp und Parameternamen gehören <strong>nicht</strong> dazu.</p>
+<p>Mehrere Methoden dürfen <strong>denselben Namen</strong> tragen, solange sich ihre Signaturen unterscheiden. Das heißt <strong>Überladung</strong> (<em>Overloading</em>); der Compiler wählt anhand der Argumente die passende Variante.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Addiere</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">                </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Addiere</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w">         </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// andere Anzahl</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">Addiere</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">       </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// andere Typen</span>
+
+<span class="c1">// Aufrufe:</span>
+<span class="n">Addiere</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">         </span><span class="c1">// erste Variante</span>
+<span class="n">Addiere</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">      </span><span class="c1">// zweite Variante</span>
+<span class="n">Addiere</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">     </span><span class="c1">// dritte Variante</span>
+</code></pre></div></td></tr></table></div>
+<p>Du nutzt Überladung längst: <code>Console.WriteLine</code> gibt es für <code>string</code>, <code>int</code>, <code>double</code>, <code>bool</code> und viele weitere Typen. Deshalb musstest du nie eine Zahl von Hand in Text umwandeln, bevor du sie ausgegeben hast.</p>
+<p>Was neben <code>static int Addiere(int a, int b)</code> erlaubt ist:</p>
+<table>
+<thead>
+<tr>
+<th>Zweite Methode</th>
+<th>Erlaubt?</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static int Addiere(int a, int b, int c)</code></td>
+<td>ja</td>
+<td>andere <strong>Anzahl</strong> von Parametern</td>
+</tr>
+<tr>
+<td><code>static double Addiere(double a, double b)</code></td>
+<td>ja</td>
+<td>andere <strong>Typen</strong></td>
+</tr>
+<tr>
+<td><code>static double Addiere(int a, int b)</code></td>
+<td><strong>nein</strong></td>
+<td>nur der Rückgabetyp unterscheidet sich</td>
+</tr>
+<tr>
+<td><code>static int Addiere(int x, int y)</code></td>
+<td><strong>nein</strong></td>
+<td>nur die Parameternamen unterscheiden sich</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Nur der Rückgabetyp reicht nicht</p>
+<p>Zwei Methoden, die sich <strong>nur im Rückgabetyp</strong> oder <strong>nur in den Parameternamen</strong> unterscheiden, haben dieselbe Signatur – der Compiler meldet einen Fehler. Er könnte beim Aufruf <code>Addiere(1, 2)</code> nicht entscheiden, welche gemeint ist.</p>
+</div>
+<p>Überlade nur Methoden, die <strong>dasselbe tun</strong> – nur mit anderen Eingaben. Tun zwei Methoden Verschiedenes, verdienen sie verschiedene Namen.</p>
+<details class="info">
+<summary>Exkurs: Optionale Parameter</summary>
+<p>Manchmal unterscheiden sich zwei Überladungen nur darin, dass eine einen Wert vorgibt. Dafür gibt es eine Abkürzung – ein Parameter mit <strong>Standardwert</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Begruesse</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">gruss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Hallo&quot;</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">gruss</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;, &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;!&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">Begruesse</span><span class="p">(</span><span class="s">&quot;Mia&quot;</span><span class="p">);</span><span class="w">                   </span><span class="c1">// Hallo, Mia!</span>
+<span class="n">Begruesse</span><span class="p">(</span><span class="s">&quot;Mia&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Guten Morgen&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// Guten Morgen, Mia!</span>
+</code></pre></div></td></tr></table></div>
+<p>Optionale Parameter stehen immer <strong>am Ende</strong> der Parameterliste.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;sort&quot;, &quot;title&quot;: &quot;Gültige Überladung oder Compilerfehler?&quot;, &quot;prompt&quot;: &quot;In der Klasse steht bereits `static int Addiere(int a, int b)`. Darf die folgende Methode zusätzlich in dieselbe Klasse?&quot;, &quot;categories&quot;: [&quot;Gültige Überladung&quot;, &quot;Compilerfehler&quot;], &quot;items&quot;: [{&quot;text&quot;: &quot;`static int Addiere(int a, int b, int c)`&quot;, &quot;cat&quot;: &quot;Gültige Überladung&quot;, &quot;explain&quot;: &quot;Andere Anzahl von Parametern – andere Signatur.&quot;}, {&quot;text&quot;: &quot;`static double Addiere(double a, double b)`&quot;, &quot;cat&quot;: &quot;Gültige Überladung&quot;, &quot;explain&quot;: &quot;Andere Parametertypen – andere Signatur. Dass sich auch der Rückgabetyp unterscheidet, ist erlaubt, aber nicht entscheidend.&quot;}, {&quot;text&quot;: &quot;`static double Addiere(int a, int b)`&quot;, &quot;cat&quot;: &quot;Compilerfehler&quot;, &quot;explain&quot;: &quot;Nur der Rückgabetyp ist anders. Er gehört nicht zur Signatur – die Methode gilt als bereits vorhanden.&quot;}, {&quot;text&quot;: &quot;`static int Addiere(int x, int y)`&quot;, &quot;cat&quot;: &quot;Compilerfehler&quot;, &quot;explain&quot;: &quot;Nur die Parameternamen sind anders. Namen gehören nicht zur Signatur.&quot;}, {&quot;text&quot;: &quot;`static string Addiere(string a, string b)`&quot;, &quot;cat&quot;: &quot;Gültige Überladung&quot;, &quot;explain&quot;: &quot;Zwei `string`-Parameter statt zwei `int` – eine andere Signatur.&quot;}, {&quot;text&quot;: &quot;`static double Addiere(int a, double b)`&quot;, &quot;cat&quot;: &quot;Gültige Überladung&quot;, &quot;explain&quot;: &quot;Der zweite Parametertyp unterscheidet sich – das genügt.&quot;}], &quot;explain&quot;: &quot;Entscheidend sind allein Name, Anzahl, Typen und Reihenfolge der Parameter.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="95-ein-programm-mit-methoden-strukturieren">9.5 Ein Programm mit Methoden strukturieren<a class="headerlink" href="#95-ein-programm-mit-methoden-strukturieren" title="Permanent link">&para;</a></h2>
+<p>Wie zerlegt man ein Programm sinnvoll in Methoden? Die beste Vorlage kennst du seit Kapitel 2: das <strong>EVA-Prinzip</strong>. Ein gut gegliedertes Programm zeigt es direkt im Code: <code>Main</code> enthält nur die Abfolge der Schritte, die Details stecken in <strong>Eingabe-</strong>, <strong>Verarbeitungs-</strong> und <strong>Ausgabe-Methoden</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Aufgabe</th>
+<th>Typische Namen</th>
+<th>Nutzt <code>Console</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Eingabe</strong></td>
+<td>fragt, prüft, liefert einen gültigen Wert</td>
+<td><code>LiesGanzzahl</code>, <code>LiesPreis</code></td>
+<td>ja</td>
+</tr>
+<tr>
+<td><strong>Verarbeitung</strong></td>
+<td>rechnet oder entscheidet, liefert ein Ergebnis</td>
+<td><code>BerechneFlaeche</code>, <code>IstVolljaehrig</code></td>
+<td><strong>nein</strong></td>
+</tr>
+<tr>
+<td><strong>Ausgabe</strong></td>
+<td>zeigt Ergebnisse an</td>
+<td><code>ZeigeErgebnis</code>, <code>ZeigeMenue</code></td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<p>Verarbeitungs-Methoden kommen ohne <code>Console</code> aus – so kannst du sie mit festen Werten testen (Abschnitt 9.6) und später in einem Programm mit Fenstern statt Konsole wiederverwenden.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahl</span><span class="p">(</span><span class="s">&quot;Länge in m: &quot;</span><span class="p">);</span><span class="w">          </span><span class="c1">// Eingabe</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahl</span><span class="p">(</span><span class="s">&quot;Breite in m: &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BerechneFlaeche</span><span class="p">(</span><span class="n">laenge</span><span class="p">,</span><span class="w"> </span><span class="n">breite</span><span class="p">);</span><span class="w">      </span><span class="c1">// Verarbeitung</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fläche: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; m²&quot;</span><span class="p">);</span><span class="w">    </span><span class="c1">// Ausgabe</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">BerechneFlaeche</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Fragt so lange, bis eine gültige ganze Zahl eingegeben wurde</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahl</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">gueltig</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">frage</span><span class="p">);</span>
+<span class="w">        </span><span class="n">gueltig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">zahl</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl eingeben.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>LiesGanzzahl</code> ist das Muster aus Kapitel 8 – ab jetzt schreibst du es <strong>einmal</strong> und verwendest es in jedem Programm. Der Parameter <code>frage</code> macht die Methode flexibel: Derselbe Code fragt einmal nach der Länge und einmal nach der Breite.</p>
+<p>Beim Entwickeln gehst du am besten <strong>von oben nach unten</strong> vor: Schreibe zuerst <code>Main</code> so, als gäbe es die Methoden schon. Lege dann jede Methode mit einem vorläufigen Rumpf an (zum Beispiel <code>return 0;</code>), damit das Programm baut, und fülle die Rümpfe einen nach dem anderen.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<ol>
+<li>Ausgangspunkt: Brutto-Berechnung für drei Artikel – dreimal kopierter Code in <code>Main</code>.</li>
+<li>Methode <code>BerechneBrutto(double netto)</code> herausziehen und dreimal aufrufen.</li>
+<li>Zweiten Parameter <code>steuersatz</code> ergänzen – was meldet der Compiler an den Aufrufstellen?</li>
+<li>Mit <span class="keys"><kbd class="key-f11">F11</kbd></span> im Debugger in die Methode hineinspringen und die lokalen Variablen beobachten.</li>
+</ol>
+</div>
+<hr />
+<h2 id="96-dokumentieren-und-testen">9.6 Dokumentieren und testen<a class="headerlink" href="#96-dokumentieren-und-testen" title="Permanent link">&para;</a></h2>
+<p>Ein Programm ist nicht fertig, wenn es läuft – sondern wenn jemand anderes es <strong>verstehen</strong> kann und du <strong>belegen</strong> kannst, dass es richtig rechnet. Genau das wird auch in der Abschlussprüfung von dir erwartet.</p>
+<h3 id="dokumentieren">Dokumentieren<a class="headerlink" href="#dokumentieren" title="Permanent link">&para;</a></h3>
+<p>Gute Namen sind die halbe Dokumentation: <code>BerechneFlaeche(laenge, breite)</code> braucht kaum eine Erklärung. Dazu kommen zwei Arten von Kommentaren:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Programm:  Flächenrechner</span>
+<span class="c1">// Zweck:     Berechnet die Fläche eines rechteckigen Raums in m²</span>
+<span class="c1">// Autor:     Mia Beispiel, 04.12.2026</span>
+
+<span class="c1">// Liefert die Fläche eines Rechtecks. Erwartet Länge und Breite in ganzen Metern.</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">BerechneFlaeche</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Ein <strong>Kopfkommentar</strong> am Anfang der Datei: Was tut das Programm, von wem und von wann ist es?</li>
+<li><strong>Ein Satz über jeder Methode</strong>: Was liefert oder tut sie, was erwartet sie? Nicht <em>wie</em> – das steht im Code.</li>
+</ul>
+<h3 id="testen">Testen<a class="headerlink" href="#testen" title="Permanent link">&para;</a></h3>
+<p>Weil Verarbeitungs-Methoden nur Werte entgegennehmen und zurückgeben, kannst du sie ohne Tipparbeit prüfen: Du rufst sie mit <strong>festen Werten</strong> auf, deren Ergebnis du von Hand ausgerechnet hast.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">BerechneFlaeche</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">));</span><span class="w">   </span><span class="c1">// erwartet: 12 – Normalfall</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">BerechneFlaeche</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w">   </span><span class="c1">// erwartet: 1  – kleinster sinnvoller Wert</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">BerechneFlaeche</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span><span class="w">   </span><span class="c1">// erwartet: 0  – Grenzfall</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Testfälle leitest du wie in Kapitel 7 ab: <strong>Normalfall</strong>, <strong>Grenzwerte</strong>, <strong>Fehleingaben</strong>. Eingabe-Methoden wie <code>LiesGanzzahl</code> testest du von Hand – mit <code>abc</code>, einer leeren Eingabe und einer gültigen Zahl. Alles zusammen trägst du in ein <strong>Testprotokoll</strong> ein: Eingabe, erwartetes Ergebnis, tatsächliches Ergebnis, in Ordnung ja/nein.</p>
+<p>Die häufigsten Compilerfehler rund um Methoden sind schnell behoben, wenn man sie einmal gesehen hat: ein fehlendes oder leeres <code>return</code> in einer Methode mit Rückgabetyp, ein Ergebnis im falschen Typ gespeichert, zu viele oder zu wenige Argumente.</p>
+<details class="info">
+<summary>Exkurs: Kurzschreibweise mit <code>=&gt;</code></summary>
+<p>Besteht eine Methode aus einer einzigen Rückgabe, lässt sie sich in einer Zeile schreiben:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">BerechneFlaeche</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Das ist dieselbe Methode wie oben – ohne geschweifte Klammern und ohne <code>return</code>. Du wirst diese Form in fremdem Code oft sehen; für den Anfang ist die ausführliche Schreibweise besser lesbar.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Drei Fehler rund um Methoden&quot;, &quot;prompt&quot;: &quot;Der Compiler meldet drei Fehler. In welchen Zeilen stecken sie?&quot;, &quot;code&quot;: &quot;static void Main(string[] args)\n{\n    int flaeche = BerechneFlaeche(4);\n    string text = BerechneFlaeche(4, 5);\n    Console.WriteLine(flaeche);\n}\n\nstatic int BerechneFlaeche(int laenge, int breite)\n{\n    int flaeche = laenge * breite;\n    return;\n}\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 3, &quot;explain&quot;: &quot;Falsche Anzahl von Argumenten: Die Methode erwartet zwei Werte (`laenge` und `breite`), übergeben wird nur einer.&quot;}, {&quot;line&quot;: 4, &quot;explain&quot;: &quot;Falscher Typ: Die Methode liefert einen `int`, der sich nicht ohne Weiteres in einer `string`-Variable speichern lässt.&quot;}, {&quot;line&quot;: 11, &quot;explain&quot;: &quot;Der Rückgabetyp ist `int`, also muss `return` einen Wert liefern – richtig wäre `return flaeche;`.&quot;}], &quot;explain&quot;: &quot;Alle drei Fehler findet der Compiler schon beim Build – ein Vorteil der statischen Typisierung aus Kapitel 1.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Erste eigene Methoden</summary>
+<p>Schreibe ein Konsolenprogramm mit drei Methoden und rufe jede in <code>Main</code> mindestens einmal auf:</p>
+<ol>
+<li><code>Begruesse(string name)</code> – gibt <code>Hallo &lt;name&gt;!</code> aus (kein Rückgabewert).</li>
+<li><code>BerechneRechteckFlaeche(int laenge, int breite)</code> – gibt die Fläche <strong>zurück</strong>.</li>
+<li><code>IstGerade(int zahl)</code> – gibt <code>true</code> zurück, wenn die Zahl gerade ist, sonst <code>false</code>.</li>
+</ol>
+<p>Notiere für jede Methode: Welcher Rückgabetyp? Welche Parameter?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Gibt die Methode nur etwas aus → <code>void</code>. Liefert sie ein Ergebnis → Typ des Ergebnisses und <code>return</code>. Gerade Zahlen erkennst du mit dem Modulo-Operator aus Kapitel 6.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">ErsteMethoden</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Begruesse</span><span class="p">(</span><span class="s">&quot;Ada&quot;</span><span class="p">);</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BerechneRechteckFlaeche</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fläche: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">flaeche</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ist 7 gerade? &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IstGerade</span><span class="p">(</span><span class="mi">7</span><span class="p">));</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ist 8 gerade? &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">IstGerade</span><span class="p">(</span><span class="mi">8</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Begruesse</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;!&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">BerechneRechteckFlaeche</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">laenge</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">breite</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">laenge</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">breite</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IstGerade</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>Hallo Ada!
+Fläche: 20
+Ist 7 gerade? False
+Ist 8 gerade? True
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Rückgabetyp</th>
+<th>Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Begruesse</code></td>
+<td><code>void</code></td>
+<td><code>string name</code></td>
+</tr>
+<tr>
+<td><code>BerechneRechteckFlaeche</code></td>
+<td><code>int</code></td>
+<td><code>int laenge, int breite</code></td>
+</tr>
+<tr>
+<td><code>IstGerade</code></td>
+<td><code>bool</code></td>
+<td><code>int zahl</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Maximum – mit Überladung</summary>
+<ol>
+<li>Schreibe eine Methode <code>Maximum(int a, int b)</code>, die die <strong>größere</strong> der beiden Zahlen zurückgibt.</li>
+<li>Schreibe eine <strong>Überladung</strong> <code>Maximum(int a, int b, int c)</code> für drei Zahlen. Nutze dabei die erste Methode, statt die Logik neu zu schreiben.</li>
+<li>Schreibe eine weitere Überladung für zwei <code>double</code>-Werte.</li>
+<li>Rufe alle drei Varianten in <code>Main</code> auf und gib die Ergebnisse aus.</li>
+</ol>
+<p><strong>Frage:</strong> Woran erkennt der Compiler bei <code>Maximum(3, 9)</code>, welche Variante gemeint ist?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Das Maximum von drei Zahlen ist das Maximum aus „dem Maximum der ersten beiden" und der dritten Zahl – eine Methode darf eine andere aufrufen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Maximum</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">));</span><span class="w">          </span><span class="c1">// 9</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Maximum</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">));</span><span class="w">      </span><span class="c1">// 12</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Maximum</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="mf">1.5</span><span class="p">));</span><span class="w">      </span><span class="c1">// 2,5 (auf deutschem Windows mit Komma)</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Maximum</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Maximum</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nf">Maximum</span><span class="p">(</span><span class="n">Maximum</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">Maximum</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Antwort:</strong> Der Compiler vergleicht <strong>Anzahl und Typen der Argumente</strong> mit den Signaturen. Zwei <code>int</code>-Argumente passen exakt auf <code>Maximum(int, int)</code>; drei Argumente passen nur auf die zweite Variante; zwei Kommazahlen nur auf die <code>double</code>-Variante.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Aufräumen mit Methoden</summary>
+<p>Dieses Programm funktioniert, ist aber schwer zu lesen und enthält viel doppelten Code:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">stunden</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ok1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Arbeitsstunden (1-60): &quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ok1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">stunden</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ok1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ungültige Eingabe.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ok1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">lohn</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ok2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Stundenlohn in Euro (13-100): &quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ok2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">lohn</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">lohn</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">lohn</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ok2</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ungültige Eingabe.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">ok2</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lohn</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stunden</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">stunden</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lohn</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Wochenlohn: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Aufgabe:</strong> Strukturiere das Programm nach dem EVA-Prinzip um.</p>
+<ol>
+<li>Schreibe eine Methode <code>LiesGanzzahlImBereich(string frage, int min, int max)</code>, die beide Eingabeblöcke ersetzt.</li>
+<li>Lagere die Berechnung in <code>BerechneWochenlohn(int stunden, int lohn)</code> aus.</li>
+<li>Lagere die Ausgabe in eine <code>void</code>-Methode aus.</li>
+<li><code>Main</code> soll danach höchstens <strong>fünf Anweisungen</strong> enthalten.</li>
+<li>Überprüfe mit drei Testfällen, dass sich das Verhalten <strong>nicht geändert</strong> hat (darunter der Grenzwert 40 und 41 Stunden).</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Vergleiche die beiden Eingabeblöcke Zeile für Zeile: Alles, was sich unterscheidet (Frage, Untergrenze, Obergrenze), wird zum Parameter. Die Regel im Programm: Jede Stunde über 40 bringt 25 % Zuschlag.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Arbeitsstunden (1-60): &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">lohn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Stundenlohn in Euro (13-100): &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BerechneWochenlohn</span><span class="p">(</span><span class="n">stunden</span><span class="p">,</span><span class="w"> </span><span class="n">lohn</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ZeigeWochenlohn</span><span class="p">(</span><span class="n">gesamt</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">gueltig</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">frage</span><span class="p">);</span>
+<span class="w">        </span><span class="n">gueltig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">max</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ungültige Eingabe.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Berechnet den Wochenlohn; Stunden über 40 erhalten 25 % Zuschlag</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">BerechneWochenlohn</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">stunden</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">lohn</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lohn</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stunden</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">stunden</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">lohn</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">gesamt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ZeigeWochenlohn</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">gesamt</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Wochenlohn: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Stunden</th>
+<th>Lohn</th>
+<th>Erwartet</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>20</td>
+<td>400 Euro</td>
+<td>Normalfall ohne Zuschlag</td>
+</tr>
+<tr>
+<td>40</td>
+<td>20</td>
+<td>800 Euro</td>
+<td>Grenzwert: noch kein Zuschlag</td>
+</tr>
+<tr>
+<td>41</td>
+<td>20</td>
+<td>825 Euro</td>
+<td>820 + 1 Überstunde × 20 / 4 = 5 Euro Zuschlag</td>
+</tr>
+</tbody>
+</table>
+<p><code>BerechneWochenlohn</code> kommt ohne <code>Console</code> aus – du kannst sie direkt mit festen Werten prüfen, z. B. <code>Console.WriteLine(BerechneWochenlohn(41, 20));</code>.</p>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Der Notenrechner – eine Anwendung von der Idee bis zum Test</strong> · ca. 3 Stunden</p>
+<p>Eine Dozentin möchte nach jeder Klausur schnell sehen, wie eine Lerngruppe abgeschnitten hat. Du entwickelst dafür eine kleine, vollständige Konsolenanwendung nach dem Muster <strong>Eingabe → Verarbeitung → Ausgabe</strong> – und zwar so, wie man es im Beruf tut: erst planen, dann Testfälle festlegen, dann Methode für Methode umsetzen, dokumentieren und testen. Du arbeitest <strong>allein und in deinem Tempo</strong>; Fragen stellst du im Chat. Am Ende liegen <strong>Pseudocode</strong>, ein <strong>dokumentiertes Programm</strong> und ein <strong>ausgefülltes Testprotokoll</strong> vor.</p>
+<table>
+<thead>
+<tr>
+<th>Anforderung</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eingabe</td>
+<td>Anzahl der Noten (1 bis 20), danach jede Note einzeln (ganze Zahl von 1 bis 6)</td>
+</tr>
+<tr>
+<td>Verarbeitung</td>
+<td>Durchschnitt, beste Note, schlechteste Note; <strong>bestanden</strong> ist, wer einen Durchschnitt bis einschließlich 4,0 hat</td>
+</tr>
+<tr>
+<td>Ausgabe</td>
+<td>Durchschnitt (auf höchstens zwei Nachkommastellen gerundet), beste und schlechteste Note, <code>bestanden</code> oder <code>nicht bestanden</code></td>
+</tr>
+<tr>
+<td>Robustheit</td>
+<td>Keine Eingabe bringt das Programm zum Absturz; bei ungültiger Eingabe wird erneut gefragt</td>
+</tr>
+<tr>
+<td>Wiederholung</td>
+<td>Nach der Auswertung fragt das Programm <code>Noch einmal? (j/n)</code></td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Planen – EVA-Übersicht, Pseudocode und Testfälle · 40 min</summary>
+<p>Noch kein Visual Studio – erst der Plan.</p>
+<ol>
+<li>Erstelle eine <strong>EVA-Übersicht</strong> als Tabelle: Was wird eingegeben, was verarbeitet, was ausgegeben? Notiere darunter, welche Eingaben <strong>ungültig</strong> sind.</li>
+<li>Schreibe den Ablauf als <strong>Pseudocode</strong>. Überlege dabei: Wie findest du die beste und die schlechteste Note, ohne alle Noten zu speichern?</li>
+<li>Lege eine <strong>Testfalltabelle</strong> mit den Spalten <strong>Nr. · Art · Eingabe · Erwartetes Ergebnis · Tatsächlich · OK?</strong> an und trage mindestens <strong>6 Testfälle</strong> ein: Normalfall, Grenzwerte (eine einzige Note; Durchschnitt genau 4,0 und knapp darüber), Rundung und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Pseudocode alle fünf Anforderungen enthält und jeder Testfall ein von Hand berechnetes erwartetes Ergebnis hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Beste und schlechteste Note: Starte <code>beste</code> beim <strong>schlechtesten</strong> möglichen Wert (6) und <code>schlechteste</code> beim <strong>besten</strong> (1). Jede eingelesene Note wird damit verglichen und ersetzt den gemerkten Wert, wenn sie besser bzw. schlechter ist.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>EVA-Übersicht</strong></p>
+<table>
+<thead>
+<tr>
+<th>Eingabe</th>
+<th>Verarbeitung</th>
+<th>Ausgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anzahl der Noten (1–20)</td>
+<td>Summe bilden</td>
+<td>Durchschnitt</td>
+</tr>
+<tr>
+<td>Je eine Note (1–6)</td>
+<td>Beste und schlechteste Note ermitteln</td>
+<td>Beste und schlechteste Note</td>
+</tr>
+<tr>
+<td>Wiederholen? (j/n)</td>
+<td>Durchschnitt berechnen, bestanden prüfen</td>
+<td><code>bestanden</code> / <code>nicht bestanden</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ungültig: Text statt Zahl, Anzahl außerhalb 1–20, Note außerhalb 1–6.</p>
+<p><strong>Pseudocode</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>WIEDERHOLE
+    anzahl ← LiesGanzzahlImBereich(&quot;Wie viele Noten?&quot;, 1, 20)
+    summe ← 0, beste ← 6, schlechteste ← 1
+    FÜR i VON 1 BIS anzahl
+        note ← LiesGanzzahlImBereich(&quot;Note i&quot;, 1, 6)
+        summe ← summe + note
+        WENN note &lt; beste DANN beste ← note
+        WENN note &gt; schlechteste DANN schlechteste ← note
+    ENDE FÜR
+    durchschnitt ← summe / anzahl
+    AUSGABE durchschnitt, beste, schlechteste
+    WENN durchschnitt &lt;= 4,0 DANN AUSGABE &quot;bestanden&quot; SONST AUSGABE &quot;nicht bestanden&quot;
+    antwort ← EINGABE &quot;Noch einmal? (j/n)&quot;
+SOLANGE antwort = &quot;j&quot;
+</code></pre></div></td></tr></table></div>
+<p><strong>Testfälle</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Art</th>
+<th>Eingabe</th>
+<th>Erwartetes Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Normalfall</td>
+<td>3 Noten: 2, 3, 1 – dann <code>n</code></td>
+<td>Durchschnitt 2, beste 1, schlechteste 3, bestanden</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grenzwert Anzahl</td>
+<td>1 Note: 4</td>
+<td>Durchschnitt 4, beste 4, schlechteste 4, bestanden</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Grenzwert Bestehen</td>
+<td>2 Noten: 4, 5</td>
+<td>Durchschnitt 4,5, nicht bestanden</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rundung</td>
+<td>3 Noten: 1, 2, 2</td>
+<td>Durchschnitt 1,67</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fehleingabe Anzahl</td>
+<td><code>0</code>, <code>21</code>, <code>abc</code>, dann <code>1</code> und Note 2</td>
+<td>Dreimal Hinweis, danach normale Auswertung</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Fehleingabe Note</td>
+<td>Anzahl 1; Noten <code>7</code>, <code>0</code>, <code>x</code>, dann <code>6</code></td>
+<td>Dreimal Hinweis, Durchschnitt 6, nicht bestanden</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Wiederholung</td>
+<td>nach der Auswertung <code>j</code></td>
+<td>Programm fragt erneut nach der Anzahl</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Main als Inhaltsverzeichnis und leere Methoden · 30 min</summary>
+<p>Jetzt in Visual Studio: neues Konsolenprojekt <code>Notenrechner</code>. Du schreibst zuerst das <strong>Gerüst</strong> – so, wie du <code>Main</code> später gern lesen würdest.</p>
+<ol>
+<li>Lege aus deinem Pseudocode die <strong>Methoden</strong> fest: Name, Parameter, Rückgabetyp. Du brauchst mindestens eine Eingabe-Methode, zwei Verarbeitungs-Methoden und eine Ausgabe-Methode.</li>
+<li>Schreibe <code>Main</code> mit den <strong>Aufrufen</strong> dieser Methoden und den Kommentaren <code>// Eingabe</code>, <code>// Verarbeitung</code>, <code>// Ausgabe</code>. Das Einlesen der einzelnen Noten lässt du noch weg.</li>
+<li>Lege jede Methode als <strong>Platzhalter</strong> an: Der Rumpf gibt nur einen festen Wert zurück bzw. einen Hinweistext aus.</li>
+<li>Erstelle und starte das Programm.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm ohne Fehler startet und die Platzhalter-Texte ausgibt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Eine Methode mit Rückgabetyp <strong>muss</strong> etwas zurückgeben, sonst meldet der Compiler einen Fehler. Für den Platzhalter genügt <code>return 0;</code>, <code>return false;</code> oder <code>return min;</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Aufgabe</th>
+<th>Art</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int LiesGanzzahlImBereich(string frage, int min, int max)</code></td>
+<td>fragt, bis eine gültige Zahl kommt</td>
+<td>Eingabe</td>
+</tr>
+<tr>
+<td><code>double BerechneDurchschnitt(int summe, int anzahl)</code></td>
+<td>berechnet den Durchschnitt</td>
+<td>Verarbeitung</td>
+</tr>
+<tr>
+<td><code>bool IstBestanden(double durchschnitt)</code></td>
+<td>prüft die Bestehensgrenze</td>
+<td>Verarbeitung</td>
+</tr>
+<tr>
+<td><code>void ZeigeAuswertung(double durchschnitt, int beste, int schlechteste)</code></td>
+<td>gibt das Ergebnis aus</td>
+<td>Ausgabe</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Notenrechner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Eingabe</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Wie viele Noten (1-20)? &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">beste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">schlechteste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="c1">// Das Einlesen der einzelnen Noten folgt in Etappe 3</span>
+
+<span class="w">            </span><span class="c1">// Verarbeitung</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BerechneDurchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span><span class="w"> </span><span class="n">anzahl</span><span class="p">);</span>
+
+<span class="w">            </span><span class="c1">// Ausgabe</span>
+<span class="w">            </span><span class="n">ZeigeAuswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="n">beste</span><span class="p">,</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;(Eingabe fehlt noch: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">frage</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;)&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">min</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">BerechneDurchschnitt</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IstBestanden</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ZeigeAuswertung</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">beste</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;(Auswertung fehlt noch)&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe: <code>(Eingabe fehlt noch: Wie viele Noten (1-20)? )</code> und <code>(Auswertung fehlt noch)</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Die Eingabe – abgesichert einlesen · 30 min</summary>
+<p>Der erste Platzhalter wird echt.</p>
+<ol>
+<li>Implementiere <code>LiesGanzzahlImBereich</code> mit dem Muster aus Abschnitt 9.5: <code>do-while</code> mit <code>int.TryParse</code> – erweitert um die Prüfung auf <code>min</code> und <code>max</code>. Der Hinweistext nennt die erlaubten Grenzen.</li>
+<li>Ergänze in <code>Main</code> die <code>for</code>-Schleife, die jede Note einliest, zur Summe addiert und beste sowie schlechteste Note fortschreibt.</li>
+<li>Gib <strong>vorübergehend</strong> eine Kontrollzeile aus: Summe, beste und schlechteste Note.</li>
+<li>Teste mit den Noten 2, 3, 1 und mit den Fehleingaben aus deinen Testfällen 5 und 6.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> für die Noten 2, 3, 1 die Kontrollzeile Summe 6, beste 1 und schlechteste 3 zeigt und Fehleingaben abgelehnt werden.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Dieselbe Methode liest <strong>beides</strong>: die Anzahl (Grenzen 1 und 20) und jede Note (Grenzen 1 und 6). Genau dafür sind Parameter da.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Neue Methode:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">gueltig</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">frage</span><span class="p">);</span>
+<span class="w">        </span><span class="n">gueltig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">max</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl von &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; bis &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; eingeben.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Ergänzung in <code>Main</code> (anstelle des Kommentars aus Etappe 2):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Note &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; (1-6): &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="w">    </span><span class="n">summe</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">note</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">note</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">beste</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">beste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">note</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">schlechteste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Kontrollzeile – wird in Etappe 4 wieder entfernt</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;, beste: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">beste</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;, schlechteste: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausgabe für 2, 3, 1: <code>Summe: 6, beste: 1, schlechteste: 3</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Verarbeitung und Ausgabe · 35 min</summary>
+<p>Die übrigen Platzhalter werden gefüllt.</p>
+<ol>
+<li><code>BerechneDurchschnitt</code> gibt den Durchschnitt als <strong>Kommazahl</strong> zurück. Achtung: <code>summe / anzahl</code> wäre eine Ganzzahl-Division – die Abhilfe kennst du aus Abschnitt 6.1.</li>
+<li><code>IstBestanden</code> gibt <code>true</code> zurück, wenn der Durchschnitt höchstens 4,0 beträgt.</li>
+<li><code>ZeigeAuswertung</code> gibt Durchschnitt, beste und schlechteste Note sowie das Ergebnis aus. Sie ruft dafür <code>IstBestanden</code> auf. Zum Runden nutzt du eine fertige Methode aus .NET: <code>Math.Round(durchschnitt, 2)</code> gibt den Wert auf zwei Nachkommastellen gerundet zurück (aus 1,6666… wird 1,67) – du kannst den Aufruf direkt in die Ausgabe einbauen.</li>
+<li>Entferne die Kontrollzeile aus Etappe 3.</li>
+<li>Lege um den Inhalt von <code>Main</code> eine <code>do-while</code>-Schleife: Nach der Auswertung fragt das Programm <code>Noch einmal? (j/n):</code>, liest die Antwort als Text ein und läuft bei <code>j</code> erneut.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Noten 4 und 5 den Durchschnitt <code>4,5</code> und <code>nicht bestanden</code> liefern und <code>j</code> einen neuen Durchgang startet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Mit <code>(double)summe / anzahl</code> wird zuerst die Summe in eine Kommazahl umgewandelt – dann rechnet C# mit Nachkommastellen. Die Variable <code>antwort</code> muss <strong>vor</strong> dem <code>do</code> deklariert werden, damit die Schleifenbedingung sie kennt.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Notenrechner</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">string?</span><span class="w"> </span><span class="n">antwort</span><span class="p">;</span>
+<span class="w">            </span><span class="k">do</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// Eingabe</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Wie viele Noten (1-20)? &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">beste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w">              </span><span class="c1">// startet beim schlechtesten möglichen Wert</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">schlechteste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="c1">// startet beim besten möglichen Wert</span>
+
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="kt">int</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Note &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; (1-6): &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">summe</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">note</span><span class="p">;</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">note</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">beste</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">beste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">note</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">schlechteste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="c1">// Verarbeitung</span>
+<span class="w">                </span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BerechneDurchschnitt</span><span class="p">(</span><span class="n">summe</span><span class="p">,</span><span class="w"> </span><span class="n">anzahl</span><span class="p">);</span>
+
+<span class="w">                </span><span class="c1">// Ausgabe</span>
+<span class="w">                </span><span class="n">ZeigeAuswertung</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="n">beste</span><span class="p">,</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">);</span>
+
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Noch einmal? (j/n): &quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">antwort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">antwort</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;j&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">bool</span><span class="w"> </span><span class="n">gueltig</span><span class="p">;</span>
+<span class="w">            </span><span class="k">do</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">frage</span><span class="p">);</span>
+<span class="w">                </span><span class="n">gueltig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">max</span><span class="p">;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl von &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; bis &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; eingeben.&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">BerechneDurchschnitt</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">summe</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w">      </span><span class="c1">// Cast, sonst Ganzzahl-Division</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IstBestanden</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">4.0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ZeigeAuswertung</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">beste</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Durchschnitt:       &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="n">Round</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Beste Note:         &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">beste</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Schlechteste Note:  &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">);</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">IstBestanden</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">))</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ergebnis:           bestanden&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ergebnis:           nicht bestanden&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Auf einem deutschen Windows erscheint der Durchschnitt mit <strong>Komma</strong> (<code>4,5</code>).</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Dokumentieren, testen und selbst prüfen · 30 min</summary>
+<p>Ein Programm ist erst fertig, wenn andere es verstehen und du belegen kannst, dass es stimmt.</p>
+<ol>
+<li><strong>Dokumentieren:</strong> Ergänze ganz oben einen <strong>Kopfkommentar</strong> (Programmname, Autor, Datum, Beschreibung in einem Satz) und über jeder Methode <strong>einen Satz</strong>, der sagt, was sie tut.</li>
+<li><strong>Testen:</strong> Führe alle Testfälle aus Etappe 1 durch und trage <strong>Tatsächlich</strong> und <strong>OK?</strong> ein. Bei einer Abweichung: Fehler beheben und <strong>alle</strong> Testfälle wiederholen.</li>
+<li><strong>Selbst-Review:</strong> Lies nur <code>Main</code> – ohne in die Methoden zu schauen. Verstehst du den Ablauf allein aus den Methodennamen? Benenne um, was unklar ist, und notiere zwei Stellen, die du verbessert hast.</li>
+<li>Halte in zwei Sätzen fest, <strong>welche Schritte</strong> du von der Anforderung bis zum getesteten Programm gegangen bist.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> jede Methode kommentiert ist und in der Spalte <strong>OK?</strong> überall „ja" steht.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ein guter Methodenkommentar beschreibt das <strong>Was</strong>, nicht das Wie: „Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde" – nicht „do-while-Schleife mit TryParse".</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Kopfkommentar und Methodenkommentare:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// ------------------------------------------------------------</span>
+<span class="c1">// Programm:     Notenrechner</span>
+<span class="c1">// Autor:        Vorname Nachname</span>
+<span class="c1">// Datum:        TT.MM.JJJJ</span>
+<span class="c1">// Beschreibung: Liest Noten ein und gibt Durchschnitt, beste</span>
+<span class="c1">//               und schlechteste Note sowie das Ergebnis aus.</span>
+<span class="c1">// ------------------------------------------------------------</span>
+
+<span class="c1">// Fragt so lange, bis eine ganze Zahl von min bis max eingegeben wurde</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">min</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+
+<span class="c1">// Berechnet den Durchschnitt als Kommazahl</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">BerechneDurchschnitt</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="p">)</span>
+
+<span class="c1">// Prüft, ob der Durchschnitt zum Bestehen reicht</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IstBestanden</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">)</span>
+
+<span class="c1">// Gibt die Auswertung auf der Konsole aus</span>
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">ZeigeAuswertung</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">beste</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">schlechteste</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Testprotokoll:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Art</th>
+<th>Eingabe</th>
+<th>Erwartetes Ergebnis</th>
+<th>Tatsächlich</th>
+<th>OK?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Normalfall</td>
+<td>3 Noten: 2, 3, 1 – dann <code>n</code></td>
+<td>Durchschnitt 2, beste 1, schlechteste 3, bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grenzwert Anzahl</td>
+<td>1 Note: 4</td>
+<td>Durchschnitt 4, beste 4, schlechteste 4, bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Grenzwert Bestehen</td>
+<td>2 Noten: 4, 5</td>
+<td>Durchschnitt 4,5, nicht bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rundung</td>
+<td>3 Noten: 1, 2, 2</td>
+<td>Durchschnitt 1,67</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Fehleingabe Anzahl</td>
+<td><code>0</code>, <code>21</code>, <code>abc</code>, dann <code>1</code> und Note 2</td>
+<td>Dreimal Hinweis, danach normale Auswertung</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Fehleingabe Note</td>
+<td>Anzahl 1; Noten <code>7</code>, <code>0</code>, <code>x</code>, dann <code>6</code></td>
+<td>Dreimal Hinweis, Durchschnitt 6, nicht bestanden</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Wiederholung</td>
+<td>nach der Auswertung <code>j</code></td>
+<td>Programm fragt erneut nach der Anzahl</td>
+<td>wie erwartet</td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Die Schritte:</strong> Anforderungen klären (EVA) → Pseudocode → Testfälle ableiten → Gerüst mit Platzhaltern → Methode für Methode umsetzen und jeweils starten → dokumentieren → testen und protokollieren.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis selbst – Punkt für Punkt:</p>
+<ul>
+<li><code>Main</code> ist kurz und liest sich wie ein Inhaltsverzeichnis: <strong>Eingabe → Verarbeitung → Ausgabe</strong>.</li>
+<li>Es gibt mindestens drei sinnvoll benannte Methoden, davon eine mit Rückgabewert.</li>
+<li>Das Programm läuft mit <strong>gültigen Eingaben</strong>, und keine <strong>Fehleingabe</strong> führt zum Absturz.</li>
+<li>Kopfkommentar und Methodenkommentare sind vorhanden; das <strong>Testprotokoll</strong> ist vollständig.</li>
+</ul>
+<p>Schreibe danach <strong>2–3 Sätze</strong> auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Sätze stehen.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Woran man ein gelungenes Ergebnis erkennt: <code>Main</code> ist kurz und liest sich wie ein Inhaltsverzeichnis; es gibt mindestens drei sinnvoll benannte Methoden, davon eine mit Rückgabewert; keine Eingabe führt zum Absturz; die Grenzwerte sind getestet; Pseudocode und Programm passen zusammen; das Testprotokoll ist vollständig.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Eine Überladung ergänzen · 15 min</summary>
+<p>In beiden Aufrufen von <code>LiesGanzzahlImBereich</code> ist die untere Grenze 1. Das lässt sich abkürzen.</p>
+<ol>
+<li>Schreibe eine <strong>zweite Methode mit demselben Namen</strong>, die nur <code>frage</code> und <code>max</code> entgegennimmt und als untere Grenze 1 verwendet. Sie soll die vorhandene Methode <strong>aufrufen</strong>, nicht kopieren.</li>
+<li>Stelle beide Aufrufe in <code>Main</code> auf die neue Variante um.</li>
+<li>Erkläre in einem Satz, woran der Compiler erkennt, welche der beiden Methoden gemeint ist.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm sich unverändert verhält und beide Aufrufe nur noch zwei Argumente haben.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Überladung: untere Grenze ist 1</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nf">LiesGanzzahlImBereich</span><span class="p">(</span><span class="n">frage</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Aufrufe in <code>Main</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Wie viele Noten (1-20)? &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LiesGanzzahlImBereich</span><span class="p">(</span><span class="s">&quot;Note &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; (1-6): &quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Compiler unterscheidet die beiden Methoden an ihrer <strong>Signatur</strong>: gleicher Name, aber zwei statt drei Parameter.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Den Durchschnitt in Worten ausgeben · 20 min</summary>
+<p>Ergänze die Auswertung um eine Zeile wie <code>In Worten:          gut</code>.</p>
+<ol>
+<li>Schreibe eine Methode <code>ErmittleNotentext</code>, die den Durchschnitt entgegennimmt und einen Text zurückgibt: bis 1,5 <code>sehr gut</code> · bis 2,5 <code>gut</code> · bis 3,5 <code>befriedigend</code> · bis 4,0 <code>ausreichend</code> · darüber <code>nicht ausreichend</code>.</li>
+<li>Rufe sie in <code>ZeigeAuswertung</code> auf.</li>
+<li>Ergänze dein Testprotokoll um drei Testfälle für die neuen Grenzen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Noten 1 und 2 <code>sehr gut</code> ergeben und die Noten 4 und 5 <code>nicht ausreichend</code>.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Eine <code>else if</code>-Kette von der besten zur schlechtesten Stufe genügt – wie bei den Gewichtsbereichen im Versandkostenrechner.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Übersetzt den Durchschnitt in eine Notenstufe</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">ErmittleNotentext</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">1.5</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;sehr gut&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">2.5</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;gut&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">3.5</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;befriedigend&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="p">(</span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">4.0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;ausreichend&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;nicht ausreichend&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">text</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Neue Zeile in <code>ZeigeAuswertung</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;In Worten:          &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ErmittleNotentext</span><span class="p">(</span><span class="n">durchschnitt</span><span class="p">));</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Noten</th>
+<th>Durchschnitt</th>
+<th>Erwartet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>1,5</td>
+<td>sehr gut</td>
+</tr>
+<tr>
+<td>2, 3</td>
+<td>2,5</td>
+<td>gut</td>
+</tr>
+<tr>
+<td>1, 2, 2</td>
+<td>1,67</td>
+<td>gut</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>ausreichend</td>
+</tr>
+<tr>
+<td>4, 5</td>
+<td>4,5</td>
+<td>nicht ausreichend</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<p>Der Wochenrückblick: Fragen aus der ganzen Woche.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Wochenrückblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Kapitel 1: Was erzeugt der C#-Compiler beim Build?&quot;, &quot;options&quot;: [&quot;Zwischencode (IL), den die CLR beim Start in Maschinencode übersetzt&quot;, &quot;Eine Textdatei mit Pseudocode&quot;, &quot;Direkt Maschinencode, der ohne .NET läuft&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Quellcode → IL → Maschinencode. Der letzte Schritt passiert erst beim Ausführen durch den JIT-Compiler der CLR.&quot;}, {&quot;q&quot;: &quot;Kapitel 2/3: Welche Zeile gibt einen Text aus und beginnt danach eine neue Zeile?&quot;, &quot;options&quot;: [&quot;`Console.Write(\&quot;Hallo\&quot;);`&quot;, &quot;`console.writeline(\&quot;Hallo\&quot;);`&quot;, &quot;`Console.WriteLine(\&quot;Hallo\&quot;);`&quot;, &quot;`Console.ReadLine(\&quot;Hallo\&quot;);`&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`Write` bleibt in der Zeile, `ReadLine` liest ein – und C# unterscheidet Groß- und Kleinschreibung, daher ist `console.writeline` ein Fehler.&quot;}, {&quot;q&quot;: &quot;Kapitel 5: Der Benutzer tippt `abc` ein. Was passiert bei `int.TryParse(eingabe, out int zahl)`?&quot;, &quot;options&quot;: [&quot;Das Programm stürzt mit einer `FormatException` ab&quot;, &quot;Die Methode liefert `false`, `zahl` hat den Wert 0&quot;, &quot;`zahl` enthält den Text `abc`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`TryParse` wirft keine Ausnahme, sondern meldet über den Rückgabewert, ob die Umwandlung geklappt hat. `int.Parse` würde abstürzen.&quot;}, {&quot;q&quot;: &quot;Kapitel 6: Welchen Wert hat `7 / 2 + 7 % 2`?&quot;, &quot;options&quot;: [&quot;4&quot;, &quot;4.5&quot;, &quot;3&quot;, &quot;5&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;Ganzzahl-Division: `7 / 2` ergibt 3. Der Rest `7 % 2` ist 1. Zusammen: 4.&quot;}, {&quot;q&quot;: &quot;Kapitel 8: Wie oft läuft der Rumpf von `for (int i = 1; i &lt;= 5; i++)`?&quot;, &quot;options&quot;: [&quot;4-mal&quot;, &quot;5-mal&quot;, &quot;6-mal&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`i` nimmt die Werte 1, 2, 3, 4 und 5 an – fünf Durchläufe.&quot;}, {&quot;q&quot;: &quot;Kapitel 9: Was gehört zur Signatur einer Methode?&quot;, &quot;options&quot;: [&quot;Name und Rückgabetyp&quot;, &quot;Name sowie Anzahl, Typen und Reihenfolge der Parameter&quot;, &quot;Name und die Namen der Parameter&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Rückgabetyp und Parameternamen gehören nicht dazu – deshalb genügt ein anderer Rückgabetyp nicht für eine Überladung.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel8/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 8 – Schleifen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 8 – Schleifen
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

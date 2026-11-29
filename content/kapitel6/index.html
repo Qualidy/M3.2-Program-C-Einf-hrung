@@ -1,0 +1,2288 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel5/">
+      
+      
+        <link rel="next" href="../kapitel7/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 6 – Operatoren - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-6-operatoren" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 6 – Operatoren
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#61-rechnen-arithmetische-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Rechnen: arithmetische Operatoren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.1 Rechnen: arithmetische Operatoren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ganzzahldivision" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ganzzahldivision
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modulo-der-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Modulo – der Rest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mit-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      + mit Text
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-zuweisen-und-zahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Zuweisen und zählen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 Zuweisen und zählen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zusammengesetzte-zuweisung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zusammengesetzte Zuweisung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#um-eins-erhohen-und-" class="md-nav__link">
+    <span class="md-ellipsis">
+      Um eins erhöhen: ++ und --
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-vergleichen-und-verknupfen" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Vergleichen und verknüpfen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 Vergleichen und verknüpfen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vergleichsoperatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vergleichsoperatoren
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logische-operatoren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logische Operatoren
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kurzschlussauswertung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzschlussauswertung
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-operator-prioritaten" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Operator-Prioritäten
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-rechenhelfer-die-math-klasse" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Rechenhelfer: die Math-Klasse
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-ausdrucke-lesen-und-schreiben" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 Ausdrücke lesen und schreiben
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-6-operatoren">Kapitel 6 – Operatoren<a class="headerlink" href="#kapitel-6-operatoren" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mit <strong>arithmetischen Operatoren</strong> rechnen – inklusive Ganzzahldivision und Modulo</li>
+<li>Werte mit <strong>Zuweisungsoperatoren</strong> verändern und <code>++</code> / <code>--</code> richtig einsetzen</li>
+<li>Mit <strong>Vergleichsoperatoren</strong> und <strong>logischen Operatoren</strong> Bedingungen formulieren</li>
+<li><strong>Operator-Prioritäten</strong> in der Übersicht kennen und Ausdrücke sicher lesen</li>
+<li>Die wichtigsten Rechenhelfer der <strong><code>Math</code>-Klasse</strong> verwenden</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Was ergibt <code>7 / 2</code>? Und was ergibt <code>2 + 3 * 4</code>?
+Schreibt eure Antworten <strong>in den Chat</strong>, bevor es jemand ausprobiert – wir lösen im Call gemeinsam auf.</p>
+</div>
+<hr />
+<h2 id="61-rechnen-arithmetische-operatoren">6.1 Rechnen: arithmetische Operatoren<a class="headerlink" href="#61-rechnen-arithmetische-operatoren" title="Permanent link">&para;</a></h2>
+<p>Seit Kapitel 4 können deine Programme Werte speichern, seit Kapitel 5 sicher einlesen. Jetzt sollen sie etwas damit <strong>tun</strong>: Preise addieren, Zeiten umrechnen, Durchschnitte bilden. Dafür gibt es Operatoren.</p>
+<p>Ein <strong>Operator</strong> ist ein Zeichen, das Werte zu einem neuen Wert verknüpft. Die Werte, auf die er wirkt, heißen <strong>Operanden</strong>, das Ganze ist ein <strong>Ausdruck</strong>: In <code>3 + 4</code> ist <code>+</code> der Operator, <code>3</code> und <code>4</code> sind die Operanden, und der Ausdruck hat den Wert <code>7</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td><code>7 + 2</code></td>
+<td><code>9</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraktion</td>
+<td><code>7 - 2</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplikation</td>
+<td><code>7 * 2</code></td>
+<td><code>14</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Division</td>
+<td><code>7 / 2</code></td>
+<td><code>3</code> (!)</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Modulo: Rest der Division</td>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Plus, Minus und Mal verhalten sich wie auf dem Taschenrechner. Bei <code>/</code> und <code>%</code> wartet dagegen die erste Überraschung.</p>
+<h3 id="ganzzahldivision">Ganzzahldivision<a class="headerlink" href="#ganzzahldivision" title="Permanent link">&para;</a></h3>
+<p>Teilst du zwei <strong>ganze Zahlen</strong>, ist auch das Ergebnis eine ganze Zahl. Die Nachkommastellen werden <strong>abgeschnitten</strong>, nicht gerundet – so wie du in der Grundschule gerechnet hast: „7 geteilt durch 2 ist 3, Rest 1".</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">            </span><span class="c1">// 3    – int / int ergibt int</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">);</span><span class="w">          </span><span class="c1">// 3,5  – ein Operand ist double, also wird mit Komma gerechnet</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">           </span><span class="c1">// -3   – auch bei negativen Zahlen wird abgeschnitten (Richtung 0)</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">falsch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w">             </span><span class="c1">// 3   – erst wird ganzzahlig gerechnet, dann gespeichert</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">richtig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">summe</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span><span class="w">    </span><span class="c1">// 3,5 – der Cast macht aus summe einen double</span>
+</code></pre></div></td></tr></table></div>
+<p>Der Typ der Variable <strong>links</strong> vom <code>=</code> spielt für die Rechnung keine Rolle. Entscheidend sind allein die Operanden: Erst wenn mindestens einer von ihnen ein Kommatyp ist, rechnet C# mit Nachkommastellen. Den Cast <code>(double)</code> kennst du aus Kapitel 5.</p>
+<div class="admonition warning">
+<p class="admonition-title">Der häufigste Rechenfehler in C#</p>
+<p><code>double schnitt = summe / anzahl;</code> liefert bei zwei <code>int</code>-Variablen eine ganze Zahl – das Programm läuft, rechnet aber falsch. Abhilfe: <code>(double)summe / anzahl</code>. Achte auf die Position: <code>(double)(summe / anzahl)</code> wäre zu spät, weil dann schon ganzzahlig geteilt wurde.</p>
+</div>
+<h3 id="modulo-der-rest">Modulo – der Rest<a class="headerlink" href="#modulo-der-rest" title="Permanent link">&para;</a></h3>
+<p><code>%</code> liefert den <strong>Rest</strong> einer Ganzzahldivision. Das klingt nach einem Exoten, ist aber einer der nützlichsten Operatoren überhaupt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">14</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">     </span><span class="c1">// 0  → Rest 0 heißt: 14 ist durch 2 teilbar, also gerade</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">15</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">     </span><span class="c1">// 1  → ungerade</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">135</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w">   </span><span class="c1">// 2  → 135 Minuten sind 2 volle Stunden ...</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">135</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w">   </span><span class="c1">// 15 → ... und 15 Minuten Rest</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">1234</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">  </span><span class="c1">// 4  → die letzte Ziffer einer Zahl</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">     </span><span class="c1">// -1 → der Rest behält das Vorzeichen der linken Zahl</span>
+</code></pre></div></td></tr></table></div>
+<p>Merke dir das Paar: <strong><code>/</code> sagt, wie oft etwas ganz hineinpasst – <code>%</code> sagt, was übrig bleibt.</strong> Damit zerlegst du Sekunden in Stunden und Minuten, Cent-Beträge in Münzen oder prüfst, ob eine Zahl teilbar ist.</p>
+<h3 id="mit-text"><code>+</code> mit Text<a class="headerlink" href="#mit-text" title="Permanent link">&para;</a></h3>
+<p>Ist einer der Operanden ein <code>string</code>, <strong>verkettet</strong> <code>+</code> statt zu rechnen. Ausgewertet wird von links nach rechts – das führt zu einer beliebten Falle:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">            </span><span class="c1">// 123 – &quot;1&quot; + 2 ist &quot;12&quot;, dann &quot;12&quot; + 3</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;3&quot;</span><span class="p">);</span><span class="w">            </span><span class="c1">// 33  – erst 1 + 2 = 3, dann 3 + &quot;3&quot;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">      </span><span class="c1">// Summe: 23</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">));</span><span class="w">    </span><span class="c1">// Summe: 5 – Klammern erzwingen das Rechnen</span>
+</code></pre></div></td></tr></table></div>
+<p>Sobald links ein Text steht, wird alles Weitere angehängt. Soll in einer Ausgabe gerechnet werden, setze die Rechnung in <strong>Klammern</strong>.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Was geben / und % und + aus?&quot;, &quot;code&quot;: &quot;int a = 17;\nint b = 5;\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);\nConsole.WriteLine(\&quot;1\&quot; + 2 + 3);\nConsole.WriteLine(1 + 2 + \&quot;3\&quot;);\n&quot;, &quot;answer&quot;: &quot;3\n2\n123\n33\n&quot;, &quot;hint&quot;: &quot;17 geteilt durch 5 ist 3 Rest 2. Und bei `+` zählt, ob links schon ein Text steht.&quot;, &quot;explain&quot;: &quot;`17 / 5` ist eine Ganzzahldivision (3), `17 % 5` der Rest (2). In Zeile 5 steht links ein Text – ab da wird nur noch verkettet. In Zeile 6 wird erst `1 + 2` gerechnet (3), dann die `\&quot;3\&quot;` angehängt.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="62-zuweisen-und-zahlen">6.2 Zuweisen und zählen<a class="headerlink" href="#62-zuweisen-und-zahlen" title="Permanent link">&para;</a></h2>
+<p>Ein Punktestand steigt, ein Lagerbestand sinkt, ein Zähler läuft hoch: Sehr oft soll eine Variable ihren <strong>eigenen Wert verändern</strong>. Aus Kapitel 4 kennst du dafür <code>punkte = punkte + 10;</code> – erst rechts rechnen, dann links speichern.</p>
+<h3 id="zusammengesetzte-zuweisung">Zusammengesetzte Zuweisung<a class="headerlink" href="#zusammengesetzte-zuweisung" title="Permanent link">&para;</a></h3>
+<p>Weil dieses Muster ständig vorkommt, gibt es <strong>Kurzformen</strong>. Sie tun exakt dasselbe, sind aber schneller geschrieben und leichter zu lesen:</p>
+<table>
+<thead>
+<tr>
+<th>Kurzform</th>
+<th>Bedeutet</th>
+<th><code>x</code> vorher 10 → nachher</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x += 3</code></td>
+<td><code>x = x + 3</code></td>
+<td><code>13</code></td>
+</tr>
+<tr>
+<td><code>x -= 3</code></td>
+<td><code>x = x - 3</code></td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>x *= 3</code></td>
+<td><code>x = x * 3</code></td>
+<td><code>30</code></td>
+</tr>
+<tr>
+<td><code>x /= 3</code></td>
+<td><code>x = x / 3</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>x %= 3</code></td>
+<td><code>x = x % 3</code></td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Lies <code>x += 3</code> als „erhöhe x um 3". Auch hier gilt die Ganzzahldivision: <code>x /= 3</code> macht aus 10 eine 3. Bei Texten hängt <code>+=</code> an: Nach <code>text += "!"</code> ist der Text um ein Ausrufezeichen länger.</p>
+<h3 id="um-eins-erhohen-und-">Um eins erhöhen: <code>++</code> und <code>--</code><a class="headerlink" href="#um-eins-erhohen-und-" title="Permanent link">&para;</a></h3>
+<p>Am häufigsten zählt man in Einerschritten. Dafür gibt es die kürzeste Form: <code>zaehler++;</code> erhöht um 1 (<strong>Inkrement</strong>), <code>zaehler--;</code> verringert um 1 (<strong>Dekrement</strong>). In Kapitel 8 begegnet dir <code>i++</code> in fast jeder Schleife.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">besucher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">besucher</span><span class="o">++</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 1</span>
+<span class="n">besucher</span><span class="o">++</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 2</span>
+<span class="n">besucher</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">                  </span><span class="c1">// 12</span>
+<span class="n">besucher</span><span class="o">--</span><span class="p">;</span><span class="w">                      </span><span class="c1">// 11</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">besucher</span><span class="p">);</span><span class="w">     </span><span class="c1">// 11</span>
+</code></pre></div></td></tr></table></div>
+<p><code>++</code> darf vor oder hinter der Variable stehen. Als <strong>eigene Anweisung</strong> macht das keinen Unterschied. Wichtig wird die Position erst, wenn du den Ausdruck im selben Atemzug weiterverwendest – schreibe <code>zaehler++;</code> deshalb am besten immer in eine eigene Zeile.</p>
+<details class="info">
+<summary>Exkurs: Präfix und Postfix im Detail</summary>
+<p>Steht <code>++</code> <strong>hinter</strong> der Variable (Postfix), liefert der Ausdruck den <strong>alten</strong> Wert und erhöht danach. Steht es <strong>davor</strong> (Präfix), wird erst erhöht und dann der <strong>neue</strong> Wert geliefert:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">++</span><span class="p">;</span><span class="w">    </span><span class="c1">// b = 5, danach ist a = 6</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">++</span><span class="n">a</span><span class="p">;</span><span class="w">    </span><span class="c1">// a wird 7, dann c = 7</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">);</span><span class="w">   </span><span class="c1">// 7 5 7</span>
+</code></pre></div></td></tr></table></div>
+<p>Solche Zeilen sind beliebte Prüfungs- und Quizfragen. In echtem Code gelten sie als schwer lesbar – wer <code>b = a; a++;</code> schreibt, wird von allen verstanden.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;+=, /=, %= und ++ Schritt für Schritt&quot;, &quot;intro&quot;: &quot;Verfolge, wie sich `punkte` Zeile für Zeile verändert. Überlege vor jedem Klick, welcher Wert herauskommt.&quot;, &quot;code&quot;: &quot;int punkte = 10;\npunkte += 5;\npunkte *= 2;\npunkte -= 4;\npunkte /= 4;\npunkte %= 4;\nint a = punkte++;\nint b = ++punkte;\nConsole.WriteLine(a + \&quot; \&quot; + b + \&quot; \&quot; + punkte);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;punkte&quot;: &quot;10&quot;}, &quot;note&quot;: &quot;Die Variable wird angelegt und bekommt den Startwert 10.&quot;}, {&quot;line&quot;: 2, &quot;set&quot;: {&quot;punkte&quot;: &quot;15&quot;}, &quot;note&quot;: &quot;`punkte += 5` ist die Kurzform von `punkte = punkte + 5`: 10 + 5 = 15.&quot;}, {&quot;line&quot;: 3, &quot;set&quot;: {&quot;punkte&quot;: &quot;30&quot;}, &quot;note&quot;: &quot;15 * 2 = 30.&quot;}, {&quot;line&quot;: 4, &quot;set&quot;: {&quot;punkte&quot;: &quot;26&quot;}, &quot;note&quot;: &quot;30 − 4 = 26.&quot;}, {&quot;line&quot;: 5, &quot;set&quot;: {&quot;punkte&quot;: &quot;6&quot;}, &quot;note&quot;: &quot;26 / 4 wäre 6,5 – aber beide Operanden sind `int`. Die Nachkommastellen werden **abgeschnitten**: 6.&quot;}, {&quot;line&quot;: 6, &quot;set&quot;: {&quot;punkte&quot;: &quot;2&quot;}, &quot;note&quot;: &quot;6 geteilt durch 4 ist 1 Rest **2**. Der Rest wird gespeichert.&quot;}, {&quot;line&quot;: 7, &quot;set&quot;: {&quot;a&quot;: &quot;2&quot;, &quot;punkte&quot;: &quot;3&quot;}, &quot;note&quot;: &quot;**Postfix:** Erst bekommt `a` den alten Wert (2), danach wird `punkte` auf 3 erhöht.&quot;}, {&quot;line&quot;: 8, &quot;set&quot;: {&quot;punkte&quot;: &quot;4&quot;, &quot;b&quot;: &quot;4&quot;}, &quot;note&quot;: &quot;**Präfix:** Erst wird `punkte` auf 4 erhöht, dann bekommt `b` den neuen Wert (4).&quot;}, {&quot;line&quot;: 9, &quot;out&quot;: &quot;2 4 4\n&quot;, &quot;note&quot;: &quot;Links steht nach dem ersten `+` ein Text – also wird alles verkettet.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="63-vergleichen-und-verknupfen">6.3 Vergleichen und verknüpfen<a class="headerlink" href="#63-vergleichen-und-verknupfen" title="Permanent link">&para;</a></h2>
+<p>Bisher haben deine Programme gerechnet. Bald sollen sie <strong>entscheiden</strong>: Ist die Person volljährig? Reicht das Guthaben? Liegt die Eingabe im erlaubten Bereich? Jede dieser Fragen hat nur zwei mögliche Antworten – ja oder nein, also einen <code>bool</code>.</p>
+<h3 id="vergleichsoperatoren">Vergleichsoperatoren<a class="headerlink" href="#vergleichsoperatoren" title="Permanent link">&para;</a></h3>
+<p>Ein Vergleich stellt eine Ja/Nein-Frage, das Ergebnis ist immer <code>true</code> oder <code>false</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Frage</th>
+<th>Beispiel</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>gleich?</td>
+<td><code>5 == 5</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>ungleich?</td>
+<td><code>5 != 5</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code> / <code>&gt;</code></td>
+<td>kleiner? / größer?</td>
+<td><code>3 &lt; 5</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code> / <code>&gt;=</code></td>
+<td>kleiner oder gleich? / größer oder gleich?</td>
+<td><code>5 &gt;= 6</code></td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">volljaehrig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">volljaehrig</span><span class="p">);</span><span class="w">              </span><span class="c1">// False</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo&quot;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;hallo&quot;</span><span class="p">);</span><span class="w">       </span><span class="c1">// False – bei Texten zählt Groß-/Kleinschreibung</span>
+</code></pre></div></td></tr></table></div>
+<p>Das Ergebnis eines Vergleichs lässt sich in einer <code>bool</code>-Variable speichern, ausgeben oder – ab Kapitel 7 – als Bedingung verwenden. Die Konsole schreibt Wahrheitswerte groß: <code>True</code> und <code>False</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title"><code>=</code> ist nicht <code>==</code></p>
+<p>Ein Gleichheitszeichen <strong>weist zu</strong>, zwei <strong>vergleichen</strong>. <code>alter = 18</code> ändert die Variable, <code>alter == 18</code> stellt nur eine Frage. Die Verwechslung gehört zu den häufigsten Tippfehlern – lies <code>==</code> deshalb bewusst als „ist gleich?".</p>
+</div>
+<h3 id="logische-operatoren">Logische Operatoren<a class="headerlink" href="#logische-operatoren" title="Permanent link">&para;</a></h3>
+<p>Oft hängt eine Entscheidung von <strong>mehreren</strong> Fragen ab: „volljährig <strong>und</strong> mit Ticket", „Wochenende <strong>oder</strong> Feiertag". Dafür verknüpfst du Wahrheitswerte:</p>
+<table>
+<thead>
+<tr>
+<th><code>a</code></th>
+<th><code>b</code></th>
+<th><code>a &amp;&amp; b</code> (UND)</th>
+<th><code>a &#124;&#124; b</code> (ODER)</th>
+<th><code>!a</code> (NICHT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>true</code></td>
+<td><code>true</code></td>
+<td><code>true</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>&amp;&amp;</code> ist streng: nur wahr, wenn <strong>beide</strong> Seiten wahr sind. <code>||</code> ist großzügig: wahr, sobald <strong>mindestens eine</strong> Seite wahr ist – auch wenn beide stimmen. <code>!</code> dreht einen Wahrheitswert um.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">hatTicket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">istWochenende</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">hatTicket</span><span class="p">);</span><span class="w">       </span><span class="c1">// False – das Ticket fehlt</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">hatTicket</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">istWochenende</span><span class="p">);</span><span class="w">     </span><span class="c1">// True  – eine Seite genügt</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="o">!</span><span class="n">hatTicket</span><span class="p">);</span><span class="w">                     </span><span class="c1">// True  – &quot;hat kein Ticket&quot;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">19</span><span class="p">);</span><span class="w">     </span><span class="c1">// False – Bereichsprüfung &quot;13 bis 19&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p>Die letzte Zeile zeigt ein wichtiges Muster: Die mathematische Schreibweise <code>13 &lt;= alter &lt;= 19</code> gibt es in C# nicht. Ein Bereich besteht immer aus <strong>zwei Vergleichen</strong>, verbunden mit <code>&amp;&amp;</code>.</p>
+<h3 id="kurzschlussauswertung">Kurzschlussauswertung<a class="headerlink" href="#kurzschlussauswertung" title="Permanent link">&para;</a></h3>
+<p>C# wertet <code>&amp;&amp;</code> und <code>||</code> von links nach rechts aus und <strong>hört auf, sobald das Ergebnis feststeht</strong>: Bei <code>false &amp;&amp; …</code> kann nur noch <code>false</code> herauskommen, bei <code>true || …</code> nur noch <code>true</code>. Die rechte Seite wird dann gar nicht mehr angeschaut.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">nenner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nenner</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">nenner</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">ok</span><span class="p">);</span><span class="w">     </span><span class="c1">// False – die Division wurde übersprungen, kein Absturz</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">Kurzschluss als Schutz</p>
+<p>Steht die <strong>Schutzbedingung zuerst</strong>, kann der gefährliche Teil dahinter nicht mehr schaden. Umgekehrt – <code>zahl / nenner &gt; 2 &amp;&amp; nenner != 0</code> – würde zuerst geteilt, und das Programm stürzte mit einer <code>DivideByZeroException</code> ab.</p>
+</div>
+<details class="info">
+<summary>Exkurs: <code>&amp;</code> und <code>|</code> – die Geschwister ohne Kurzschluss</summary>
+<p>Neben <code>&amp;&amp;</code> und <code>||</code> gibt es die einfachen Zeichen <code>&amp;</code> und <code>|</code>. Auf <code>bool</code>-Werten liefern sie dieselben Ergebnisse, werten aber <strong>immer beide Seiten</strong> aus. <code>nenner != 0 &amp; zahl / nenner &gt; 2</code> stürzt bei <code>nenner</code> gleich 0 also ab.</p>
+<p>Ihre eigentliche Aufgabe haben <code>&amp;</code> und <code>|</code> bei ganzen Zahlen: Dort verknüpfen sie die einzelnen <strong>Bits</strong>, etwa in der Netzwerktechnik bei Subnetzmasken. Für Bedingungen nimmst du immer die doppelten Zeichen.</p>
+</details>
+<details class="info">
+<summary>Exkurs: Bedingungen umformen nach De Morgan</summary>
+<p>Eine verneinte Verknüpfung lässt sich auflösen, indem man beide Teile verneint und den Operator tauscht:</p>
+<ul>
+<li><code>!(a &amp;&amp; b)</code> ist dasselbe wie <code>!a || !b</code></li>
+<li><code>!(a || b)</code> ist dasselbe wie <code>!a &amp;&amp; !b</code></li>
+</ul>
+<p>Beispiel: „nicht (volljährig und mit Ticket)" bedeutet „minderjährig <strong>oder</strong> ohne Ticket". Die Regel hilft, schwer lesbare Bedingungen mit vorangestelltem <code>!</code> verständlicher zu schreiben.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Kurzschluss: Stürzt die Division durch 0 ab?&quot;, &quot;code&quot;: &quot;int nenner = 0;\nint zahl = 10;\nbool a = nenner != 0 &amp;&amp; zahl / nenner &gt; 2;\nbool b = zahl &gt; 5 || zahl / nenner &gt; 2;\nConsole.WriteLine(a);\nConsole.WriteLine(b);\nConsole.WriteLine(!a &amp;&amp; b);\n&quot;, &quot;answer&quot;: &quot;False\nTrue\nTrue\n&quot;, &quot;hint&quot;: &quot;Wird die Division durch 0 überhaupt ausgeführt? `bool`-Werte erscheinen in der Konsole als `True` und `False`.&quot;, &quot;explain&quot;: &quot;Zeile 3: `nenner != 0` ist false – bei `&amp;&amp;` steht das Ergebnis damit fest, die Division wird übersprungen. Zeile 4: `zahl &gt; 5` ist true – bei `||` steht das Ergebnis fest, die Division wird ebenfalls übersprungen. Zeile 7: `!a` ist true, `true &amp;&amp; true` ergibt true.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="64-operator-prioritaten">6.4 Operator-Prioritäten<a class="headerlink" href="#64-operator-prioritaten" title="Permanent link">&para;</a></h2>
+<p>Was ergibt <code>2 + 3 * 4</code>? Aus der Schule weißt du: 14, nicht 20 – Punkt vor Strich. In C# stehen aber oft Rechnung, Vergleich und Logik in <strong>einem</strong> Ausdruck, etwa <code>preis * menge &gt; 100 &amp;&amp; istKunde</code>. Die <strong>Priorität</strong> legt fest, was zuerst ausgewertet wird. Von <strong>hoch</strong> (zuerst) nach <strong>niedrig</strong> (zuletzt):</p>
+<table>
+<thead>
+<tr>
+<th>Rang</th>
+<th>Operatoren</th>
+<th>Gruppe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>( )</code> · <code>x++</code> · <code>x--</code></td>
+<td>Klammern, Postfix</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>!</code> · <code>-x</code> · <code>++x</code> · <code>--x</code></td>
+<td>Unär (ein Operand)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>*</code> · <code>/</code> · <code>%</code></td>
+<td>Punktrechnung</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>+</code> · <code>-</code></td>
+<td>Strichrechnung</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;</code> · <code>&gt;</code> · <code>&lt;=</code> · <code>&gt;=</code></td>
+<td>Vergleich</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>==</code> · <code>!=</code></td>
+<td>Gleichheit</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>&amp;&amp;</code></td>
+<td>Logisches UND</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>&#124;&#124;</code></td>
+<td>Logisches ODER</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>=</code> · <code>+=</code> · <code>-=</code> …</td>
+<td>Zuweisung</td>
+</tr>
+</tbody>
+</table>
+<p>Die Tabelle musst du nicht auswendig lernen. Zwei Merksätze decken fast alles ab: <strong>„Rechnen vor Vergleichen vor Logik"</strong> und <strong>„UND vor ODER"</strong>. Die Zuweisung kommt ganz zum Schluss – deshalb wird die rechte Seite immer komplett ausgerechnet, bevor gespeichert wird.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">menge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">istKunde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">rabatt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">menge</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">istKunde</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">menge</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="c1">//            ^^^^^^^^^^^^^ 1. rechnen:    120</span>
+<span class="c1">//            ^^^^^^^^^^^^^^^^^^^ 2. vergleichen: 120 &gt; 100 ist true, 4 &gt;= 10 ist false</span>
+<span class="c1">//            3. UND: true &amp;&amp; false ist false</span>
+<span class="c1">//            4. ODER: false || false ist false</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">rabatt</span><span class="p">);</span><span class="w">     </span><span class="c1">// False</span>
+</code></pre></div></td></tr></table></div>
+<p>Bei <strong>gleichem Rang</strong> geht es von links nach rechts: <code>10 - 4 - 3</code> ergibt <code>3</code>, nicht <code>9</code>. Und wenn du unsicher bist: <strong>Setze Klammern.</strong> Sie kosten nichts, ändern nichts an der Geschwindigkeit und zeigen jedem Leser, was du gemeint hast.</p>
+<p>Im Labor siehst du Schritt für Schritt, wie C# rechnet. <strong>Erst vorhersagen, dann eintippen:</strong></p>
+<ol>
+<li><code>7 / 2 * 2</code> – warum kommt nicht <code>7</code> heraus?</li>
+<li><code>true || false &amp;&amp; false</code> – setze Klammern so, dass <code>false</code> herauskommt.</li>
+<li><code>false &amp;&amp; 1 / 0 == 1</code> – warum gibt es keinen Fehler? Und bei <code>true &amp;&amp; 1 / 0 == 1</code>? (In Visual Studio lehnt der Compiler eine Division durch die feste Zahl <code>0</code> schon beim Build ab; mit einer Variable als Nenner verhält sich C# wie hier im Labor.)</li>
+</ol>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;expr&quot;, &quot;title&quot;: &quot;Ausdrucks-Labor: Reihenfolge der Auswertung&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="65-rechenhelfer-die-math-klasse">6.5 Rechenhelfer: die <code>Math</code>-Klasse<a class="headerlink" href="#65-rechenhelfer-die-math-klasse" title="Permanent link">&para;</a></h2>
+<p>Mit den fünf Rechenoperatoren kommst du weit – aber wie rundest du auf zwei Nachkommastellen, ziehst eine Wurzel oder findest die größere von zwei Zahlen? Für solche Standardaufgaben bringt .NET die Klasse <strong><code>Math</code></strong> mit. Du rufst sie wie <code>Console</code> über den Klassennamen auf:</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Bedeutung</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Math.Round(2.567, 2)</code></td>
+<td>auf 2 Nachkommastellen runden</td>
+<td><code>2,57</code></td>
+</tr>
+<tr>
+<td><code>Math.Round(7.4)</code></td>
+<td>auf eine ganze Zahl runden</td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>Math.Floor(7.9)</code> / <code>Math.Ceiling(7.1)</code></td>
+<td>immer abrunden / immer aufrunden</td>
+<td><code>7</code> / <code>8</code></td>
+</tr>
+<tr>
+<td><code>Math.Pow(2, 10)</code></td>
+<td>Potenz: 2 hoch 10</td>
+<td><code>1024</code></td>
+</tr>
+<tr>
+<td><code>Math.Sqrt(16)</code></td>
+<td>Quadratwurzel</td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>Math.Max(3, 7)</code> / <code>Math.Min(3, 7)</code></td>
+<td>die größere / die kleinere Zahl</td>
+<td><code>7</code> / <code>3</code></td>
+</tr>
+<tr>
+<td><code>Math.Abs(-5)</code></td>
+<td>Betrag: Abstand zu 0, ohne Vorzeichen</td>
+<td><code>5</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">netto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">17.8143</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Math</span><span class="p">.</span><span class="n">Round</span><span class="p">(</span><span class="n">netto</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span><span class="w">        </span><span class="c1">// 17,81</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Math</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">));</span><span class="w">              </span><span class="c1">// 30</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">Math</span><span class="p">.</span><span class="n">Abs</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">));</span><span class="w">             </span><span class="c1">// 18 – der Abstand, egal in welcher Reihenfolge</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">flaeche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">Math</span><span class="p">.</span><span class="n">Pow</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">              </span><span class="c1">// Pow liefert double – für int brauchst du den Cast</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">flaeche</span><span class="p">);</span><span class="w">                     </span><span class="c1">// 25</span>
+</code></pre></div></td></tr></table></div>
+<p>Zwei Dinge fallen auf. Erstens gibt es in C# <strong>keinen</strong> Potenz-Operator: <code>5 ^ 2</code> rechnet etwas völlig anderes, für Potenzen brauchst du <code>Math.Pow</code>. Zweitens liefern <code>Pow</code>, <code>Sqrt</code>, <code>Floor</code> und <code>Ceiling</code> immer einen <code>double</code> – auch wenn das Ergebnis glatt ist.</p>
+<p><code>Math.Round</code> rundet genau auf der Mitte (<code>,5</code>) zur <strong>geraden</strong> Nachbarzahl: <code>Math.Round(2.5)</code> ergibt <code>2</code>, <code>Math.Round(3.5)</code> ergibt <code>4</code>. Dasselbe Verhalten kennst du von <code>Convert.ToInt32</code> aus Kapitel 5. Beachte auch den Unterschied zwischen <strong>Wert</strong> und <strong>Anzeige</strong>: <code>Math.Round(2.5, 2)</code> bleibt <code>2,5</code> – es werden keine Nullen angehängt.</p>
+<hr />
+<h2 id="66-ausdrucke-lesen-und-schreiben">6.6 Ausdrücke lesen und schreiben<a class="headerlink" href="#66-ausdrucke-lesen-und-schreiben" title="Permanent link">&para;</a></h2>
+<p>Operatoren selbst sind schnell gelernt. Schwierig wird es, wenn mehrere zusammenkommen und du <strong>fremden Code lesen</strong> musst. Geh dann immer in derselben Reihenfolge vor:</p>
+<ol>
+<li><strong>Klammern</strong> von innen nach außen auflösen.</li>
+<li><strong>Rechnen:</strong> erst Punkt-, dann Strichrechnung – und bei jeder Division fragen: zwei ganze Zahlen?</li>
+<li><strong>Vergleichen:</strong> Aus Zahlen werden Wahrheitswerte.</li>
+<li><strong>Logik:</strong> erst <code>!</code>, dann <code>&amp;&amp;</code>, dann <code>||</code> – und an den Kurzschluss denken.</li>
+<li><strong>Zuweisen:</strong> Erst jetzt wird gespeichert.</li>
+</ol>
+<p>Beim <strong>Schreiben</strong> gilt das Umgekehrte: Mach es deinen Lesern leicht. Lange Ausdrücke darfst du in Zwischenschritte zerlegen – eine zusätzliche Variable mit sprechendem Namen erklärt oft mehr als ein Kommentar:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// schwer zu lesen</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">einlass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">hatTicket</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">istMitarbeiter</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">istGesperrt</span><span class="p">;</span>
+
+<span class="c1">// dasselbe in Schritten</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">istZahlenderGast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">hatTicket</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">istAktiverMitarbeiter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">istMitarbeiter</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">istGesperrt</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">einlassKlar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">istZahlenderGast</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">istAktiverMitarbeiter</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Beide Fassungen liefern dasselbe Ergebnis. Die zweite kann man aber vorlesen – und im Debugger siehst du jeden Zwischenwert einzeln.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Bei geteiltem Bildschirm bauen wir einen <strong>Zeit-Umrechner</strong>:</p>
+<ol>
+<li>Sekunden mit <code>Convert.ToInt32(Console.ReadLine())</code> einlesen.</li>
+<li>Mit <code>/</code> und <code>%</code> in Stunden, Minuten und Sekunden zerlegen.</li>
+<li>Absichtlich <code>double anteil = sekunden / 86400;</code> schreiben – im Chat sammeln, warum immer <code>0</code> herauskommt.</li>
+<li>Den Tagesanteil mit <code>Math.Round</code> auf zwei Nachkommastellen runden.</li>
+</ol>
+</div>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Ausdrücke von Hand auswerten</summary>
+<p>Bestimme <strong>ohne Computer</strong> Wert und Datentyp der folgenden Ausdrücke. Prüfe dein Ergebnis anschließend im Ausdrucks-Labor (Abschnitt 6.4).</p>
+<ol>
+<li><code>20 / 6</code></li>
+<li><code>20 % 6</code></li>
+<li><code>20 / 6.0 &gt; 3</code></li>
+<li><code>4 + 6 / 2 * 3</code></li>
+<li><code>(4 + 6) / (2 * 3)</code></li>
+<li><code>10 &gt; 5 &amp;&amp; 3 &gt; 7 || 2 == 2</code></li>
+<li><code>!(4 &lt; 2) &amp;&amp; 9 % 3 == 0</code></li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Arbeite in der Reihenfolge der Prioritäten: Klammern → Punktrechnung → Strichrechnung → Vergleiche → <code>&amp;&amp;</code> → <code>||</code>. Schreibe nach jedem Schritt den verkürzten Ausdruck neu auf.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Ausdruck</th>
+<th>Zwischenschritte</th>
+<th>Wert</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20 / 6</code></td>
+<td>Ganzzahldivision</td>
+<td><code>3</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>20 % 6</code></td>
+<td>20 = 3 · 6 + 2</td>
+<td><code>2</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>20 / 6.0 &gt; 3</code></td>
+<td>3,33… &gt; 3</td>
+<td><code>true</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>4 + 6 / 2 * 3</code></td>
+<td>4 + 3 * 3 → 4 + 9</td>
+<td><code>13</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>(4 + 6) / (2 * 3)</code></td>
+<td>10 / 6</td>
+<td><code>1</code></td>
+<td><code>int</code></td>
+</tr>
+<tr>
+<td><code>10 &gt; 5 &amp;&amp; 3 &gt; 7 ¦¦ 2 == 2</code></td>
+<td>true &amp;&amp; false ¦¦ true → false ¦¦ true</td>
+<td><code>true</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>!(4 &lt; 2) &amp;&amp; 9 % 3 == 0</code></td>
+<td>!false &amp;&amp; 0 == 0 → true &amp;&amp; true</td>
+<td><code>true</code></td>
+<td><code>bool</code></td>
+</tr>
+</tbody>
+</table>
+<p>(In der Tabelle steht <code>¦¦</code> für das logische ODER.)</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Sekunden umrechnen</summary>
+<p>Schreibe ein Programm, das eine Anzahl <strong>Sekunden</strong> einliest und sie in <strong>Stunden, Minuten und Sekunden</strong> zerlegt.</p>
+<p>Beispiel:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>Sekunden: 3725
+Das sind 1 h 2 min 5 s.
+</code></pre></div></td></tr></table></div>
+<p>Verwende nur <code>/</code> und <code>%</code> – keine Verzweigungen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Eine Stunde hat 3600 Sekunden. Der <strong>Rest</strong> nach dem Abziehen der vollen Stunden ist <code>sekunden % 3600</code> – damit rechnest du weiter.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Sekunden: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3600</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gesamt</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3600</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">minuten</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">sekunden</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Das sind &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">stunden</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; h &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">minuten</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; min &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sekunden</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; s.&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Kontrolle mit 3725: 3725 / 3600 = 1, Rest 125 → 125 / 60 = 2, Rest 5.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Schaltjahr als logischer Ausdruck</summary>
+<p>Ein Jahr ist ein <strong>Schaltjahr</strong>, wenn es durch 4 teilbar ist – außer es ist durch 100 teilbar. Ist es allerdings durch 400 teilbar, ist es doch ein Schaltjahr.</p>
+<ol>
+<li>Formuliere die Regel als <strong>einen einzigen</strong> <code>bool</code>-Ausdruck mit <code>%</code>, <code>==</code>, <code>!=</code>, <code>&amp;&amp;</code> und <code>||</code>.</li>
+<li>Schreibe ein Programm, das eine Jahreszahl einliest und <code>True</code> oder <code>False</code> ausgibt – <strong>ohne</strong> <code>if</code>.</li>
+<li>Teste mit 2024, 2023, 1900 und 2000. Welche Ergebnisse erwartest du?</li>
+<li>Welche Klammern in deinem Ausdruck sind technisch nötig, welche dienen nur der Lesbarkeit?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>„Teilbar durch 4" heißt: <code>jahr % 4 == 0</code>. Zerlege die Regel in zwei Fälle, die mit ODER verbunden sind.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Jahr: &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">jahr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">istSchaltjahr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">jahr</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">jahr</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">jahr</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">400</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">istSchaltjahr</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Jahr</th>
+<th>durch 4</th>
+<th>durch 100</th>
+<th>durch 400</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>ja</td>
+<td>nein</td>
+<td>nein</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>nein</td>
+<td>nein</td>
+<td>nein</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td>1900</td>
+<td>ja</td>
+<td>ja</td>
+<td>nein</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td>2000</td>
+<td>ja</td>
+<td>ja</td>
+<td>ja</td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Zu 4:</strong> Die Klammern um den UND-Teil sind technisch <strong>nicht nötig</strong>, weil <code>&amp;&amp;</code> ohnehin stärker bindet als <code>||</code>. Sie machen aber sofort sichtbar, was zusammengehört – deshalb bleiben sie stehen.</p>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Wechselgeld-Rechner für einen Getränkeautomaten</strong> · ca. 3 Stunden</p>
+<p>Ein Getränkeautomat soll Wechselgeld mit möglichst wenigen Münzen herausgeben. Du entwickelst die Rechenlogik als Konsolenprogramm – und brauchst dafür fast jeden Operator aus diesem Kapitel: <code>/</code> und <code>%</code> für die Münzen, <code>+=</code> und <code>%=</code> zum Mitzählen, Vergleiche und logische Operatoren für die Statusanzeigen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, eine ausgefüllte Testtabelle und ein lauffähiges Programm <code>Wechselgeld</code> vor. Verzweigungen brauchst du noch nicht – Wahrheitswerte gibst du einfach aus.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Von Hand rechnen und Ablauf planen · 25 min</summary>
+<p>Der Automat kennt die Münzen <strong>2 €, 1 €, 50 ct, 20 ct, 10 ct, 5 ct, 2 ct und 1 ct</strong>. Gerechnet wird ausschließlich in <strong>Cent</strong> (ganze Zahlen), damit keine Rundungsprobleme entstehen.</p>
+<ol>
+<li>Ein Getränk kostet 115 Cent, eingeworfen werden 500 Cent. Zerlege das Wechselgeld <strong>auf Papier</strong> in Münzen – beginne mit der größten. Schreibe nach jeder Münzsorte auf, wie viel Rest übrig bleibt.</li>
+<li>Beschreibe in einem Satz die Regel, die du dabei immer wieder angewendet hast.</li>
+<li>Schreibe den Ablauf des Programms als <strong>Pseudocode</strong> (Eingabe → Verarbeitung → Ausgabe). Für die Münzen genügen die ersten beiden Sorten und „… usw."</li>
+<li>Welche beiden Operatoren aus Abschnitt 6.1 setzen deine Regel um?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> deine Zerlegung von 385 Cent aufgeht (Rest 0) und der Pseudocode steht.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Frag dich bei jeder Münze: „Wie oft passt sie <strong>ganz</strong> hinein?" und „Was bleibt <strong>übrig</strong>?" – genau das sind Ganzzahldivision und Modulo.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Wechselgeld: 500 − 115 = <strong>385 Cent</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Münze</th>
+<th>passt wie oft?</th>
+<th>Rest danach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 € (200)</td>
+<td>1</td>
+<td>185</td>
+</tr>
+<tr>
+<td>1 € (100)</td>
+<td>1</td>
+<td>85</td>
+</tr>
+<tr>
+<td>50 ct</td>
+<td>1</td>
+<td>35</td>
+</tr>
+<tr>
+<td>20 ct</td>
+<td>1</td>
+<td>15</td>
+</tr>
+<tr>
+<td>10 ct</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5 ct</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2 ct</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 ct</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Regel: Anzahl = Rest <strong>geteilt durch</strong> Münzwert (ohne Nachkommastellen), neuer Rest = <strong>Rest der Division</strong>. In C#: <code>/</code> und <code>%</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>EINGABE preis
+EINGABE eingeworfen
+wechselgeld ← eingeworfen - preis
+rest ← wechselgeld
+zweiEuro ← rest GETEILT DURCH 200 (ganzzahlig)
+rest ← REST VON rest GETEILT DURCH 200
+einEuro ← rest GETEILT DURCH 100 (ganzzahlig)
+rest ← REST VON rest GETEILT DURCH 100
+… usw. bis 1 Cent
+AUSGABE wechselgeld, Anzahl je Münzsorte
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Testfälle mit erwarteten Ergebnissen · 20 min</summary>
+<ol>
+<li>Lege eine Testtabelle an: <em>Nr. – Preis – Eingeworfen – erwartetes Wechselgeld – erwartete Münzen – tatsächliches Ergebnis</em>.</li>
+<li>Trage mindestens <strong>fünf</strong> Testfälle ein und rechne sie von Hand aus. Pflicht sind:</li>
+<li>der Fall aus Etappe 1,</li>
+<li>passend gezahlt (kein Wechselgeld),</li>
+<li>ein Wechselgeld, das nur aus Euro-Münzen besteht,</li>
+<li>ein Fall mit möglichst vielen Cent-Münzen (z. B. 99 Cent Wechselgeld),</li>
+<li>ein Fall, bei dem eine Münzsorte <strong>zweimal</strong> vorkommt.</li>
+<li>Notiere zusätzlich einen sechsten Fall „zu wenig eingeworfen" (Preis 200, eingeworfen 150) – <strong>ohne</strong> erwartetes Ergebnis. Den untersuchst du in Etappe 6.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> fünf Testfälle vollständig ausgerechnet in der Tabelle stehen.</p>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Preis</th>
+<th>Eingeworfen</th>
+<th>Wechselgeld</th>
+<th>Münzen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>115</td>
+<td>500</td>
+<td>3 Euro 85 Cent</td>
+<td>2 €, 1 €, 50, 20, 10, 5 – je einmal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>200</td>
+<td>200</td>
+<td>0 Euro 0 Cent</td>
+<td>keine</td>
+</tr>
+<tr>
+<td>3</td>
+<td>100</td>
+<td>500</td>
+<td>4 Euro 0 Cent</td>
+<td>2 × 2 €</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>100</td>
+<td>0 Euro 99 Cent</td>
+<td>50, 2 × 20, 5, 2 × 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>120</td>
+<td>200</td>
+<td>0 Euro 80 Cent</td>
+<td>50, 20, 10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>200</td>
+<td>150</td>
+<td><em>offen – Etappe 6</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>In Fall 3 kommt die 2-€-Münze zweimal vor, in Fall 4 die 20-ct- und die 2-ct-Münze.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Einlesen und Wechselgeld berechnen · 30 min</summary>
+<ol>
+<li>Lege ein Konsolenprojekt <code>Wechselgeld</code> an.</li>
+<li>Lies <strong>Preis</strong> und <strong>eingeworfenen Betrag</strong> in Cent ein und wandle beide in <code>int</code> um.</li>
+<li>Berechne das Wechselgeld in Cent.</li>
+<li>Gib es in Euro und Cent aus, z. B. <code>Wechselgeld: 3 Euro 85 Cent</code>. Verwende dafür <code>/</code> und <code>%</code>.</li>
+<li>Schreibe die Ausgabe als <strong>eine</strong> <code>WriteLine</code>-Zeile mit <code>+</code>. Notiere in ein bis zwei Sätzen, warum hier keine Klammern nötig sind – nutze die Prioritätentabelle aus Abschnitt 6.4.</li>
+<li>Prüfe mit den Testfällen 1 bis 5 die Zeile „Wechselgeld".</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Wechselgeld-Zeile für alle fünf Testfälle stimmt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Euro = <code>wechselgeld / 100</code>, Cent = <code>wechselgeld % 100</code>. Zum Einlesen genügt <code>Convert.ToInt32(Console.ReadLine())</code>; wer mag, nimmt das <code>TryParse</code>-Muster aus Kapitel 5.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Wechselgeld</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Preis in Cent: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Eingeworfen in Cent: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">eingeworfen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Convert</span><span class="p">.</span><span class="n">ToInt32</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">wechselgeld</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eingeworfen</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">preis</span><span class="p">;</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Wechselgeld: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wechselgeld</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wechselgeld</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Cent&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Zu 5: <code>/</code> und <code>%</code> (Rang 3) binden stärker als <code>+</code> (Rang 4). Zuerst werden also <code>wechselgeld / 100</code> und <code>wechselgeld % 100</code> ausgerechnet, erst danach wird von links nach rechts verkettet. Klammern wie in <code>(wechselgeld / 100)</code> sind erlaubt und machen die Absicht sichtbar.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Münzen zerlegen und mitzählen · 40 min</summary>
+<ol>
+<li>Lege eine Variable <code>rest</code> an, die mit dem Wechselgeld startet.</li>
+<li>Berechne für jede der acht Münzsorten die Anzahl mit <code>/</code> und aktualisiere danach <code>rest</code> mit dem Verbundoperator <code>%=</code>.</li>
+<li>Gib die Anzahl jeder Münzsorte in einer eigenen Zeile aus (<code>2 Euro: 1</code> usw.).</li>
+<li>Zähle in einer Variable <code>anzahlMuenzen</code> mit, wie viele Münzen insgesamt herausgegeben werden – verwende dafür <code>+=</code>. Gib die Summe aus.</li>
+<li>Gib am Ende zur Kontrolle <code>rest</code> aus. Welcher Wert <strong>muss</strong> dort immer stehen, und warum?</li>
+<li>Prüfe mit den Testfällen 1 bis 5 jetzt auch die Münzen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> alle fünf Testfälle die erwarteten Münzen liefern.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Arbeite Sorte für Sorte: erst nur 2 € programmieren, starten, prüfen – dann die nächste. Die acht Blöcke sehen fast gleich aus; achte beim Kopieren darauf, wirklich <strong>beide</strong> Zahlen anzupassen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Neu nach der Wechselgeld-Zeile:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wechselgeld</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">zweiEuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">zweiEuro</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">einEuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">einEuro</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">fuenfzig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">fuenfzig</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">zwanzig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">zwanzig</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">zehn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">zehn</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">fuenf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">fuenf</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">zwei</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">zwei</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">eins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rest</span><span class="p">;</span>
+<span class="n">rest</span><span class="w"> </span><span class="o">%=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">eins</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;2 Euro: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">zweiEuro</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;1 Euro: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">einEuro</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;50 Cent: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fuenfzig</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;20 Cent: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">zwanzig</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;10 Cent: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">zehn</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;5 Cent: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fuenf</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;2 Cent: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">zwei</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;1 Cent: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eins</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Münzen gesamt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">anzahlMuenzen</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Rest: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rest</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Zu 5: <code>rest</code> muss am Ende <code>0</code> sein – jede ganze Zahl von Cent lässt sich mit 1-Cent-Münzen vollständig auszahlen.</p>
+<p>Münzen gesamt in den Testfällen: Fall 1 → 6, Fall 2 → 0, Fall 3 → 2, Fall 4 → 6, Fall 5 → 3.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Statusanzeigen mit Wahrheitswerten · 30 min</summary>
+<p>Der Automat hat Kontrolllämpchen. Berechne jedes als <code>bool</code>-Variable und gib es aus:</p>
+<ol>
+<li><code>genug</code> – wurde mindestens der Preis eingeworfen?</li>
+<li><code>passend</code> – wurde genau der Preis eingeworfen?</li>
+<li><code>nurEuro</code> – gibt es Wechselgeld <strong>und</strong> besteht es nur aus ganzen Euro?</li>
+<li><code>wenigeMuenzen</code> – wurde genug eingeworfen <strong>und</strong> werden höchstens drei Münzen herausgegeben?</li>
+<li><code>hinweisAnzeigen</code> – leuchtet, wenn <strong>nicht</strong> passend gezahlt wurde <strong>oder</strong> mehr als fünf Münzen herauskommen.</li>
+<li>Fülle für die Testfälle 1 bis 5 <strong>vor dem Start</strong> eine Tabelle mit den erwarteten fünf Werten aus und vergleiche dann.</li>
+<li>Schreibe <code>nurEuro</code> ohne Klammern und notiere, in welcher Reihenfolge C# die Operatoren auswertet.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> deine vorhergesagten Wahrheitswerte in allen fünf Testfällen mit der Ausgabe übereinstimmen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>„Nur ganze Euro" heißt: Der Rest beim Teilen durch 100 ist 0. Denke an den Unterschied zwischen <code>=</code> (zuweisen) und <code>==</code> (vergleichen).</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">genug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eingeworfen</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">preis</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">passend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eingeworfen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">preis</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">nurEuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wechselgeld</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">wechselgeld</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">wenigeMuenzen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">genug</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">hinweisAnzeigen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">passend</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Genug eingeworfen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">genug</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Passend gezahlt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">passend</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Nur Euro-Münzen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nurEuro</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Wenige Münzen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wenigeMuenzen</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hinweis anzeigen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">hinweisAnzeigen</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Wechselgeld</th>
+<th>Münzen</th>
+<th>genug</th>
+<th>passend</th>
+<th>nurEuro</th>
+<th>wenigeMuenzen</th>
+<th>hinweisAnzeigen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>385</td>
+<td>6</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>True</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>False</td>
+</tr>
+<tr>
+<td>3</td>
+<td>400</td>
+<td>2</td>
+<td>True</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>4</td>
+<td>99</td>
+<td>6</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+</tr>
+<tr>
+<td>5</td>
+<td>80</td>
+<td>3</td>
+<td>True</td>
+<td>False</td>
+<td>False</td>
+<td>True</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<p>Zu 7: In <code>wechselgeld &gt; 0 &amp;&amp; wechselgeld % 100 == 0</code> wird zuerst <code>%</code> ausgewertet (Rang 3), dann <code>&gt;</code> (Rang 5), dann <code>==</code> (Rang 6) und zuletzt <code>&amp;&amp;</code> (Rang 7) – „Rechnen vor Vergleichen vor Logik".</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Grenzfall, Selbst-Review und Abschluss-Check · 35 min</summary>
+<ol>
+<li><strong>Grenzfall (10 min):</strong> Führe Testfall 6 durch (Preis 200, eingeworfen 150). Notiere die komplette Ausgabe. Welche Zeilen sind fachlich unsinnig – und welches Lämpchen zeigt trotzdem zuverlässig an, dass etwas nicht stimmt?</li>
+<li>Erkläre mit den Regeln für <code>/</code> und <code>%</code> bei negativen Zahlen (Abschnitt 6.1), wie die negative Münzanzahl zustande kommt.</li>
+<li><strong>Selbst-Review (15 min):</strong> Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, prüfe ihn anhand der Checkliste und behebe, was dir auffällt:</li>
+<li>Wird ausschließlich mit ganzen Zahlen gerechnet?</li>
+<li>Stimmen in jedem Münzblock <strong>beide</strong> Zahlen überein (z. B. <code>/ 50</code> und <code>%= 50</code>)?</li>
+<li>Sind die <code>bool</code>-Variablen so benannt, dass man die Bedeutung ohne Kommentar versteht?</li>
+<li>Ist die Testtabelle vollständig ausgefüllt?</li>
+<li><strong>Abschluss-Check (10 min):</strong> Denke dir einen siebten Testfall aus, rechne ihn zuerst von Hand und prüfe dann das Programm. Hake danach ab: Pseudocode liegt vor, die Testtabelle ist vollständig, das Programm <code>Wechselgeld</code> läuft und baut ohne Warnungen.</li>
+</ol>
+<p><strong>Reflexion:</strong> Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<p><strong>Fertig, wenn:</strong> deine Testtabelle sieben ausgefüllte Zeilen hat, du Testfall 6 erklären kannst und deine Reflexion notiert ist.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ausgabe für Preis 200, eingeworfen 150:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code>Wechselgeld: 0 Euro -50 Cent
+2 Euro: 0
+1 Euro: 0
+50 Cent: -1
+20 Cent: 0
+10 Cent: 0
+5 Cent: 0
+2 Cent: 0
+1 Cent: 0
+Münzen gesamt: -1
+Rest: 0
+Genug eingeworfen: False
+Passend gezahlt: False
+Nur Euro-Münzen: False
+Wenige Münzen: False
+Hinweis anzeigen: True
+</code></pre></div></td></tr></table></div>
+<p>Das Wechselgeld ist <code>-50</code>. Die Ganzzahldivision schneidet zur Null hin ab (<code>-50 / 200</code> ist <code>0</code>, <code>-50 / 50</code> ist <code>-1</code>), und bei <code>%</code> behält der Rest das Vorzeichen der linken Zahl (<code>-50 % 200</code> ist <code>-50</code>, <code>-50 % 50</code> ist <code>0</code>). So entsteht „minus eine 50-Cent-Münze".</p>
+<p>Zuverlässig ist <code>genug</code>: Es ist <code>False</code>. Ein echter Automat dürfte in diesem Fall gar nicht erst rechnen – dafür brauchst du die <strong>Verzweigungen aus Kapitel 7</strong>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Beträge in Euro eingeben · 20 min</summary>
+<p>Kundinnen denken in Euro, nicht in Cent.</p>
+<ol>
+<li>Ändere die Eingabe so, dass Preis und eingeworfener Betrag als Kommazahl in Euro eingegeben werden (z. B. <code>1,15</code>). Lies sie als <code>decimal</code> ein (<code>decimal.Parse</code>, siehe Kapitel 5) und rechne sie in Cent um: mit 100 multiplizieren und das Ergebnis mit einem Cast in <code>int</code> umwandeln. Der Rest des Programms bleibt unverändert.</li>
+<li>Teste mit <code>1,15</code> und <code>5</code>.</li>
+<li>Experiment: Lies den Preis testweise als <code>double</code> ein und gib <code>(int)(preisEuro * 100)</code> aus. Was kommt bei <code>1,15</code> heraus?</li>
+<li>Erkläre das Ergebnis mit Abschnitt 4.3.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> <code>1,15</code> und <code>5</code> dasselbe Ergebnis liefern wie Testfall 1.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Preis in Euro (z. B. 1,15): &quot;</span><span class="p">);</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">preisEuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">decimal</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">preis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">preisEuro</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Eingeworfen in Euro: &quot;</span><span class="p">);</span>
+<span class="kt">decimal</span><span class="w"> </span><span class="n">eingeworfenEuro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">decimal</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">eingeworfen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">eingeworfenEuro</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Die grüne Wellenlinie bei <code>Parse(Console.ReadLine())</code> ist die Warnung aus Abschnitt 5.5; mit <code>Console.ReadLine() ?? ""</code> verschwindet sie.</p>
+<p>Zu 3 und 4: Mit <code>double</code> ergibt <code>1,15 * 100</code> intern <code>114,99999999999999</code> – der Cast schneidet ab, heraus kommt <strong>114</strong> statt 115. <code>double</code> kann viele Dezimalbrüche nicht exakt darstellen; <code>decimal</code> rechnet dezimal und liefert genau <code>115,00</code>. Deshalb gehört Geld in <code>decimal</code> – oder gleich in ganze Cent.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Kurzschluss als Schutz · 15 min</summary>
+<p>Ein weiteres Lämpchen soll leuchten, wenn der <strong>Durchschnittswert pro Münze</strong> mindestens 50 Cent beträgt.</p>
+<ol>
+<li>Berechne <code>grosseMuenzen</code> als <code>bool</code>: Wechselgeld geteilt durch Anzahl der Münzen ist mindestens 50.</li>
+<li>Teste mit Testfall 2 (passend gezahlt). Was passiert, und warum?</li>
+<li>Ergänze eine <strong>Schutzbedingung</strong> mit <code>&amp;&amp;</code>, sodass das Programm nicht mehr abstürzt (Abschnitt 6.3).</li>
+<li>Vertausche die beiden Seiten von <code>&amp;&amp;</code> und teste Testfall 2 noch einmal. Erkläre den Unterschied.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> Testfall 2 <code>False</code> ausgibt, ohne abzustürzen.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">grosseMuenzen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">wechselgeld</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">anzahlMuenzen</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Große Münzen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">grosseMuenzen</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Zu 2: Ohne Schutzbedingung wird in Testfall 2 durch <code>0</code> geteilt – das Programm bricht mit einer <code>DivideByZeroException</code> ab.</p>
+<p>Zu 3 und 4: Steht <code>anzahlMuenzen != 0</code> <strong>links</strong>, ist das Ergebnis bei 0 Münzen schon <code>false</code>, und die Division rechts wird wegen der Kurzschlussauswertung gar nicht mehr ausgeführt. Vertauscht man die Seiten, wird zuerst dividiert – der Absturz ist wieder da.</p>
+<p>Ergebnisse: Fall 1 → <code>True</code> (385 / 6 = 64), Fall 2 → <code>False</code>, Fall 3 → <code>True</code> (200), Fall 4 → <code>False</code> (16), Fall 5 → <code>False</code> (80 / 3 = 26).</p>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 6 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Was ist der Wert von `double x = 9 / 2;`?&quot;, &quot;options&quot;: [&quot;4,5&quot;, &quot;4 – die Division läuft ganzzahlig, erst danach wird in double umgewandelt&quot;, &quot;5 – es wird gerundet&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Beide Operanden sind `int`, also wird ganzzahlig gerechnet (4). Dass links `double` steht, ändert daran nichts. Abhilfe: `9 / 2.0` oder ein Cast.&quot;}, {&quot;q&quot;: &quot;`int a = 3; int b = a++;` – welche Werte haben `a` und `b` danach?&quot;, &quot;options&quot;: [&quot;a = 4, b = 4&quot;, &quot;a = 3, b = 4&quot;, &quot;a = 4, b = 3&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Postfix: Erst wird der alte Wert (3) an `b` übergeben, danach wird `a` auf 4 erhöht.&quot;}, {&quot;q&quot;: &quot;Was ergibt `2 + 3 * 4 &gt; 10 &amp;&amp; false`?&quot;, &quot;options&quot;: [&quot;`true`&quot;, &quot;`false`&quot;, &quot;`14`&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Erst Punktrechnung (12), dann Strichrechnung (14), dann der Vergleich (true), zuletzt `true &amp;&amp; false` = false.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen zur Kurzschlussauswertung stimmen?&quot;, &quot;options&quot;: [&quot;Bei `a &amp;&amp; b` wird `b` nicht ausgewertet, wenn `a` false ist&quot;, &quot;Bei `a || b` wird `b` nicht ausgewertet, wenn `a` true ist&quot;, &quot;Bei `a &amp;&amp; b` wird `b` nicht ausgewertet, wenn `a` true ist&quot;, &quot;Kurzschluss gibt es nur bei Zahlen&quot;], &quot;correct&quot;: [0, 1], &quot;explain&quot;: &quot;C# hört auf, sobald das Ergebnis feststeht: `false &amp;&amp; …` ist immer false, `true || …` ist immer true.&quot;}, {&quot;q&quot;: &quot;Du bist unsicher, in welcher Reihenfolge ein langer Ausdruck ausgewertet wird. Was ist die beste Lösung?&quot;, &quot;options&quot;: [&quot;Ausprobieren, bis das Ergebnis passt&quot;, &quot;Die Prioritätentabelle auswendig lernen&quot;, &quot;Klammern setzen, damit die Reihenfolge eindeutig sichtbar ist&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Klammern haben die höchste Priorität und machen deine Absicht für alle lesbar – auch für dich selbst in drei Monaten.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel5/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 5 – Konvertierungen und Null-Werte">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 5 – Konvertierungen und Null-Werte
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel7/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 7 – Verzweigungen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 7 – Verzweigungen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

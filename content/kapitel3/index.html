@@ -1,0 +1,2537 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel2/">
+      
+      
+        <link rel="next" href="../kapitel4/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 3 – Grundgerüst und Syntax - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-3-grundgerust-und-syntax" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 3 – Grundgerüst und Syntax
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-vom-projekt-zum-grundgerust" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Vom Projekt zum Grundgerüst
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Vom Projekt zum Grundgerüst">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#projektmappe-projekt-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      Projektmappe, Projekt, Assembly
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#das-grundgerust-zeile-fur-zeile" class="md-nav__link">
+    <span class="md-ellipsis">
+      Das Grundgerüst Zeile für Zeile
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-using-direktiven-und-namensraume" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 using-Direktiven und Namensräume
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 using-Direktiven und Namensräume">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#implizite-usings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Implizite usings
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-die-wichtigsten-syntaxregeln" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Die wichtigsten Syntaxregeln
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Die wichtigsten Syntaxregeln">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gro-und-klein-sind-verschiedene-buchstaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      Groß und klein sind verschiedene Buchstaben
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#das-semikolon-beendet-die-anweisung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Das Semikolon beendet die Anweisung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#klammern-bilden-blocke" class="md-nav__link">
+    <span class="md-ellipsis">
+      Klammern bilden Blöcke
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#einruckung-ist-fur-menschen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Einrückung ist für Menschen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-fehler-systematisch-beheben" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Fehler systematisch beheben
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4 Fehler systematisch beheben">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#drei-arten-von-fehlern" class="md-nav__link">
+    <span class="md-ellipsis">
+      Drei Arten von Fehlern
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#die-fehlerliste-lesen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die Fehlerliste lesen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vorgehen-in-funf-schritten" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vorgehen in fünf Schritten
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-bezeichner-und-schlusselworter" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Bezeichner und Schlüsselwörter
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Bezeichner und Schlüsselwörter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schlusselworter-gehoren-der-sprache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schlüsselwörter gehören der Sprache
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bezeichner-vergibst-du" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bezeichner vergibst du
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konventionen-was-der-compiler-nicht-pruft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Konventionen: Was der Compiler nicht prüft
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-literale" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Literale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-kommentare" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Kommentare
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.7 Kommentare">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gute-und-uberflussige-kommentare" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gute und überflüssige Kommentare
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-vorubergehend-abschalten" class="md-nav__link">
+    <span class="md-ellipsis">
+      Code vorübergehend abschalten
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-3-grundgerust-und-syntax">Kapitel 3 – Grundgerüst und Syntax<a class="headerlink" href="#kapitel-3-grundgerust-und-syntax" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Erklären, wie <strong>Projektmappe</strong>, <strong>Projekt</strong> und <strong>Assembly</strong> zusammenhängen</li>
+<li>Das <strong>Grundgerüst</strong> eines C#-Programms erläutern: <code>namespace</code>, <code>class</code>, <code>Main</code> und die Rolle von <code>using</code>-Direktiven</li>
+<li><strong>Groß-/Kleinschreibung</strong>, <strong>Semikolons</strong> und <strong>geschweifte Klammern</strong> korrekt einsetzen</li>
+<li>Typische <strong>Syntaxfehler</strong> erkennen und mit der Fehlerliste <strong>systematisch beheben</strong></li>
+<li><strong>Bezeichner</strong>, <strong>Schlüsselwörter</strong>, <strong>Literale</strong> und <strong>Kommentare</strong> (<code>//</code>, <code>/* */</code>) richtig verwenden</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Öffne parallel dein Projekt aus Kapitel 2 und <strong>probiere die Beispiele aus</strong> – auch die fehlerhaften.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong>. Im <strong>Praxis-Teil</strong> arbeitest du danach mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Um die eine Zeile <code>Console.WriteLine("Hello, World!");</code> herum hat Visual Studio etwa zehn weitere Zeilen erzeugt.
+<strong>Schreib in den Chat:</strong> Welches Wort darin kommt dir bekannt vor, welches wirkt völlig fremd – und wozu könnte es da sein?</p>
+</div>
+<hr />
+<h2 id="31-vom-projekt-zum-grundgerust">3.1 Vom Projekt zum Grundgerüst<a class="headerlink" href="#31-vom-projekt-zum-grundgerust" title="Permanent link">&para;</a></h2>
+<p>In Kapitel 2 hast du auf „Neues Projekt" geklickt und eine Zeile Code geschrieben. Auf der Festplatte liegt danach aber nicht eine Datei, sondern ein ganzer Ordner voller Dateien. Wer weiß, was davon wozu da ist, findet sich in jedem fremden Projekt zurecht – und weiß, was er weitergeben muss und was nicht.</p>
+<h3 id="projektmappe-projekt-assembly">Projektmappe, Projekt, Assembly<a class="headerlink" href="#projektmappe-projekt-assembly" title="Permanent link">&para;</a></h3>
+<p>Ein Programm besteht in der Praxis selten aus einer einzigen Datei. Visual Studio ordnet deshalb alles in zwei Ebenen: Die <strong>Projektmappe</strong> (englisch <em>Solution</em>) ist die Klammer um alles, was zusammengehört. Ein <strong>Projekt</strong> darin ist die Bauanleitung für genau <strong>ein</strong> Programm oder eine Bibliothek.</p>
+<table>
+<thead>
+<tr>
+<th>Datei / Ordner</th>
+<th>Was es ist</th>
+<th>Wer es anfasst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.sln</code> (in neueren Versionen <code>.slnx</code>)</td>
+<td><strong>Projektmappe</strong>: Liste der zugehörigen Projekte</td>
+<td>Visual Studio – per Doppelklick öffnest du damit alles</td>
+</tr>
+<tr>
+<td><code>.csproj</code></td>
+<td><strong>Projekt</strong>: Bauanleitung (Ziel-Framework, Einstellungen)</td>
+<td>meist Visual Studio</td>
+</tr>
+<tr>
+<td><code>Program.cs</code></td>
+<td><strong>Quellcode</strong> – hier schreibst du</td>
+<td>du</td>
+</tr>
+<tr>
+<td><code>bin</code></td>
+<td>Ergebnis des Builds: die <strong>Assembly</strong></td>
+<td>der Compiler</td>
+</tr>
+<tr>
+<td><code>obj</code></td>
+<td>Zwischendateien des Compilers</td>
+<td>der Compiler</td>
+</tr>
+</tbody>
+</table>
+<p>Beim Build entsteht aus allen <code>.cs</code>-Dateien eines Projekts die <strong>Assembly</strong> – eine <code>.dll</code>- bzw. <code>.exe</code>-Datei mit dem IL-Code aus Kapitel 1. Sie liegt im Ordner <code>bin</code> (genauer: <code>bin\Debug\net8.0</code>). Die Ordner <code>bin</code> und <code>obj</code> darfst du jederzeit löschen: Der nächste Build erzeugt sie neu.</p>
+<details class="info">
+<summary>Exkurs: Was steht in der .csproj-Datei?</summary>
+<p>Ein Doppelklick auf das Projekt im Projektmappen-Explorer zeigt die Datei. Sie ist erstaunlich kurz:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">&lt;Project</span><span class="w"> </span><span class="na">Sdk=</span><span class="s">&quot;Microsoft.NET.Sdk&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;PropertyGroup&gt;</span>
+<span class="w">    </span><span class="nt">&lt;OutputType&gt;</span>Exe<span class="nt">&lt;/OutputType&gt;</span>
+<span class="w">    </span><span class="nt">&lt;TargetFramework&gt;</span>net8.0<span class="nt">&lt;/TargetFramework&gt;</span>
+<span class="w">    </span><span class="nt">&lt;ImplicitUsings&gt;</span>enable<span class="nt">&lt;/ImplicitUsings&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Nullable&gt;</span>enable<span class="nt">&lt;/Nullable&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/PropertyGroup&gt;</span>
+<span class="nt">&lt;/Project&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p><code>OutputType</code> sagt: Es entsteht ein startbares Programm. <code>TargetFramework</code> legt die .NET-Version fest. <code>ImplicitUsings</code> begegnet dir in Abschnitt 3.2, <code>Nullable</code> in Kapitel 5 – es ist für die grüne Wellenlinie bei <code>Console.ReadLine()</code> verantwortlich.</p>
+</details>
+<h3 id="das-grundgerust-zeile-fur-zeile">Das Grundgerüst Zeile für Zeile<a class="headerlink" href="#das-grundgerust-zeile-fur-zeile" title="Permanent link">&para;</a></h3>
+<p>Der Quellcode selbst ist wie eine Matrjoschka aufgebaut – jede Hülle steckt in der nächstgrößeren:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">ErstesProgramm</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo Welt!&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Zeile 1 – <code>using</code>-Direktive:</strong> macht Namen aus dem Namensraum <code>System</code> direkt nutzbar (Abschnitt 3.2).</li>
+<li><strong>Zeile 3 – <code>namespace</code>:</strong> ein „Nachname" für deinen Code, der Namenskonflikte verhindert. Visual Studio nimmt dafür den Projektnamen.</li>
+<li><strong>Zeile 5 – <code>class Program</code>:</strong> In C# steht jeder Code in einer Klasse. Was Klassen wirklich können, lernst du in der Objektorientierung – vorerst ist <code>Program</code> einfach der Behälter für <code>Main</code>.</li>
+<li><strong>Zeile 7 – <code>Main</code>:</strong> der <strong>Einstiegspunkt</strong>. Hier beginnt das Programm – immer, egal wo die Methode in der Datei steht.</li>
+<li><strong>Zeile 9 – Anweisung:</strong> Hier steht dein eigentlicher Code.</li>
+<li><strong><code>{</code> und <code>}</code></strong> bilden <strong>Blöcke</strong> und zeigen, was wozu gehört.</li>
+</ul>
+<p>Die Wörter rund um <code>Main</code> musst du vorerst nur wiedererkennen. Damit sie nicht wie Zauberformeln wirken:</p>
+<table>
+<thead>
+<tr>
+<th>Wort</th>
+<th>Bedeutung in einem Satz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>internal</code></td>
+<td>Die Klasse ist nur innerhalb dieses Projekts sichtbar.</td>
+</tr>
+<tr>
+<td><code>static</code></td>
+<td><code>Main</code> lässt sich direkt aufrufen, ohne dass vorher ein Objekt erzeugt wird.</td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td><code>Main</code> gibt kein Ergebnis zurück (mehr dazu in Kapitel 9).</td>
+</tr>
+<tr>
+<td><code>string[] args</code></td>
+<td>Texte, die man dem Programm beim Start mitgeben könnte – wir nutzen sie nicht.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Und die Kurzform aus Kapitel 1?</p>
+<p>Seit C# 9 darf man das Gerüst weglassen (<strong>Top-Level-Statements</strong>); der Compiler ergänzt es unsichtbar. Wir verwenden die klassische Form, weil sie zeigt, was wirklich passiert. Wo Beispiele das Gerüst aus Platzgründen weglassen, gilt: <strong>Der Code steht in <code>Main</code>.</strong></p>
+</div>
+<details class="info">
+<summary>Exkurs: Top-Level-Statements genauer</summary>
+<p>Lässt du beim Anlegen das Häkchen „Keine Anweisungen der obersten Ebene verwenden" weg, besteht <code>Program.cs</code> nur aus einer Zeile: <code>Console.WriteLine("Hello, World!");</code>. Der Compiler baut daraus beim Build selbst eine Klasse mit einer Einstiegsmethode – das Programm ist also dasselbe, du siehst das Gerüst nur nicht.</p>
+<p>Zwei Regeln gelten dabei: Nur <strong>eine</strong> Datei im Projekt darf solche losen Anweisungen enthalten, und sie müssen <strong>vor</strong> allen eigenen Klassen stehen. Für kleine Werkzeuge ist die Kurzform praktisch. In größeren Projekten, in älterem Code und in Prüfungsaufgaben triffst du fast immer auf die klassische Form.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;cloze&quot;, &quot;title&quot;: &quot;Das Grundgerüst ergänzen&quot;, &quot;prompt&quot;: &quot;Fülle die Lücken, sodass ein vollständiges C#-Programm entsteht.&quot;, &quot;code&quot;: &quot;[[using]] System;\n\n[[namespace]] MeinProjekt\n{\n    internal [[class]] Program\n    {\n        [[static]] void [[Main]](string[] args)\n        {\n            Console.WriteLine(\&quot;Hallo Welt!\&quot;)[[;]]\n        }\n    }\n}\n&quot;, &quot;explain&quot;: &quot;`using` bindet den Namensraum ein, `namespace` und `class` bilden die äußeren Hüllen, `static void Main` ist der Einstiegspunkt – mit großem M. Jede Anweisung endet mit einem Semikolon.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="32-using-direktiven-und-namensraume">3.2 using-Direktiven und Namensräume<a class="headerlink" href="#32-using-direktiven-und-namensraume" title="Permanent link">&para;</a></h2>
+<p>Die .NET-Klassenbibliothek enthält Tausende Klassen – und jedes Team schreibt eigene dazu. Früher oder später wollen zwei Leute ihre Klasse <code>Kunde</code> oder <code>Datei</code> nennen. Wie hält der Compiler die beiden auseinander?</p>
+<p>Die Antwort sind <strong>Namensräume</strong>: Klassen werden einsortiert wie Dateien in Ordner. Zwei Dateien dürfen gleich heißen, solange sie in verschiedenen Ordnern liegen. Die Klasse <code>Console</code> liegt im Namensraum <code>System</code>; ihr vollständiger Name lautet deshalb <code>System.Console</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Mit using</label><label for="__tabbed_1_2">Ohne using – voll qualifiziert</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">System</span><span class="p">.</span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Eine <code>using</code>-Direktive ist also nur eine <strong>Abkürzung</strong>: Sie sagt dem Compiler, in welchen Namensräumen er nach einem Namen suchen soll. Sie steht ganz oben in der Datei, vor dem <code>namespace</code>. Ein verbreitetes Missverständnis: <code>using</code> <strong>lädt, installiert oder kopiert nichts</strong> – es erspart dir nur Schreibarbeit.</p>
+<p>Fehlt die passende Direktive, kennt der Compiler den kurzen Namen nicht und meldet <strong>CS0103</strong> („Der Name ‚Console' ist im aktuellen Kontext nicht vorhanden"). Visual Studio bietet dann über die Glühbirne am Zeilenrand an, die fehlende <code>using</code>-Zeile einzufügen.</p>
+<h3 id="implizite-usings">Implizite usings<a class="headerlink" href="#implizite-usings" title="Permanent link">&para;</a></h3>
+<p>Im Code, den Visual Studio für ein neues Projekt erzeugt, fehlt <code>using System;</code> – und <code>Console</code> funktioniert trotzdem. Der Grund ist die Einstellung <strong>implizite usings</strong>: Neue Projekte binden eine Handvoll häufiger Namensräume, darunter <code>System</code>, automatisch in jede Datei ein.</p>
+<p>Schreibst du die Zeile trotzdem hin, schadet das nicht; Visual Studio zeigt sie lediglich ausgegraut als überflüssig an. In älteren Projekten und in Prüfungsaufgaben steht <code>using System;</code> fast immer da – du solltest die Zeile also lesen und erklären können.</p>
+<hr />
+<h2 id="33-die-wichtigsten-syntaxregeln">3.3 Die wichtigsten Syntaxregeln<a class="headerlink" href="#33-die-wichtigsten-syntaxregeln" title="Permanent link">&para;</a></h2>
+<p>Ein Mensch versteht den Satz „Ich habe gestern Brot gekauft" auch dann, wenn ein Komma fehlt oder ein Wort kleingeschrieben ist. Ein Compiler nicht. <strong>Syntax</strong> ist die Grammatik der Sprache, und der Compiler ist dabei unerbittlich: Ein falsches Zeichen genügt, und das Programm wird nicht erstellt.</p>
+<p>Das klingt streng, ist aber ein Vorteil: Weil es nur <strong>eine</strong> gültige Schreibweise gibt, kann der Compiler nie raten, was du gemeint hast – und rät deshalb auch nie falsch.</p>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Richtig</th>
+<th>Falsch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Groß-/Kleinschreibung zählt</strong></td>
+<td><code>Console.WriteLine("Hi");</code></td>
+<td><code>console.writeline("Hi");</code></td>
+</tr>
+<tr>
+<td><strong>Jede Anweisung endet mit <code>;</code></strong></td>
+<td><code>int alter = 30;</code></td>
+<td><code>int alter = 30</code></td>
+</tr>
+<tr>
+<td><strong>Blöcke stehen in <code>{ }</code></strong>, jede Klammer wird geschlossen</td>
+<td><code>{ … }</code></td>
+<td><code>{ …</code></td>
+</tr>
+<tr>
+<td><strong>Kein <code>;</code> nach einem Blockkopf</strong></td>
+<td><code>class Program</code></td>
+<td><code>class Program;</code></td>
+</tr>
+<tr>
+<td><strong>Text steht in doppelten Anführungszeichen</strong></td>
+<td><code>"Hallo"</code></td>
+<td><code>'Hallo'</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="gro-und-klein-sind-verschiedene-buchstaben">Groß und klein sind verschiedene Buchstaben<a class="headerlink" href="#gro-und-klein-sind-verschiedene-buchstaben" title="Permanent link">&para;</a></h3>
+<p>Für C# sind <code>Main</code> und <code>main</code>, <code>Console</code> und <code>console</code>, <code>alter</code> und <code>Alter</code> jeweils <strong>zwei völlig verschiedene Namen</strong>. Das ist die häufigste Fehlerquelle der ersten Wochen. Verlass dich auf die Autovervollständigung: Tippe die ersten Buchstaben und übernimm den Vorschlag mit <span class="keys"><kbd class="key-tab">Tab</kbd></span> – dann stimmt die Schreibweise.</p>
+<h3 id="das-semikolon-beendet-die-anweisung">Das Semikolon beendet die Anweisung<a class="headerlink" href="#das-semikolon-beendet-die-anweisung" title="Permanent link">&para;</a></h3>
+<p>Eine <strong>Anweisung</strong> ist ein einzelner Befehl, etwa eine Ausgabe oder eine Berechnung. Ihr Ende markiert nicht der Zeilenumbruch, sondern das Semikolon – so wie der Punkt einen Satz beendet. Deshalb darf eine lange Anweisung über mehrere Zeilen gehen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Dieser Text ist ziemlich lang, &quot;</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                  </span><span class="s">&quot;deshalb geht die Anweisung in der nächsten Zeile weiter.&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Kein Semikolon steht dagegen hinter Zeilen, die einen <strong>Block eröffnen</strong> – also nach <code>namespace …</code>, <code>class …</code> oder <code>static void Main(…)</code>. Dort folgt direkt die öffnende Klammer.</p>
+<h3 id="klammern-bilden-blocke">Klammern bilden Blöcke<a class="headerlink" href="#klammern-bilden-blocke" title="Permanent link">&para;</a></h3>
+<p>Geschweifte Klammern fassen zusammen, was zusammengehört: alle Anweisungen von <code>Main</code>, alle Methoden einer Klasse. Zu jeder <code>{</code> gehört genau eine <code>}</code>. Klickst du in Visual Studio neben eine Klammer, wird ihr Gegenstück hervorgehoben – so findest du schnell heraus, welche fehlt.</p>
+<h3 id="einruckung-ist-fur-menschen">Einrückung ist für Menschen<a class="headerlink" href="#einruckung-ist-fur-menschen" title="Permanent link">&para;</a></h3>
+<p>Leerzeichen, Zeilenumbrüche und <strong>Einrückungen</strong> sind dem Compiler egal. Beide Fassungen unten sind für ihn dasselbe Programm:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Unformatiert</label><label for="__tabbed_2_2">Formatiert</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">){</span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Welt&quot;</span><span class="p">);}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Welt&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Für dich ist der Unterschied gewaltig: Nur in der zweiten Fassung siehst du auf einen Blick, wo <code>Main</code> beginnt und endet. Halte dich an die Regel: <strong>nach jeder <code>{</code> eine Stufe einrücken, vor der <code>}</code> wieder zurück.</strong> Visual Studio räumt mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-k">K</kbd></span> gefolgt von <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span> das ganze Dokument für dich auf.</p>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Fünf Verstöße gegen die Syntaxregeln&quot;, &quot;prompt&quot;: &quot;In dieser Methode stecken fünf Syntaxfehler. Finde die betroffenen Zeilen.&quot;, &quot;code&quot;: &quot;static void Main(string[] args);\n{\n    string name = \&quot;Ada\&quot;\n    console.WriteLine(\&quot;Hallo \&quot; + name);\n    Console.Writeline(\&quot;Wie geht es dir?\&quot;);\n    Console.WriteLine(&#x27;Bis bald!&#x27;);\n}\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 1, &quot;explain&quot;: &quot;Nach einem Blockkopf steht **kein** Semikolon – hier folgt direkt die `{`.&quot;}, {&quot;line&quot;: 3, &quot;explain&quot;: &quot;Das Semikolon am Ende der Anweisung fehlt (CS1002).&quot;}, {&quot;line&quot;: 4, &quot;explain&quot;: &quot;`console` muss großgeschrieben werden: `Console`. C# unterscheidet Groß- und Kleinschreibung (CS0103).&quot;}, {&quot;line&quot;: 5, &quot;explain&quot;: &quot;Die Methode heißt `WriteLine` mit großem L – `Writeline` kennt die Klasse `Console` nicht.&quot;}, {&quot;line&quot;: 6, &quot;explain&quot;: &quot;Text steht in **doppelten** Anführungszeichen. Einfache sind nur für genau ein Zeichen erlaubt, z. B. `&#x27;A&#x27;`.&quot;}], &quot;explain&quot;: &quot;Vier dieser fünf Fehler sind reine Tipp- und Schreibweisenfehler – genau solche findet der Compiler zuverlässig für dich.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="34-fehler-systematisch-beheben">3.4 Fehler systematisch beheben<a class="headerlink" href="#34-fehler-systematisch-beheben" title="Permanent link">&para;</a></h2>
+<p>Fehler sind beim Programmieren kein Zeichen von Unfähigkeit, sondern Alltag – auch nach zwanzig Berufsjahren. Der Unterschied zwischen Anfängern und Profis liegt nicht in der Zahl der Fehler, sondern darin, wie schnell sie gefunden werden. Und das ist eine Frage der <strong>Methode</strong>, nicht des Talents.</p>
+<h3 id="drei-arten-von-fehlern">Drei Arten von Fehlern<a class="headerlink" href="#drei-arten-von-fehlern" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Fehlerart</th>
+<th>Wann fällt sie auf?</th>
+<th>Beispiel</th>
+<th>Wie findest du sie?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compilerfehler</strong></td>
+<td>beim Build – das Programm startet gar nicht</td>
+<td><code>Console.WriteLine("Hi")</code> ohne Semikolon</td>
+<td>Fehlerliste</td>
+</tr>
+<tr>
+<td><strong>Laufzeitfehler</strong></td>
+<td>während das Programm läuft – es bricht ab</td>
+<td><code>int.Parse</code> bekommt die Eingabe <code>abc</code></td>
+<td>Programm ausprobieren, auch mit „dummen" Eingaben</td>
+</tr>
+<tr>
+<td><strong>Logikfehler</strong></td>
+<td>gar nicht von selbst – das Programm läuft, rechnet aber falsch</td>
+<td><code>flaeche = laenge + breite</code> statt <code>*</code></td>
+<td>nur durch <strong>Testen</strong> mit bekannten Ergebnissen</td>
+</tr>
+</tbody>
+</table>
+<p>Compilerfehler sind die angenehmsten: Der Compiler zeigt mit dem Finger auf die Stelle. Logikfehler sind die teuersten, weil sie niemand meldet – im Zweifel bemerkt sie erst der Kunde auf der Rechnung.</p>
+<h3 id="die-fehlerliste-lesen">Die Fehlerliste lesen<a class="headerlink" href="#die-fehlerliste-lesen" title="Permanent link">&para;</a></h3>
+<p>Bei Compilerfehlern hilft die <strong>Fehlerliste</strong> (falls nicht sichtbar: Menü <em>Ansicht → Fehlerliste</em>): Sie nennt Code, Beschreibung, Datei und Zeile. Einträge mit gelbem Dreieck sind nur <strong>Warnungen</strong> – sie verhindern den Build nicht und dürfen vorerst stehen bleiben. Die häufigsten Fehlercodes:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meldung (sinngemäß)</th>
+<th>Typische Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CS1002</code></td>
+<td><code>; erwartet</code></td>
+<td>Semikolon vergessen</td>
+</tr>
+<tr>
+<td><code>CS1513</code></td>
+<td><code>} erwartet</code></td>
+<td>Schließende Klammer fehlt</td>
+</tr>
+<tr>
+<td><code>CS0103</code></td>
+<td>Der Name „x" ist im aktuellen Kontext nicht vorhanden</td>
+<td>Tippfehler, Groß-/Kleinschreibung, Variable nie deklariert</td>
+</tr>
+<tr>
+<td><code>CS1061</code>, <code>CS0117</code></td>
+<td>„Typ" enthält keine Definition für „x"</td>
+<td>Tippfehler hinter dem Punkt, z. B. <code>name.Lenght</code> oder <code>Console.Writeline</code></td>
+</tr>
+<tr>
+<td><code>CS0029</code></td>
+<td>Typ „string" kann nicht implizit in „int" konvertiert werden</td>
+<td>Text in eine Zahl-Variable geschrieben</td>
+</tr>
+<tr>
+<td><code>CS0165</code></td>
+<td>Verwendung der nicht zugewiesenen lokalen Variablen „x"</td>
+<td>Variable ohne Wert benutzt</td>
+</tr>
+<tr>
+<td><code>CS1012</code></td>
+<td>Zu viele Zeichen im Zeichenliteral</td>
+<td>Text in einfachen statt doppelten Anführungszeichen</td>
+</tr>
+<tr>
+<td><code>CS5001</code></td>
+<td>Das Programm enthält keine als Einstiegspunkt geeignete „Main"-Methode</td>
+<td><code>Main</code> falsch geschrieben, z. B. <code>main</code> – die Meldung hat <strong>keine</strong> Zeilenangabe</td>
+</tr>
+</tbody>
+</table>
+<p>Den Code musst du nicht auswendig kennen. Er ist aber der beste Suchbegriff: Wer <code>CS0103</code> in eine Suchmaschine tippt, landet direkt bei der Erklärung von Microsoft.</p>
+<h3 id="vorgehen-in-funf-schritten">Vorgehen in fünf Schritten<a class="headerlink" href="#vorgehen-in-funf-schritten" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Den obersten Fehler zuerst</strong> – ein einziger Fehler erzeugt oft viele Folgefehler.</li>
+<li>Meldung <strong>vollständig lesen</strong>, per Doppelklick zur Stelle springen.</li>
+<li>Steht dort nichts Auffälliges, <strong>eine Zeile darüber</strong> schauen: Ein fehlendes Semikolon bemerkt der Compiler oft erst in der Folgezeile.</li>
+<li><strong>Genau einen Fehler beheben</strong>, neu erstellen (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span>), wiederholen.</li>
+<li>Ist die Liste leer: <strong>testen</strong>, ob das Programm auch das Richtige tut.</li>
+</ol>
+<p>Warum nur ein Fehler pro Durchgang? Weil der Compiler nach dem ersten Fehler den Faden verlieren kann. Fehlt eine schließende Klammer, hält er alles Folgende für falsch – und meldet zwanzig Fehler, von denen neunzehn mit der einen Klammer verschwinden.</p>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<p>Ich teile meinen Bildschirm, ihr sagt im Chat voraus, was der Compiler meldet:</p>
+<ol>
+<li>Semikolon löschen → Build → Welcher Code, welche Zeile?</li>
+<li><code>Console</code> kleinschreiben → Build → Meldung vergleichen</li>
+<li>Die letzte <code>}</code> löschen → Wo meldet der Compiler den Fehler?</li>
+<li>Drei Fehler gleichzeitig einbauen und nach dem Vorgehen oben beheben</li>
+</ol>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Ein Programm, das sich nicht erstellen lässt&quot;, &quot;prompt&quot;: &quot;Die Fehlerliste zeigt vier Fehler. Finde die Zeilen – und überlege jeweils, welche Meldung der Compiler ausgibt.&quot;, &quot;code&quot;: &quot;using System\n\nnamespace Rechner\n{\n    internal class Program\n    {\n        static void main(string[] args)\n        {\n            int zahl = \&quot;7\&quot;;\n            int doppelt = Zahl * 2;\n            Console.WriteLine(\&quot;Das Doppelte: \&quot; + doppelt);\n        }\n    }\n}\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 1, &quot;explain&quot;: &quot;CS1002 – `; erwartet`. Auch eine using-Direktive endet mit einem Semikolon.&quot;}, {&quot;line&quot;: 7, &quot;explain&quot;: &quot;Der Einstiegspunkt heißt `Main` mit großem M. Mit `main` findet der Compiler keinen Einstiegspunkt (CS5001).&quot;}, {&quot;line&quot;: 9, &quot;explain&quot;: &quot;CS0029 – `\&quot;7\&quot;` ist ein Text-Literal und passt nicht in eine `int`-Variable. Richtig: `int zahl = 7;`&quot;}, {&quot;line&quot;: 10, &quot;explain&quot;: &quot;CS0103 – der Name `Zahl` existiert nicht. Die Variable heißt `zahl` (klein).&quot;}], &quot;explain&quot;: &quot;Nach dem Beheben gibt das Programm `Das Doppelte: 14` aus.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="35-bezeichner-und-schlusselworter">3.5 Bezeichner und Schlüsselwörter<a class="headerlink" href="#35-bezeichner-und-schlusselworter" title="Permanent link">&para;</a></h2>
+<p>In der Zeile <code>int alter = 30; // Jahre</code> stecken alle vier Grundbausteine der Sprache: das Schlüsselwort <code>int</code>, der Bezeichner <code>alter</code>, das Literal <code>30</code> und ein Kommentar. Die ersten beiden sind <strong>Wörter</strong> – der Unterschied: Das eine gehört der Sprache, das andere denkst du dir aus.</p>
+<h3 id="schlusselworter-gehoren-der-sprache">Schlüsselwörter gehören der Sprache<a class="headerlink" href="#schlusselworter-gehoren-der-sprache" title="Permanent link">&para;</a></h3>
+<p>Ein <strong>Schlüsselwort</strong> hat in C# eine feste Bedeutung: <code>int</code>, <code>class</code>, <code>static</code>, <code>void</code>, <code>namespace</code>, <code>using</code>, <code>true</code>. Es gibt knapp 80 davon, und sie sind <strong>reserviert</strong> – du darfst sie nicht als eigenen Namen verwenden. Visual Studio färbt sie blau, daran erkennst du sie sofort.</p>
+<h3 id="bezeichner-vergibst-du">Bezeichner vergibst du<a class="headerlink" href="#bezeichner-vergibst-du" title="Permanent link">&para;</a></h3>
+<p>Ein <strong>Bezeichner</strong> (englisch <em>Identifier</em>) ist ein Name, den jemand vergeben hat: für eine Variable, eine Methode, eine Klasse, einen Namensraum. <code>alter</code> hast du dir ausgedacht, <code>Main</code> und <code>WriteLine</code> haben andere festgelegt – Bezeichner sind es alle drei. Der Compiler verlangt:</p>
+<ul>
+<li>erlaubt sind <strong>Buchstaben, Ziffern und der Unterstrich</strong> <code>_</code></li>
+<li>das erste Zeichen darf <strong>keine Ziffer</strong> sein</li>
+<li><strong>keine</strong> Leerzeichen, Bindestriche oder Sonderzeichen</li>
+<li><strong>kein</strong> Schlüsselwort</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Bezeichner</th>
+<th>Gültig?</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anzahlKunden</code></td>
+<td>ja</td>
+<td>nur Buchstaben</td>
+</tr>
+<tr>
+<td><code>spieler2</code></td>
+<td>ja</td>
+<td>Ziffer steht nicht am Anfang</td>
+</tr>
+<tr>
+<td><code>_summe</code></td>
+<td>ja</td>
+<td>der Unterstrich zählt wie ein Buchstabe</td>
+</tr>
+<tr>
+<td><code>2fach</code></td>
+<td><strong>nein</strong></td>
+<td>beginnt mit einer Ziffer</td>
+</tr>
+<tr>
+<td><code>gesamt preis</code></td>
+<td><strong>nein</strong></td>
+<td>enthält ein Leerzeichen</td>
+</tr>
+<tr>
+<td><code>e-mail</code></td>
+<td><strong>nein</strong></td>
+<td>der Bindestrich wäre ein Minus</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td><strong>nein</strong></td>
+<td>Schlüsselwort</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konventionen-was-der-compiler-nicht-pruft">Konventionen: Was der Compiler nicht prüft<a class="headerlink" href="#konventionen-was-der-compiler-nicht-pruft" title="Permanent link">&para;</a></h3>
+<p>Für Bezeichner gelten zusätzlich <strong>Konventionen</strong>, die der Compiler nicht prüft, dein Team aber schon: lokale Variablen in <strong>camelCase</strong> (<code>gesamtPreis</code>), Klassen, Methoden und Namensräume in <strong>PascalCase</strong> (<code>Program</code>, <code>WriteLine</code>, <code>ErstesProgramm</code>) – und immer <strong>sprechende Namen</strong>: <code>anzahlKunden</code> statt <code>a</code>.</p>
+<p>Der Nutzen zeigt sich beim Lesen: Siehst du <code>WriteLine</code>, weißt du am großen Anfangsbuchstaben, dass es eine Methode ist. Siehst du <code>gesamtPreis</code>, ist es eine Variable. Einheitliche Schreibweisen sind wie eine gemeinsame Handschrift im Team.</p>
+<details class="info">
+<summary>Exkurs: Schlüsselwörter, die nur manchmal welche sind</summary>
+<p>Neben den reservierten Schlüsselwörtern kennt C# <strong>kontextuelle Schlüsselwörter</strong> wie <code>var</code>, <code>value</code> oder <code>async</code>. Sie haben nur an bestimmten Stellen eine Sonderbedeutung und dürfen sonst als Name dienen. So konnte Microsoft die Sprache erweitern, ohne dass alter Code mit einer Variable namens <code>value</code> plötzlich nicht mehr kompilierte.</p>
+<p>Und wer unbedingt ein reserviertes Wort als Namen braucht, stellt ein <code>@</code> davor: <code>@class</code> ist ein gültiger Bezeichner. Das braucht man fast nie – aber es erklärt, warum dir das Zeichen in fremdem Code begegnen kann.</p>
+</details>
+<hr />
+<h2 id="36-literale">3.6 Literale<a class="headerlink" href="#36-literale" title="Permanent link">&para;</a></h2>
+<p>Ein Programm braucht feste Werte: die 19 der Mehrwertsteuer, den Text einer Frage, ein Ja oder Nein. Ein solcher Wert, der <strong>direkt im Code steht</strong>, heißt <strong>Literal</strong>. An seiner Schreibweise erkennt der Compiler, um welche Art von Wert es sich handelt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">          </span><span class="c1">// ganze Zahl</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="mf">3.14</span><span class="p">);</span><span class="w">        </span><span class="c1">// Kommazahl – im Code mit Punkt</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Hallo&quot;</span><span class="p">);</span><span class="w">     </span><span class="c1">// Text (string) – doppelte Anführungszeichen</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="sc">&#39;A&#39;</span><span class="p">);</span><span class="w">         </span><span class="c1">// genau ein Zeichen (char) – einfache Anführungszeichen</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="k">true</span><span class="p">);</span><span class="w">        </span><span class="c1">// Wahrheitswert – Ausgabe: True</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Art</th>
+<th>Schreibweise</th>
+<th>Typische Fehler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ganze Zahl</td>
+<td><code>42</code>, <code>-7</code>, <code>0</code></td>
+<td>Tausenderpunkte: <code>1.000</code> ist für C# die Kommazahl Eins</td>
+</tr>
+<tr>
+<td>Kommazahl</td>
+<td><code>3.14</code>, <code>0.5</code></td>
+<td>Komma statt Punkt: <code>3,14</code> versteht der Compiler nicht als Zahl</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>"Hallo"</code>, <code>""</code> (leer)</td>
+<td>einfache statt doppelte Anführungszeichen (CS1012)</td>
+</tr>
+<tr>
+<td>Zeichen</td>
+<td><code>'A'</code>, <code>'7'</code>, <code>' '</code></td>
+<td>mehr als ein Zeichen zwischen den Strichen</td>
+</tr>
+<tr>
+<td>Wahrheitswert</td>
+<td><code>true</code>, <code>false</code></td>
+<td>Großschreibung: <code>True</code> kennt C# nicht</td>
+</tr>
+</tbody>
+</table>
+<p>Manche Zeichen lassen sich in einem Text nicht einfach hinschreiben – etwa ein Anführungszeichen, denn das würde den Text beenden. Dafür gibt es <strong>Escape-Sequenzen</strong>, die mit einem umgekehrten Schrägstrich beginnen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Sie sagte: \&quot;Hallo\&quot;&quot;</span><span class="p">);</span><span class="w">   </span><span class="c1">// Sie sagte: &quot;Hallo&quot;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Zeile 1\nZeile 2&quot;</span><span class="p">);</span><span class="w">       </span><span class="c1">// \n = Zeilenumbruch → zwei Zeilen</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Name:\tAda&quot;</span><span class="p">);</span><span class="w">             </span><span class="c1">// \t = Tabulator → Lücke bis zur nächsten Spalte</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;C:\\Projekte&quot;</span><span class="p">);</span><span class="w">           </span><span class="c1">// \\ = ein einzelner Schrägstrich: C:\Projekte</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Zahl oder Text?</p>
+<p><code>42</code> ist eine Zahl, mit der du rechnen kannst. <code>"42"</code> ist ein Text aus den Zeichen 4 und 2. <code>42 + 1</code> ergibt <code>43</code>, <code>"42" + 1</code> ergibt den Text <code>421</code>. Diese Unterscheidung wird in Kapitel 4 und 5 wichtig.</p>
+</div>
+<hr />
+<h2 id="37-kommentare">3.7 Kommentare<a class="headerlink" href="#37-kommentare" title="Permanent link">&para;</a></h2>
+<p>Code sagt dem Computer, <strong>was</strong> er tun soll. Warum er es tun soll, steht nirgends – es sei denn, jemand schreibt es dazu. Genau dafür sind <strong>Kommentare</strong> da: Notizen für Menschen, die der Compiler vollständig ignoriert.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Ein Zeilenkommentar reicht bis zum Ende der Zeile.</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w">   </span><span class="c1">// Er darf auch hinter einer Anweisung stehen.</span>
+
+<span class="cm">/* Ein Blockkommentar beginnt mit Schrägstrich-Stern</span>
+<span class="cm">   und reicht über beliebig viele Zeilen</span>
+<span class="cm">   bis zum Stern-Schrägstrich. */</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="gute-und-uberflussige-kommentare">Gute und überflüssige Kommentare<a class="headerlink" href="#gute-und-uberflussige-kommentare" title="Permanent link">&para;</a></h3>
+<p>Ein Kommentar, der nur wiederholt, was im Code ohnehin steht, kostet Lesezeit und veraltet schnell. Gute Kommentare erklären das <strong>Warum</strong> – also das, was man dem Code nicht ansieht:</p>
+<table>
+<thead>
+<tr>
+<th>Überflüssig</th>
+<th>Hilfreich</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>// setzt alter auf 18</code></td>
+<td><code>// gesetzliches Mindestalter für den Tarif</code></td>
+</tr>
+<tr>
+<td><code>// gibt Text aus</code></td>
+<td><code>// Leerzeile, damit die Tabelle lesbar bleibt</code></td>
+</tr>
+<tr>
+<td><code>// Variable für den Preis</code></td>
+<td><code>// Preis in Cent, um Rundungsfehler zu vermeiden</code></td>
+</tr>
+</tbody>
+</table>
+<p>Die beste Dokumentation sind ohnehin <strong>sprechende Namen</strong>: <code>mindestalter</code> braucht keinen Kommentar, <code>m</code> schon. Und ein <strong>falscher</strong> Kommentar ist schlimmer als gar keiner – wer Code ändert, muss den Kommentar daneben mitändern.</p>
+<h3 id="code-vorubergehend-abschalten">Code vorübergehend abschalten<a class="headerlink" href="#code-vorubergehend-abschalten" title="Permanent link">&para;</a></h3>
+<p>Mit <code>//</code> lässt sich eine Zeile auch stilllegen, ohne sie zu löschen („auskommentieren") – nützlich bei der Fehlersuche. Markiere die Zeilen und drücke <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-k">K</kbd></span> gefolgt von <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>; mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-k">K</kbd></span> gefolgt von <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-u">U</kbd></span> machst du es rückgängig. Auskommentierter Code sollte aber nicht auf Dauer im Programm bleiben.</p>
+<details class="info">
+<summary>Exkurs: Dokumentationskommentare mit ///</summary>
+<p>Tippst du über einer Methode drei Schrägstriche, erzeugt Visual Studio ein Gerüst wie <code>/// &lt;summary&gt; … &lt;/summary&gt;</code>. Das ist ein <strong>Dokumentationskommentar</strong>: Sein Text erscheint später als Tooltip, wenn jemand die Methode verwendet.</p>
+<p>Genau daher stammen die Erklärungen, die du siehst, wenn du mit der Maus über <code>WriteLine</code> fährst – die Entwickler von .NET haben sie so in den Code geschrieben. Ab Kapitel 9 kannst du deine eigenen Methoden auf dieselbe Weise beschreiben.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Was bleibt übrig, wenn der Compiler die Kommentare ignoriert?&quot;, &quot;code&quot;: &quot;// Console.WriteLine(\&quot;A\&quot;);\nConsole.WriteLine(\&quot;B\&quot;); // Console.WriteLine(\&quot;C\&quot;);\n/* Console.WriteLine(\&quot;D\&quot;);\nConsole.WriteLine(\&quot;E\&quot;); */\nConsole.WriteLine(\&quot;// F\&quot;);\n&quot;, &quot;answer&quot;: &quot;B\n// F\n&quot;, &quot;hint&quot;: &quot;Zwei der Zeilen werden wirklich ausgeführt. Innerhalb von Anführungszeichen beginnt kein Kommentar.&quot;, &quot;explain&quot;: &quot;Zeile 1 ist vollständig auskommentiert. In Zeile 2 wird nur der Teil vor `//` ausgeführt. Zeilen 3 und 4 liegen im Blockkommentar. In Zeile 5 stehen die Schrägstriche **innerhalb** eines Text-Literals – sie sind ganz normaler Text.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Das Grundgerüst erklären</summary>
+<p>Schreibe das Grundgerüst eines C#-Konsolenprogramms <strong>aus dem Gedächtnis</strong> auf (Papier oder leere Textdatei – ohne Visual Studio). Das Programm soll <code>Guten Morgen!</code> ausgeben.</p>
+<p>Erkläre anschließend in je <strong>einem Satz</strong>, wozu diese Bestandteile dienen:</p>
+<ol>
+<li><code>using System;</code></li>
+<li><code>namespace</code></li>
+<li><code>class Program</code></li>
+<li><code>static void Main(string[] args)</code></li>
+<li>die geschweiften Klammern</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Vergleiche danach mit Abschnitt 3.1.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Morgengruss</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Guten Morgen!&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><code>using System;</code> erlaubt es, Klassen aus dem Namensraum <code>System</code> – z. B. <code>Console</code> – ohne Vorsilbe zu schreiben.</li>
+<li><code>namespace</code> gibt dem eigenen Code einen Namensraum und verhindert Namenskonflikte.</li>
+<li><code>class Program</code> ist die Klasse, in der der Code steht; in C# liegt jeder Code in einer Klasse.</li>
+<li><code>Main</code> ist der Einstiegspunkt: Hier beginnt die Ausführung des Programms.</li>
+<li>Die geschweiften Klammern bilden Blöcke und zeigen, was zu Namensraum, Klasse und Methode gehört.</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Fehlerprotokoll führen</summary>
+<p>Lege ein neues Konsolenprojekt <code>Fehlersuche</code> an, lösche den gesamten Inhalt von <code>Program.cs</code> und tippe das folgende Programm <strong>genau so</strong> ab (nicht kopieren und nicht vorab korrigieren – schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Fehlersuche</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">stadt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Kassel&quot;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">einwohner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;200000&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Stadt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Stadt</span><span class="p">);</span>
+<span class="w">            </span><span class="n">console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Einwohner: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">einwohner</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fertig&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Behebe die Fehler nach dem <strong>Vorgehen aus Abschnitt 3.4</strong> – immer nur den obersten Fehler, dann neu erstellen. Führe dabei ein Protokoll:</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Fehlercode</th>
+<th>Meldung</th>
+<th>Zeile</th>
+<th>Ursache</th>
+<th>Behebung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>Tipp</summary>
+<p>Es sind sechs Fehler. Die Zahl der Meldungen in der Fehlerliste kann zwischendurch größer oder kleiner sein – lass dich davon nicht irritieren.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Fehlercode</th>
+<th>Meldung</th>
+<th>Zeile</th>
+<th>Ursache</th>
+<th>Behebung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CS1002</td>
+<td>; erwartet</td>
+<td>9</td>
+<td>Semikolon fehlt</td>
+<td><code>string stadt = "Kassel";</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>CS0029</td>
+<td>Typ „string" kann nicht implizit in „int" konvertiert werden</td>
+<td>10</td>
+<td>Text-Literal in <code>int</code>-Variable</td>
+<td><code>int einwohner = 200000;</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CS0103</td>
+<td>Der Name „Stadt" ist im aktuellen Kontext nicht vorhanden</td>
+<td>11</td>
+<td>Groß-/Kleinschreibung</td>
+<td><code>stadt</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>CS0103</td>
+<td>Der Name „console" ist im aktuellen Kontext nicht vorhanden</td>
+<td>12</td>
+<td>Groß-/Kleinschreibung</td>
+<td><code>Console</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>CS1002</td>
+<td>; erwartet</td>
+<td>13</td>
+<td>Semikolon fehlt</td>
+<td><code>Console.WriteLine("Fertig");</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>CS1513</td>
+<td>} erwartet</td>
+<td>16</td>
+<td>schließende Klammer des Namensraums fehlt</td>
+<td><code>}</code> am Ende ergänzen</td>
+</tr>
+</tbody>
+</table>
+<p>Korrigiertes Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Fehlersuche</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">stadt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Kassel&quot;</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">einwohner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200000</span><span class="p">;</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Stadt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">stadt</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Einwohner: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">einwohner</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Fertig&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Reihenfolge und die genauen Zeilenangaben der Meldungen können bei dir leicht abweichen – entscheidend ist das Vorgehen.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Lesbaren Code daraus machen</summary>
+<p>Dieses Programm funktioniert – aber niemand möchte es warten:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span><span class="k">namespace</span><span class="w"> </span><span class="nn">n</span><span class="p">{</span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span><span class="p">{</span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="n">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">){</span>
+<span class="c1">// int</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="o">=</span><span class="mi">4</span><span class="p">;</span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="o">=</span><span class="mi">250</span><span class="p">;</span><span class="w"> </span><span class="cm">/* b */</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="o">=</span><span class="n">a</span><span class="o">*</span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="c1">// c ist a mal b</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="o">+</span><span class="n">c</span><span class="p">);}}}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Formatiere den Code so, dass <strong>jede Anweisung in einer eigenen Zeile</strong> steht und die Blöcke sauber <strong>eingerückt</strong> sind.</li>
+<li>Ersetze <code>n</code>, <code>a</code>, <code>b</code> und <code>c</code> durch <strong>sprechende Bezeichner</strong> in der richtigen Schreibweise. Kontext: Ein Kunde bestellt 4 Monitore zu je 250 Euro.</li>
+<li>Entferne <strong>überflüssige</strong> Kommentare und ergänze <strong>einen hilfreichen</strong>.</li>
+<li>Im Programm steckt ein <strong>Logikfehler in der Ausgabe</strong>. Finde und behebe ihn.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Schreibweisen stehen in Abschnitt 3.5: Namensräume in PascalCase, lokale Variablen in camelCase. Lies den Ausgabetext genau: Stimmt das Wort mit der Rechnung überein?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Bestellung</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">stueckzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">einzelpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">250</span><span class="p">;</span><span class="w">   </span><span class="c1">// Nettopreis in ganzen Euro</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">gesamtpreis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stueckzahl</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">einzelpreis</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Gesamtpreis: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gesamtpreis</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Formatierung:</strong> eine Anweisung pro Zeile, nach jeder <code>{</code> eine Stufe eingerückt.</li>
+<li><strong>Bezeichner:</strong> <code>Bestellung</code> (PascalCase), <code>stueckzahl</code>, <code>einzelpreis</code>, <code>gesamtpreis</code> (camelCase, sprechend).</li>
+<li><strong>Kommentare:</strong> <code>// int</code>, <code>/* b */</code> und <code>// c ist a mal b</code> wiederholen nur, was im Code steht. Hilfreich ist eine Angabe, die man dem Code <strong>nicht</strong> ansieht – z. B. Einheit oder Netto/Brutto.</li>
+<li><strong>Logikfehler:</strong> Ausgegeben wurde „Summe", berechnet wird aber ein <strong>Produkt</strong> (der Gesamtpreis). Der Compiler kann solche inhaltlichen Fehler nicht finden.</li>
+</ul>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Die geerbte Getränkekasse</strong> · ca. 3 Stunden</p>
+<p>Ein Kollege ist kurzfristig ausgefallen und hat dir sein Programm für die Getränkekasse des Sportvereins hinterlassen: Es soll abfragen, wie viele Flaschen Wasser (2 Euro) und Saft (3 Euro) gekauft werden, und den Betrag ausgeben. Leider lässt es sich nicht einmal erstellen – und schön zu lesen ist es auch nicht.</p>
+<p>Du bringst das Programm in diesem Praxis-Teil Schritt für Schritt in Ordnung: erst das Grundgerüst verstehen, dann die Compilerfehler systematisch beheben, dann testen und aufräumen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen ein Fehlerprotokoll, ein Testprotokoll und ein sauberes, laufendes Programm vor.</p>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Das Grundgerüst aus dem Kopf · 30 min</summary>
+<p>Bevor du fremden Code reparierst, musst du das Gerüst sicher beherrschen.</p>
+<ol>
+<li>Lege ein neues Projekt <strong>Konsolen-App (C#)</strong> mit dem Namen <code>Getraenkekasse</code> an (mit Häkchen bei „Keine Anweisungen der obersten Ebene verwenden").</li>
+<li>Lösche den <strong>gesamten</strong> Inhalt von <code>Program.cs</code> und tippe das Grundgerüst <strong>ohne nachzuschauen</strong> neu: <code>using</code>-Direktive, Namensraum, Klasse, <code>Main</code> und eine Ausgabe <code>=== Getränkekasse ===</code>.</li>
+<li>Erstelle das Projekt. Behebe Fehler erst mit der Fehlerliste, dann – falls nötig – mit einem Blick in Abschnitt 3.1.</li>
+<li>Experiment: Entferne die Zeile <code>using System;</code> und schreibe stattdessen <code>System.Console.WriteLine(…)</code>. Läuft das Programm? Stelle danach den alten Zustand wieder her.</li>
+<li>Öffne den Projektordner im Explorer: Rechtsklick auf das Projekt <code>Getraenkekasse</code> im Projektmappen-Explorer (die Baumansicht am rechten Rand von Visual Studio) → <strong>„Ordner in Datei-Explorer öffnen"</strong>. Wo liegen <code>.csproj</code> und <code>Program.cs</code>? Wo liegt nach dem Build die Assembly? Die Projektmappe (<code>.sln</code> bzw. <code>.slnx</code>) findest du im selben Ordner oder eine Ebene darüber.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein selbst getipptes Gerüst die Überschrift ausgibt und du die vier Dateien im Explorer gefunden hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Denke an die Matrjoschka: Namensraum → Klasse → Methode → Anweisung. Jede <code>{</code> braucht ihre <code>}</code>. Die Assembly liegt im Ordner <code>bin</code> – klicke dich dort durch die Unterordner, bis du <code>Getraenkekasse.dll</code> siehst.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Getraenkekasse</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Getränkekasse ===&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Zum Experiment: Das Programm läuft in beiden Fällen. Mit dem voll qualifizierten Namen <code>System.Console</code> braucht der Compiler die <code>using</code>-Direktive nicht – und in neuen Projekten wäre <code>System</code> über die impliziten usings ohnehin eingebunden.</p>
+<p>Dateien: <code>.sln</code> (bzw. <code>.slnx</code>) und der Projektordner liegen im Ordner der Projektmappe, <code>.csproj</code> und <code>Program.cs</code> im Projektordner, die Assembly (<code>Getraenkekasse.dll</code> und <code>Getraenkekasse.exe</code>) unter <code>bin\Debug\net8.0</code> (oder der Ordner deiner .NET-Version).</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Compilerfehler mit Fehlerprotokoll beheben · 40 min</summary>
+<p>Ersetze den Inhalt von <code>Program.cs</code> durch den Code deines Kollegen. Tippe ihn <strong>genau so</strong> ab – nicht kopieren und nichts vorab korrigieren (schließende Klammern, die Visual Studio beim Tippen selbst ergänzt, löschst du wieder):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Getraenkekasse</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Getränkekasse ===&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Wasser? &quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Saft? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">Readline</span><span class="p">());</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">string</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="err">&#39;</span><span class="n">Zu</span><span class="w"> </span><span class="n">zahlen</span><span class="p">:</span><span class="w"> </span><span class="err">&#39;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Erstelle das Projekt mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-b">B</kbd></span> und öffne die Fehlerliste.</li>
+<li>Gehe nach dem <strong>Vorgehen aus Abschnitt 3.4</strong> vor: obersten Fehler lesen, beheben, <strong>neu erstellen</strong>. Immer nur ein Fehler pro Durchgang.</li>
+<li>Führe ein Protokoll: Nr., Fehlercode, Meldung (gekürzt), Zeile, Ursache, Behebung.</li>
+<li>Ändere nur, was nötig ist, damit sich das Programm erstellen lässt – aufgeräumt wird später.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Fehlerliste keine Fehler mehr zeigt (Warnungen dürfen bleiben) und dein Protokoll mindestens neun Einträge hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Es sind neun Fehler. Die Zahl der Meldungen schwankt zwischendurch – ein einziger Fehler kann viele Folgemeldungen erzeugen. Steht in der gemeldeten Zeile nichts Auffälliges, schau eine Zeile höher. Alle Meldungen, die dir hier begegnen, stehen in der Tabelle von Abschnitt 3.4 – eine davon hat keine Zeilenangabe.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Zeile</th>
+<th>Ursache</th>
+<th>Behebung</th>
+<th>Typische Meldung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Semikolon fehlt</td>
+<td><code>using System;</code></td>
+<td>CS1002: ; erwartet</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td><code>main</code> kleingeschrieben</td>
+<td><code>Main</code></td>
+<td>CS5001: kein geeigneter Einstiegspunkt (Meldung ohne Zeilenangabe)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10</td>
+<td>Semikolon fehlt</td>
+<td><code>…Wasser? ");</code></td>
+<td>CS1002: ; erwartet</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12</td>
+<td><code>console</code> kleingeschrieben</td>
+<td><code>Console</code></td>
+<td>CS0103: Name nicht vorhanden</td>
+</tr>
+<tr>
+<td>5</td>
+<td>13</td>
+<td><code>Readline</code> statt <code>ReadLine</code></td>
+<td><code>ReadLine</code></td>
+<td>CS0117: „Console" enthält keine Definition für „Readline"</td>
+</tr>
+<tr>
+<td>6</td>
+<td>15</td>
+<td>Zahl in <code>string</code>-Variable</td>
+<td><code>int summe = x;</code></td>
+<td>CS0029: Typ kann nicht implizit konvertiert werden</td>
+</tr>
+<tr>
+<td>7</td>
+<td>16</td>
+<td>Text in einfachen Anführungszeichen</td>
+<td><code>"Zu zahlen: "</code></td>
+<td>CS1012: zu viele Zeichen im Zeichenliteral</td>
+</tr>
+<tr>
+<td>8</td>
+<td>16</td>
+<td><code>Summe</code> großgeschrieben</td>
+<td><code>summe</code></td>
+<td>CS0103: Name nicht vorhanden</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dateiende</td>
+<td>schließende Klammer des Namensraums fehlt</td>
+<td><code>}</code> ergänzen</td>
+<td>CS1513: } erwartet</td>
+</tr>
+</tbody>
+</table>
+<p>Reihenfolge und Zeilenangaben der Meldungen können bei dir abweichen – entscheidend ist das Vorgehen: ein Fehler, neu erstellen, nächster Fehler.</p>
+<p>Stand nach dieser Etappe (Inhalt von <code>Main</code>):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Getränkekasse ===&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Wasser? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Saft? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Zu zahlen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Läuft – aber stimmt es auch? · 25 min</summary>
+<p>Das Programm lässt sich erstellen. Ob es richtig rechnet, weiß der Compiler nicht.</p>
+<ol>
+<li>Lege eine Testtabelle an: Nr., Wasser, Saft, <strong>erwarteter Betrag</strong>, tatsächlicher Betrag. Zur Erinnerung: Wasser kostet 2 Euro, Saft 3 Euro.</li>
+<li>Rechne für mindestens <strong>vier Testfälle</strong> den erwarteten Betrag von Hand aus – darunter „nichts gekauft" und „nur Saft".</li>
+<li>Führe die Tests durch. Wo weicht das Ergebnis ab?</li>
+<li>Finde die fehlerhafte Zeile, behebe sie und teste <strong>alle</strong> Fälle erneut.</li>
+<li>Gib zum Schluss einmal <code>zwei</code> statt einer Zahl ein. Was passiert?</li>
+<li>Ordne zu: Welchen der Fehler aus Etappe 2 und 3 nennt man <strong>Compilerfehler</strong>, welchen <strong>Logikfehler</strong>, welchen <strong>Laufzeitfehler</strong>?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> alle vier Testfälle den erwarteten Betrag liefern und du die drei Fehlerarten je einem Beispiel zugeordnet hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Der Test „nichts gekauft" ist besonders verräterisch: Wer nichts kauft, sollte auch nichts bezahlen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Wasser</th>
+<th>Saft</th>
+<th>Erwartet</th>
+<th>Vor der Korrektur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>7 Euro</td>
+<td>8 Euro</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0 Euro</td>
+<td>3 Euro</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>4</td>
+<td>12 Euro</td>
+<td>7 Euro</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>0</td>
+<td>10 Euro</td>
+<td>13 Euro</td>
+</tr>
+</tbody>
+</table>
+<p>Der Fehler steckt in der Berechnung: <code>a * 2 + b + 3</code> zählt die Saftflaschen nur einfach und addiert pauschal 3 Euro. Richtig ist:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Zuordnung: Die neun Fehler aus Etappe 2 sind <strong>Compilerfehler</strong> (Build schlägt fehl). Die falsche Formel ist ein <strong>Logikfehler</strong> (Programm läuft, rechnet aber falsch). Die Eingabe <code>zwei</code> führt zu einem <strong>Laufzeitfehler</strong>: Das Programm bricht mit einer <code>FormatException</code> ab.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Aufräumen – Namen, Kommentare, Form · 30 min</summary>
+<p>Das Programm funktioniert, aber niemand möchte es pflegen.</p>
+<ol>
+<li>Gib den Variablen <code>a</code>, <code>b</code> und <code>x</code> <strong>sprechende Namen</strong> in camelCase. Tipp: Cursor auf den Namen, dann <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-r">R</kbd></span> und noch einmal <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-r">R</kbd></span> – Visual Studio benennt alle Stellen gleichzeitig um.</li>
+<li>Die Variable <code>summe</code> ist überflüssig geworden. Vereinfache.</li>
+<li>Die Preise <code>2</code> und <code>3</code> stehen als nackte Zahlen in der Formel. Lege dafür zwei eigene Variablen mit sprechenden Namen an.</li>
+<li>Ergänze <strong>zwei bis drei sinnvolle Kommentare</strong>, die das <em>Warum</em> erklären – und keinen, der nur den Code nacherzählt.</li>
+<li>Lass Visual Studio die Einrückung korrigieren (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-k">K</kbd></span>, dann <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span>) und gliedere <code>Main</code> mit Leerzeilen in Eingabe, Verarbeitung und Ausgabe.</li>
+<li>Führe deine vier Testfälle aus Etappe 3 <strong>erneut</strong> durch – Aufräumen darf das Verhalten nicht ändern.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> kein Variablenname mehr aus nur einem Buchstaben besteht, die Formel ohne nackte Zahlen auskommt und alle Tests weiterhin stimmen.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ein guter Name beantwortet die Frage „Was steckt drin?" – <code>anzahlWasser</code> statt <code>a</code>. Ein überflüssiger Kommentar wäre <code>// addiert die Beträge</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Getraenkekasse</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Preise in ganzen Euro pro Flasche – bei Preisänderungen nur hier anpassen</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">preisWasser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">preisSaft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Getränkekasse ===&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Wasser? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahlWasser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Saft? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahlSaft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahlWasser</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">preisWasser</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">anzahlSaft</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">preisSaft</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Zu zahlen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Zweiter Fall – die Pfandkasse · 30 min</summary>
+<p>Vom selben Vorgänger stammt ein zweites Programm. Diesmal bekommst du keine Hinweise – wende an, was du in den Etappen 2 bis 4 geübt hast.</p>
+<ol>
+<li>
+<p>Lege ein neues Konsolenprojekt <code>Pfandkasse</code> an und ersetze den Inhalt von <code>Program.cs</code> durch diesen Code:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Pfandkasse</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// Pfand in Euro pro Stück</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">pfandFlasche</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">pfandDose</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">25</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen? &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahlFlaschen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Dosen? &quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahlDosen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="w">            </span><span class="c1">// Flaschen und Dosen werden addiert</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">pfand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahlFlaschen</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pfandFlasche</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">anzahlDosen</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pfandDose</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Pfand: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Pfand</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Cent&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>Im Programm stecken <strong>fünf Fehler</strong>: drei Compilerfehler, ein Logikfehler und ein irreführender Kommentar. Behebe zuerst die Compilerfehler nach dem Vorgehen aus Abschnitt 3.4.</p>
+</li>
+<li>Lege eine Testtabelle mit <strong>vier Testfällen</strong> und von Hand berechneten Erwartungswerten an (25 Cent Pfand pro Stück) und finde damit den Logikfehler.</li>
+<li>Lies den Code Zeile für Zeile und finde den Kommentar, der nicht stimmt.</li>
+<li>Notiere zu jedem der fünf Fehler, <strong>wodurch</strong> du ihn gefunden hast: Fehlerliste, Test oder Lesen.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Programm läuft, alle vier Testfälle stimmen und zu jedem der fünf Fehler notiert ist, wie du ihn gefunden hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Nicht jeder Fehler steht in der Fehlerliste. Ein Testfall mit <strong>mehr Dosen als Flaschen</strong> ist besonders verräterisch.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Zeile</th>
+<th>Fehler</th>
+<th>Behebung</th>
+<th>Gefunden durch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>13</td>
+<td>Semikolon fehlt (CS1002)</td>
+<td><code>Console.Write("Wie viele Dosen? ");</code></td>
+<td>Fehlerliste</td>
+</tr>
+<tr>
+<td>2</td>
+<td>14</td>
+<td><code>int.parse</code> – die Methode heißt <code>Parse</code> mit großem P (CS0117)</td>
+<td><code>int.Parse(…)</code></td>
+<td>Fehlerliste</td>
+</tr>
+<tr>
+<td>3</td>
+<td>19</td>
+<td>Der Name <code>Pfand</code> ist nicht vorhanden (CS0103) – die Variable heißt <code>pfand</code></td>
+<td><code>pfand</code></td>
+<td>Fehlerliste</td>
+</tr>
+<tr>
+<td>4</td>
+<td>17</td>
+<td>Logikfehler: Dosen werden <strong>abgezogen</strong> statt addiert</td>
+<td><code>+</code> statt <code>-</code></td>
+<td>Test</td>
+</tr>
+<tr>
+<td>5</td>
+<td>7</td>
+<td>Kommentar sagt „Euro", gerechnet und ausgegeben wird in <strong>Cent</strong></td>
+<td><code>// Pfand in Cent pro Stück</code></td>
+<td>Lesen</td>
+</tr>
+</tbody>
+</table>
+<p>Testtabelle:</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Flaschen</th>
+<th>Dosen</th>
+<th>Erwartet</th>
+<th>Vor der Korrektur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>125 Cent</td>
+<td>-25 Cent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0 Cent</td>
+<td>0 Cent</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>100 Cent</td>
+<td>100 Cent</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>50 Cent</td>
+<td>-50 Cent</td>
+</tr>
+</tbody>
+</table>
+<p>Die Testfälle 2 und 3 hätten den Logikfehler <strong>nicht</strong> aufgedeckt – deshalb braucht es mehrere, unterschiedliche Testfälle.</p>
+<p>Die Erkenntnis: <strong>Compilerfehler</strong> zeigt die Fehlerliste. <strong>Logikfehler</strong> findet nur, wer mit bekannten Erwartungswerten <strong>testet</strong>. <strong>Falsche Kommentare</strong> findet nur, wer den Code wirklich liest – der Compiler ignoriert sie.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis anhand dieser Checkliste:</p>
+<ul>
+<li>Das Fehlerprotokoll der Getränkekasse ist vollständig – zu jedem Fehler stehen Meldung, Ursache und Behebung.</li>
+<li>Beide Programme lassen sich ohne Fehler erstellen, und alle Testfälle liefern die erwarteten Werte.</li>
+<li>Die Getränkekasse hat sprechende Namen und nur noch Kommentare, die stimmen und weiterhelfen.</li>
+<li>Du kannst für Compilerfehler, Logikfehler und Laufzeitfehler je ein Beispiel von heute nennen.</li>
+</ul>
+<p>Schreibe zum Schluss <strong>2–3 Sätze</strong>: Was lief gut? Welcher Fehler war am schwersten zu finden – und warum? Was machst du beim nächsten Mal anders?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Reflexion unter dem Fehlerprotokoll steht.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ein gutes Beispiel für die Reflexion ist das fehlende Semikolon: Der Compiler bemerkt es oft erst am Beginn der Folgezeile, die gemeldete Zeile ist also nicht immer die Zeile der Ursache. Und fast immer gilt: Der schwerste Fehler war einer, den die Fehlerliste nicht kennt.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Dasselbe Programm in Kurzform · 15 min</summary>
+<ol>
+<li>Lege ein zweites Projekt an – diesmal <strong>ohne</strong> das Häkchen bei „Keine Anweisungen der obersten Ebene verwenden".</li>
+<li>Übertrage dein aufgeräumtes Programm in die Kurzform mit Top-Level-Statements.</li>
+<li>Vergleiche beide Fassungen: Welche Zeilen sind weggefallen? Was ergänzt der Compiler unsichtbar?</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> beide Programme dieselbe Ausgabe liefern und du die weggefallenen Zeilen benennen kannst.</p>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Preise in ganzen Euro pro Flasche – bei Preisänderungen nur hier anpassen</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">preisWasser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">preisSaft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Getränkekasse ===&quot;</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Wasser? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahlWasser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie viele Flaschen Saft? &quot;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahlSaft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">Parse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">());</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">anzahlWasser</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">preisWasser</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">anzahlSaft</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">preisSaft</span><span class="p">;</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Zu zahlen: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Euro&quot;</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Weggefallen sind die <code>using</code>-Direktive (implizite usings), <code>namespace</code>, <code>class Program</code> und der Kopf von <code>Main</code> samt aller zugehörigen Klammern. Der Compiler ergänzt Klasse und <code>Main</code> unsichtbar – das Programm beginnt trotzdem in <code>Main</code>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Eigener Fehler-Spickzettel · 15 min</summary>
+<p>Erstelle aus deinem Fehlerprotokoll einen persönlichen Spickzettel:</p>
+<ol>
+<li>Eine Tabelle mit den Spalten <strong>Meldung</strong>, <strong>bedeutet meistens</strong>, <strong>zuerst nachschauen</strong>.</li>
+<li>Nimm mindestens fünf Meldungen auf, die dir heute begegnet sind.</li>
+<li>Lege den Spickzettel dort ab, wo du ihn beim Programmieren schnell findest.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Spickzettel fünf Einträge hat.</p>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Bedeutet meistens</th>
+<th>Zuerst nachschauen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>; erwartet</td>
+<td>Semikolon vergessen</td>
+<td>Ende der Zeile <strong>darüber</strong></td>
+</tr>
+<tr>
+<td>} erwartet</td>
+<td>Klammer nicht geschlossen</td>
+<td>Klammerpaare von außen nach innen zählen</td>
+</tr>
+<tr>
+<td>Der Name „x" ist … nicht vorhanden</td>
+<td>Tippfehler oder falsche Groß-/Kleinschreibung</td>
+<td>Schreibweise mit der Deklaration vergleichen</td>
+</tr>
+<tr>
+<td>Typ … kann nicht implizit konvertiert werden</td>
+<td>Wert passt nicht zum Datentyp</td>
+<td>Typ links und Wert rechts vom <code>=</code></td>
+</tr>
+<tr>
+<td>… enthält keine Definition für …</td>
+<td>Tippfehler hinter dem Punkt</td>
+<td>Vorschlagsliste von Visual Studio nutzen</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 3 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Wo beginnt die Ausführung eines C#-Programms?&quot;, &quot;options&quot;: [&quot;In der ersten Zeile der Datei&quot;, &quot;In der Methode `Main`&quot;, &quot;Bei der ersten `using`-Direktive&quot;, &quot;Im Namensraum&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`Main` ist der Einstiegspunkt – egal, wo die Methode in der Datei steht.&quot;}, {&quot;q&quot;: &quot;Was bewirkt `using System;`?&quot;, &quot;options&quot;: [&quot;Es installiert das .NET-Framework&quot;, &quot;Es kopiert die Klasse `Console` in dein Projekt&quot;, &quot;Es erlaubt, `Console` statt `System.Console` zu schreiben&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Eine using-Direktive ist eine Abkürzung für Namen aus einem Namensraum – mehr nicht.&quot;}, {&quot;q&quot;: &quot;Die Fehlerliste zeigt 12 Fehler. Wie gehst du vor?&quot;, &quot;options&quot;: [&quot;Alle zwölf Stellen nacheinander von unten nach oben korrigieren&quot;, &quot;Den ersten Fehler beheben, neu erstellen und schauen, was übrig bleibt&quot;, &quot;Das Projekt löschen und neu anfangen&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;Ein einziger Fehler – etwa eine fehlende Klammer – zieht oft viele Folgefehler nach sich.&quot;}, {&quot;q&quot;: &quot;Welche Aussagen stimmen? Wähle alle zutreffenden.&quot;, &quot;options&quot;: [&quot;`alter` und `Alter` sind zwei verschiedene Bezeichner&quot;, &quot;Die Einrückung entscheidet, welche Anweisungen zu einem Block gehören&quot;, &quot;`\&quot;42\&quot;` und `42` sind dasselbe Literal&quot;, &quot;Ein Bezeichner darf nicht mit einer Ziffer beginnen&quot;], &quot;correct&quot;: [0, 3], &quot;explain&quot;: &quot;Blöcke werden in C# durch geschweifte Klammern gebildet, nicht durch Einrückung. `\&quot;42\&quot;` ist Text, `42` eine Zahl.&quot;}, {&quot;q&quot;: &quot;Ein Programm lässt sich fehlerfrei erstellen, berechnet aber einen falschen Endpreis. Welche Fehlerart ist das?&quot;, &quot;options&quot;: [&quot;Compilerfehler&quot;, &quot;Laufzeitfehler&quot;, &quot;Logikfehler&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;Der Compiler prüft nur die Form, nicht den Sinn. Logikfehler findet man durch Testen mit bekannten Ergebnissen.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel2/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 2 – Vom Pseudocode zum ersten Programm">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 2 – Vom Pseudocode zum ersten Programm
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel4/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 4 – Variablen und Datentypen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 4 – Variablen und Datentypen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

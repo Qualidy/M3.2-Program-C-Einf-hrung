@@ -1,0 +1,2593 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel7/">
+      
+      
+        <link rel="next" href="../kapitel9/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 8 – Schleifen - M3.2 Program: C# Einführung</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/interactive.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-8-schleifen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-header__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M3.2 Program: C# Einführung
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 8 – Schleifen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Programmiersprachen und C#
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Vom Pseudocode zum ersten Programm
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Grundgerüst und Syntax
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Variablen und Datentypen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – Konvertierungen und Null-Werte
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – Operatoren
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Verzweigungen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Schleifen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – Methoden
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M3.2 Program: C# Einführung" class="md-nav__button md-logo" aria-label="M3.2 Program: C# Einführung" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M3.2 Program: C# Einführung
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Programmiersprachen und C#
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Vom Pseudocode zum ersten Programm
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Grundgerüst und Syntax
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Variablen und Datentypen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – Konvertierungen und Null-Werte
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – Operatoren
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Verzweigungen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Schleifen
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#81-while-und-do-while" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 while und do-while
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1 while und do-while">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#while-erst-prufen-dann-ausfuhren" class="md-nav__link">
+    <span class="md-ellipsis">
+      while – erst prüfen, dann ausführen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#do-while-erst-ausfuhren-dann-prufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      do-while – erst ausführen, dann prüfen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-die-for-schleife" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Die for-Schleife
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 Die for-Schleife">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ruckwarts-in-schritten-mit-summe" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rückwärts, in Schritten, mit Summe
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verschachtelte-schleifen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verschachtelte Schleifen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83-arrays-durchlaufen-for-und-foreach" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Arrays durchlaufen: for und foreach
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 Arrays durchlaufen: for und foreach">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-mit-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      for mit Index
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#foreach-jedes-element-genau-einmal" class="md-nav__link">
+    <span class="md-ellipsis">
+      foreach – jedes Element genau einmal
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84-break-und-continue" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 break und continue
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 break und continue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#break-die-schleife-sofort-verlassen" class="md-nav__link">
+    <span class="md-ellipsis">
+      break – die Schleife sofort verlassen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#continue-nur-diesen-durchlauf-uberspringen" class="md-nav__link">
+    <span class="md-ellipsis">
+      continue – nur diesen Durchlauf überspringen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-typische-fehler" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Typische Fehler
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 Typische Fehler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#die-endlosschleife" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die Endlosschleife
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#der-off-by-one-fehler" class="md-nav__link">
+    <span class="md-ellipsis">
+      Der Off-by-one-Fehler
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#das-semikolon-nach-dem-schleifenkopf" class="md-nav__link">
+    <span class="md-ellipsis">
+      Das Semikolon nach dem Schleifenkopf
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86-welche-schleife-wann" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.6 Welche Schleife wann?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#praxis-teil" class="md-nav__link">
+    <span class="md-ellipsis">
+      Praxis-Teil
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kapitel-quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitel-Quiz
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – Methoden
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-8-schleifen">Kapitel 8 – Schleifen<a class="headerlink" href="#kapitel-8-schleifen" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress"><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step done"></div><div class="step active"></div><div class="step"></div></div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wiederholte Abläufe mit <strong><code>while</code></strong>, <strong><code>do-while</code></strong>, <strong><code>for</code></strong> und <strong><code>foreach</code></strong> programmieren</li>
+<li><strong>Arrays</strong> und Texte Element für Element durchlaufen</li>
+<li>Schleifen mit <strong><code>break</code></strong> vorzeitig beenden und mit <strong><code>continue</code></strong> einen Durchlauf überspringen</li>
+<li>Typische Schleifenfehler <strong>erkennen und vermeiden</strong></li>
+<li>Entscheiden, <strong>welche Schleife</strong> zu welcher Aufgabe passt</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Abschnitte und klappe die interaktiven Bausteine auf, um das Gelesene direkt auszuprobieren. Die grauen <strong>Exkurs</strong>-Boxen sind Zusatzwissen – spannend, aber für die Übungen nicht nötig.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
+<li>Im <strong>Praxis-Teil</strong> arbeitest du mehrere Stunden an einer zusammenhängenden Aufgabe – Etappe für Etappe. Zum Schluss folgt das <strong>Kapitel-Quiz</strong>.</li>
+</ol>
+<div class="admonition plenum">
+<p class="admonition-title">Gemeinsamer Einstieg</p>
+<p>Die Zahlen von 1 bis 5 gibst du mit fünf <code>Console.WriteLine</code> aus. <strong>Und wenn es 5.000 sein sollen – oder so viele, wie der Benutzer eingibt?</strong>
+Schreib in den Chat: Wo begegnet dir im Alltag das Muster „Wiederhole, bis …" oder „Für jedes … tue …"?</p>
+</div>
+<hr />
+<h2 id="81-while-und-do-while">8.1 <code>while</code> und <code>do-while</code><a class="headerlink" href="#81-while-und-do-while" title="Permanent link">&para;</a></h2>
+<p>Bisher lief jedes Programm einmal von oben nach unten durch. Viele Aufgaben bestehen aber aus Wiederholungen: so lange fragen, bis die Eingabe stimmt; jede Rechnung eines Monats prüfen; von 10 herunterzählen. Den Code dafür zu kopieren scheitert spätestens, wenn die Anzahl erst zur Laufzeit feststeht.</p>
+<p>Eine <strong>Schleife</strong> wiederholt einen Block von Anweisungen, <strong>solange</strong> eine Bedingung wahr ist. Der Block heißt <strong>Rumpf</strong>, ein einzelner Durchgang <strong>Durchlauf</strong> (oder <em>Iteration</em>).</p>
+<h3 id="while-erst-prufen-dann-ausfuhren"><code>while</code> – erst prüfen, dann ausführen<a class="headerlink" href="#while-erst-prufen-dann-ausfuhren" title="Permanent link">&para;</a></h3>
+<p>Bei <code>while</code> steht die Bedingung am Anfang – die Schleife ist <strong>kopfgesteuert</strong>. Ist die Bedingung schon beim ersten Prüfen falsch, läuft der Rumpf <strong>kein einziges Mal</strong>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">                   </span><span class="c1">// Startwert</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">zahl</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">                </span><span class="c1">// Bedingung: wird VOR jedem Durchlauf geprüft</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">zahl</span><span class="p">);</span><span class="w">    </span><span class="c1">// 3, dann 2, dann 1</span>
+<span class="w">    </span><span class="n">zahl</span><span class="o">--</span><span class="p">;</span><span class="w">                     </span><span class="c1">// Veränderung – ohne diese Zeile: Endlosschleife!</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Start!&quot;</span><span class="p">);</span><span class="w">    </span><span class="c1">// erst hier geht es weiter, wenn zahl &gt; 0 falsch ist</span>
+</code></pre></div></td></tr></table></div>
+<p>Jede Schleife braucht drei Dinge: einen <strong>Startwert</strong>, eine <strong>Bedingung</strong> und eine <strong>Veränderung</strong>, die die Bedingung irgendwann falsch macht. Fehlt eines davon, läuft die Schleife gar nicht – oder für immer.</p>
+<h3 id="do-while-erst-ausfuhren-dann-prufen"><code>do-while</code> – erst ausführen, dann prüfen<a class="headerlink" href="#do-while-erst-ausfuhren-dann-prufen" title="Permanent link">&para;</a></h3>
+<p>Bei <code>do-while</code> steht die Bedingung am Ende – die Schleife ist <strong>fußgesteuert</strong>. Der Rumpf läuft deshalb <strong>mindestens einmal</strong>. Das passt genau auf Eingaben: Du musst erst fragen, bevor du prüfen kannst, ob die Antwort brauchbar ist.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">alter</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">gueltig</span><span class="p">;</span>
+<span class="k">do</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Wie alt bist du? &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">gueltig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">alter</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Das war keine ganze Zahl.&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gueltig</span><span class="p">);</span><span class="w">             </span><span class="c1">// Achtung: hier steht ein Semikolon</span>
+</code></pre></div></td></tr></table></div>
+<p>Lies die letzte Zeile als „wiederhole, solange die Eingabe <strong>nicht</strong> gültig ist". Dieses Muster – <strong>fragen, prüfen, wiederholen</strong> – brauchst du ab jetzt in jedem Programm, das Zahlen einliest.</p>
+<p>Im <code>do-while</code>-Beispiel sind <code>alter</code> und <code>gueltig</code> <strong>vor</strong> dem <code>do</code> deklariert: Die Bedingung hinter <code>while</code> steht außerhalb des Blocks und kennt nur Variablen von dort. Soll die Zahl zusätzlich in einem Bereich liegen, hängst du die Prüfung mit <code>&amp;&amp;</code> an: <code>gueltig = int.TryParse(Console.ReadLine(), out alter) &amp;&amp; alter &gt;= 0 &amp;&amp; alter &lt;= 120;</code></p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph W["while – kopfgesteuert"]
+        direction TB
+        W1([Start]) --&gt; W2{Bedingung&lt;br&gt;wahr?}
+        W2 -- ja --&gt; W3[Rumpf ausführen]
+        W3 --&gt; W2
+        W2 -- nein --&gt; W4([weiter])
+    end
+    subgraph D["do-while – fußgesteuert"]
+        direction TB
+        D1([Start]) --&gt; D3[Rumpf ausführen]
+        D3 --&gt; D2{Bedingung&lt;br&gt;wahr?}
+        D2 -- ja --&gt; D3
+        D2 -- nein --&gt; D4([weiter])
+    end</code></pre>
+<div class="admonition live">
+<p class="admonition-title">Live-Coding</p>
+<ol>
+<li>Start mit <code>int.Parse(Console.ReadLine())</code> – mit der Eingabe <code>abc</code> zum Absturz bringen.</li>
+<li>Auf <code>int.TryParse</code> umstellen und <code>do-while</code> darum legen.</li>
+<li>Erweitern: Die Zahl muss zusätzlich zwischen 0 und 120 liegen.</li>
+</ol>
+</div>
+<details class="info">
+<summary>Exkurs: <code>while (true)</code> – die Schleife ohne Ende</summary>
+<p>Manchmal steht die Abbruchbedingung weder am Anfang noch am Ende, sondern mittendrin. Dann schreiben viele Entwickler eine absichtliche Endlosschleife und verlassen sie mit <code>break</code> (Abschnitt 8.4):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Befehl (ende zum Beenden): &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">string?</span><span class="w"> </span><span class="n">eingabe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">eingabe</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;ende&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span><span class="w">                  </span><span class="c1">// einziger Ausgang aus der Schleife</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Du hast eingegeben: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">eingabe</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Das ist erlaubt und üblich – solange es <strong>genau einen</strong> gut sichtbaren Ausgang gibt.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;Countdown mit while&quot;, &quot;intro&quot;: &quot;Achte darauf, wie oft Zeile 2 ausgeführt wird – die Bedingung wird vor **jedem** Durchlauf geprüft.&quot;, &quot;code&quot;: &quot;int zahl = 3;\nwhile (zahl &gt; 0)\n{\n    Console.WriteLine(zahl);\n    zahl--;\n}\nConsole.WriteLine(\&quot;Start!\&quot;);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;zahl&quot;: &quot;3&quot;}, &quot;note&quot;: &quot;Der Startwert wird einmal vor der Schleife festgelegt.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;Bedingung prüfen: `3 &gt; 0` ist **true** – der Rumpf wird ausgeführt.&quot;}, {&quot;line&quot;: 4, &quot;out&quot;: &quot;3\n&quot;}, {&quot;line&quot;: 5, &quot;set&quot;: {&quot;zahl&quot;: &quot;2&quot;}, &quot;note&quot;: &quot;`zahl--` verringert den Wert um 1. Danach geht es zurück zum Schleifenkopf.&quot;}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`2 &gt; 0` ist **true** – nächster Durchlauf.&quot;}, {&quot;line&quot;: 4, &quot;out&quot;: &quot;2\n&quot;}, {&quot;line&quot;: 5, &quot;set&quot;: {&quot;zahl&quot;: &quot;1&quot;}}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`1 &gt; 0` ist **true** – nächster Durchlauf.&quot;}, {&quot;line&quot;: 4, &quot;out&quot;: &quot;1\n&quot;}, {&quot;line&quot;: 5, &quot;set&quot;: {&quot;zahl&quot;: &quot;0&quot;}}, {&quot;line&quot;: 2, &quot;note&quot;: &quot;`0 &gt; 0` ist **false** – die Schleife endet. Die Bedingung wurde viermal geprüft, der Rumpf dreimal ausgeführt.&quot;}, {&quot;line&quot;: 7, &quot;out&quot;: &quot;Start!\n&quot;, &quot;note&quot;: &quot;Das Programm läuft hinter der schließenden Klammer der Schleife weiter.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="82-die-for-schleife">8.2 Die <code>for</code>-Schleife<a class="headerlink" href="#82-die-for-schleife" title="Permanent link">&para;</a></h2>
+<p>Beim Zählen mit <code>while</code> stehen Startwert, Bedingung und Veränderung an drei verschiedenen Stellen – und die Veränderung vergisst man leicht. Wenn du <strong>vorher weißt, wie oft</strong> wiederholt wird, ist <code>for</code> die erste Wahl: Alle drei Teile stehen in <strong>einer</strong> Zeile, getrennt durch Semikolons.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">       </span><span class="c1">// 1, 2, 3, 4, 5</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Im Beispiel</th>
+<th>Wann wird er ausgeführt?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Initialisierung</strong></td>
+<td><code>int i = 1</code></td>
+<td><strong>einmal</strong>, ganz am Anfang</td>
+</tr>
+<tr>
+<td><strong>Bedingung</strong></td>
+<td><code>i &lt;= 5</code></td>
+<td><strong>vor jedem</strong> Durchlauf – bei <code>false</code> ist Schluss</td>
+</tr>
+<tr>
+<td><strong>Schritt</strong></td>
+<td><code>i++</code></td>
+<td><strong>nach jedem</strong> Durchlauf</td>
+</tr>
+</tbody>
+</table>
+<p>Der Ablauf ist also: Initialisierung → Bedingung → Rumpf → Schritt → Bedingung → Rumpf → Schritt → … Nach dem fünften Durchlauf wird <code>i</code> zu 6, die Bedingung <code>6 &lt;= 5</code> ist falsch, und das Programm macht hinter der Schleife weiter.</p>
+<p>Die Zählvariable heißt traditionell <code>i</code> und existiert nur innerhalb der Schleife. Schleifen lassen sich auch <strong>verschachteln</strong>: Steht eine Schleife im Rumpf einer anderen, läuft die innere bei <strong>jedem</strong> Durchlauf der äußeren komplett durch – bei 3 äußeren und 4 inneren Durchläufen also 12-mal. Die beiden Zählvariablen brauchen dann verschiedene Namen (z. B. <code>zeile</code> und <code>spalte</code>).</p>
+<h3 id="ruckwarts-in-schritten-mit-summe">Rückwärts, in Schritten, mit Summe<a class="headerlink" href="#ruckwarts-in-schritten-mit-summe" title="Permanent link">&para;</a></h3>
+<p>Die drei Teile kannst du frei wählen. <code>for (int i = 10; i &gt;= 1; i--)</code> zählt <strong>rückwärts</strong> von 10 bis 1, <code>for (int i = 0; i &lt;= 20; i += 5)</code> zählt in <strong>Fünferschritten</strong> (0, 5, 10, 15, 20).</p>
+<p>Oft soll eine Schleife etwas <strong>aufsammeln</strong>. Dafür legst du <strong>vor</strong> der Schleife eine Variable mit dem Startwert an und veränderst sie in jedem Durchlauf:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                  </span><span class="c1">// Sammelvariable – muss VOR der Schleife stehen</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">summe</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w">                 </span><span class="c1">// in jedem Durchlauf kommt i dazu</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">summe</span><span class="p">);</span><span class="w">       </span><span class="c1">// 5050</span>
+</code></pre></div></td></tr></table></div>
+<p>Stünde <code>int summe = 0;</code> <strong>im</strong> Rumpf, würde die Variable in jedem Durchlauf neu angelegt – und wäre nach der Schleife gar nicht mehr bekannt.</p>
+<h3 id="verschachtelte-schleifen">Verschachtelte Schleifen<a class="headerlink" href="#verschachtelte-schleifen" title="Permanent link">&para;</a></h3>
+<p>Für alles Tabellenartige – Zeilen und Spalten – brauchst du eine Schleife in einer Schleife. Die äußere bestimmt die Zeile, die innere läuft für jede Zeile alle Spalten durch:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">zeile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">zeile</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">zeile</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">spalte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">spalte</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">spalte</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">zeile</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">spalte</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span><span class="w">        </span><span class="c1">// Zeile abschließen</span>
+<span class="p">}</span>
+<span class="c1">// Ausgabe:</span>
+<span class="c1">// 1 2 3 4</span>
+<span class="c1">// 2 4 6 8</span>
+<span class="c1">// 3 6 9 12</span>
+</code></pre></div></td></tr></table></div>
+<p>Probiere im Labor aus – <strong>erst vorhersagen, dann einstellen</strong>:</p>
+<ol>
+<li><code>0</code>, <code>&lt;</code>, <code>5</code>, Schritt <code>1</code>: Wie viele Durchläufe – und welchen Wert hat <code>i</code> danach?</li>
+<li>Ändere nur die Bedingung auf <code>&lt;=</code>. Was ändert sich?</li>
+<li>Zähle rückwärts von 10 bis 1.</li>
+<li>Was passiert bei Schrittweite <code>0</code>?</li>
+</ol>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;lab&quot;, &quot;lab&quot;: &quot;loop&quot;, &quot;title&quot;: &quot;for-Schleife ausprobieren&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="83-arrays-durchlaufen-for-und-foreach">8.3 Arrays durchlaufen: <code>for</code> und <code>foreach</code><a class="headerlink" href="#83-arrays-durchlaufen-for-und-foreach" title="Permanent link">&para;</a></h2>
+<p>Ein Wetterdienst speichert die Temperaturen eines Monats. Dreißig einzelne Variablen <code>tag1</code> bis <code>tag30</code> wären unbrauchbar – dafür gibt es das <strong>Array</strong> aus Kapitel 4: viele Werte desselben Typs unter <strong>einem</strong> Namen, angesprochen über den <strong>Index</strong>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">temperaturen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">temperaturen</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w">         </span><span class="c1">// 18 – der Index beginnt bei 0</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">temperaturen</span><span class="p">.</span><span class="n">Length</span><span class="p">);</span><span class="w">     </span><span class="c1">// 4  – Anzahl der Elemente</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">temperaturen</span><span class="p">[</span><span class="n">temperaturen</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 24 – das letzte Element</span>
+</code></pre></div></td></tr></table></div>
+<p><code>Length</code> liefert die <strong>Anzahl</strong> der Elemente. Weil der Index bei 0 beginnt, hat das letzte Element den Index <code>Length - 1</code>. Erst mit Schleifen werden Arrays richtig nützlich: Der Code bleibt gleich, egal ob vier oder vierhundert Werte darin stehen.</p>
+<h3 id="for-mit-index"><code>for</code> mit Index<a class="headerlink" href="#for-mit-index" title="Permanent link">&para;</a></h3>
+<p>Die Zählvariable dient als Index. Die Standardform lautet: bei <code>0</code> beginnen, laufen <strong>solange <code>i &lt; Length</code></strong>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">hoechste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span><span class="w">             </span><span class="c1">// Startwert: das erste Element</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">hoechste</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hoechste</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w">         </span><span class="c1">// neuen Höchstwert merken</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">hoechste</span><span class="p">);</span><span class="w">                </span><span class="c1">// 24</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="foreach-jedes-element-genau-einmal"><code>foreach</code> – jedes Element genau einmal<a class="headerlink" href="#foreach-jedes-element-genau-einmal" title="Permanent link">&para;</a></h3>
+<p>Brauchst du den Index gar nicht, geht es kürzer. Mit <code>foreach</code> besuchst du <strong>jedes Element</strong> genau einmal – ohne Zähler und Grenzen. Lies es wie einen Satz: „<strong>Für jede</strong> <code>temperatur</code> <strong>in</strong> <code>temperaturen</code> …"</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">temperatur</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">temperatur</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Grad&quot;</span><span class="p">);</span><span class="w">    </span><span class="c1">// 18 Grad, 21 Grad, 19 Grad, 24 Grad</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Das funktioniert auch mit den Zeichen (<code>char</code>) eines <code>string</code> – ein Text ist für <code>foreach</code> eine Folge einzelner Zeichen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">string</span><span class="w"> </span><span class="n">wort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Schleife&quot;</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahlE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">zeichen</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">wort</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">zeichen</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">&#39;e&#39;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">anzahlE</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">anzahlE</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 2</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>for</code> mit Index</th>
+<th><code>foreach</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position bekannt?</td>
+<td>ja, über <code>i</code></td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Elemente ändern?</td>
+<td>ja: <code>zahlen[i] = 0;</code></td>
+<td>nein – die Schleifenvariable ist nur zum Lesen</td>
+</tr>
+<tr>
+<td>Nur einen Teil durchlaufen?</td>
+<td>ja, über Start und Bedingung</td>
+<td>nein, immer alle</td>
+</tr>
+<tr>
+<td>Fehleranfällig?</td>
+<td>Grenzen können falsch sein</td>
+<td>praktisch nicht</td>
+</tr>
+</tbody>
+</table>
+<p>Brauchst du die <strong>Position</strong> oder willst du Elemente <strong>ändern</strong>, nimm <code>for</code> mit Index. Der Index beginnt bei <strong>0</strong> und endet bei <code>Length - 1</code>. In allen anderen Fällen ist <code>foreach</code> die sicherere Wahl.</p>
+<div class="admonition warning">
+<p class="admonition-title">Über das Ende hinaus</p>
+<p><code>temperaturen[4]</code> gibt es bei vier Elementen nicht. Der Compiler bemerkt das nicht – das Programm stürzt erst zur Laufzeit mit einer <strong><code>IndexOutOfRangeException</code></strong> ab.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Warum beginnt das Zählen bei 0?</summary>
+<p>Der Index sagt nicht „das wievielte Element", sondern <strong>wie weit</strong> ein Element vom Anfang des Arrays entfernt ist. Das erste Element liegt direkt am Anfang – Abstand 0. Das zweite liegt ein Element weiter – Abstand 1.</p>
+<p>Der Computer berechnet die Speicheradresse eines Elements als <em>Anfang + Index × Größe eines Elements</em>. Mit dem Start bei 0 geht diese Rechnung ohne Korrektur auf. Fast alle verbreiteten Sprachen (C, Java, Python, JavaScript) zählen deshalb ab 0.</p>
+</details>
+<hr />
+<h2 id="84-break-und-continue">8.4 <code>break</code> und <code>continue</code><a class="headerlink" href="#84-break-und-continue" title="Permanent link">&para;</a></h2>
+<p>Du suchst in tausend Bestellungen eine bestimmte Nummer und findest sie an dritter Stelle. Die restlichen 997 noch zu prüfen wäre Zeitverschwendung. Für solche Fälle gibt es zwei Anweisungen, die in den normalen Ablauf einer Schleife eingreifen.</p>
+<h3 id="break-die-schleife-sofort-verlassen"><code>break</code> – die Schleife sofort verlassen<a class="headerlink" href="#break-die-schleife-sofort-verlassen" title="Permanent link">&para;</a></h3>
+<p><code>break</code> beendet die <strong>gesamte Schleife</strong> sofort. Das Programm macht hinter der schließenden Klammer weiter.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">bestellungen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">310</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">gesucht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">310</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w">                          </span><span class="c1">// -1 bedeutet: (noch) nicht gefunden</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">bestellungen</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bestellungen</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">gesucht</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span><span class="w">                              </span><span class="c1">// gefunden – der Rest interessiert nicht mehr</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">position</span><span class="p">);</span><span class="w">                </span><span class="c1">// 2</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="continue-nur-diesen-durchlauf-uberspringen"><code>continue</code> – nur diesen Durchlauf überspringen<a class="headerlink" href="#continue-nur-diesen-durchlauf-uberspringen" title="Permanent link">&para;</a></h3>
+<p><code>continue</code> überspringt den <strong>Rest des aktuellen Durchlaufs</strong> und macht mit dem nächsten weiter. Bei <code>for</code> wird vorher noch der Schritt ausgeführt.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">continue</span><span class="p">;</span><span class="w">                           </span><span class="c1">// gerade Zahlen überspringen</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">                   </span><span class="c1">// 1, 3, 5</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>break</code></th>
+<th><code>continue</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wirkung</td>
+<td>beendet die <strong>ganze</strong> Schleife</td>
+<td>beendet nur den <strong>aktuellen</strong> Durchlauf</td>
+</tr>
+<tr>
+<td>Danach geht es weiter …</td>
+<td>hinter der Schleife</td>
+<td>mit dem nächsten Durchlauf</td>
+</tr>
+<tr>
+<td>Typischer Einsatz</td>
+<td>Suche abbrechen, sobald etwas gefunden ist</td>
+<td>einzelne Werte auslassen</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Sparsam einsetzen</p>
+<p>Viele <code>break</code> und <code>continue</code> machen eine Schleife schwer lesbar. Nutze sie dort, wo sie den Code <strong>einfacher</strong> machen – z. B. um eine Suche zu beenden, sobald etwas gefunden wurde. In verschachtelten Schleifen wirken beide nur auf die <strong>innerste</strong> Schleife.</p>
+</div>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;trace&quot;, &quot;title&quot;: &quot;break und continue im Zusammenspiel&quot;, &quot;intro&quot;: &quot;Welche Zahlen werden ausgegeben? Überlege erst selbst und prüfe dann Schritt für Schritt.&quot;, &quot;code&quot;: &quot;for (int i = 1; i &lt;= 6; i++)\n{\n    if (i == 2)\n    {\n        continue;\n    }\n    if (i == 5)\n    {\n        break;\n    }\n    Console.WriteLine(i);\n}\nConsole.WriteLine(\&quot;Fertig\&quot;);\n&quot;, &quot;steps&quot;: [{&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;1&quot;}, &quot;note&quot;: &quot;Initialisierung `int i = 1`, dann Bedingung: `1 &lt;= 6` ist **true**.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`1 == 2` ist false – der Block wird übersprungen.&quot;}, {&quot;line&quot;: 7, &quot;note&quot;: &quot;`1 == 5` ist false.&quot;}, {&quot;line&quot;: 11, &quot;out&quot;: &quot;1\n&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;2&quot;}, &quot;note&quot;: &quot;Schritt `i++`, dann Bedingung: `2 &lt;= 6` ist **true**.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`2 == 2` ist **true**.&quot;}, {&quot;line&quot;: 5, &quot;note&quot;: &quot;`continue`: Der Rest dieses Durchlaufs wird übersprungen – es geht direkt zum Schritt `i++`.&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;3&quot;}, &quot;note&quot;: &quot;`3 &lt;= 6` ist **true**. Die 2 wurde nicht ausgegeben.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`3 == 2` ist false.&quot;}, {&quot;line&quot;: 7, &quot;note&quot;: &quot;`3 == 5` ist false.&quot;}, {&quot;line&quot;: 11, &quot;out&quot;: &quot;3\n&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;4&quot;}, &quot;note&quot;: &quot;`4 &lt;= 6` ist **true**.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`4 == 2` ist false.&quot;}, {&quot;line&quot;: 7, &quot;note&quot;: &quot;`4 == 5` ist false.&quot;}, {&quot;line&quot;: 11, &quot;out&quot;: &quot;4\n&quot;}, {&quot;line&quot;: 1, &quot;set&quot;: {&quot;i&quot;: &quot;5&quot;}, &quot;note&quot;: &quot;`5 &lt;= 6` ist **true**.&quot;}, {&quot;line&quot;: 3, &quot;note&quot;: &quot;`5 == 2` ist false.&quot;}, {&quot;line&quot;: 7, &quot;note&quot;: &quot;`5 == 5` ist **true**.&quot;}, {&quot;line&quot;: 9, &quot;note&quot;: &quot;`break`: Die Schleife wird sofort komplett verlassen – obwohl `i &lt;= 6` noch gelten würde.&quot;}, {&quot;line&quot;: 13, &quot;del&quot;: [&quot;i&quot;], &quot;out&quot;: &quot;Fertig\n&quot;, &quot;note&quot;: &quot;Die Zählvariable `i` existiert nach der Schleife nicht mehr. Die 5 und die 6 wurden nie ausgegeben.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="85-typische-fehler">8.5 Typische Fehler<a class="headerlink" href="#85-typische-fehler" title="Permanent link">&para;</a></h2>
+<p>Schleifenfehler sind tückisch: Der Compiler ist meist zufrieden, und das Programm läuft – nur einmal zu oft, einmal zu wenig oder ohne Ende. Drei Fehler passieren fast jedem.</p>
+<h3 id="die-endlosschleife">Die Endlosschleife<a class="headerlink" href="#die-endlosschleife" title="Permanent link">&para;</a></h3>
+<p>Die Veränderung fehlt oder läuft in die falsche Richtung. Die Bedingung bleibt für immer wahr, das Programm „hängt". In der Konsole brichst du es mit <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> ab.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">       </span><span class="c1">// gibt endlos 1 aus</span>
+<span class="w">                                </span><span class="c1">// i++ fehlt – die Bedingung bleibt für immer wahr</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="der-off-by-one-fehler">Der Off-by-one-Fehler<a class="headerlink" href="#der-off-by-one-fehler" title="Permanent link">&para;</a></h3>
+<p>Ein Durchlauf zu viel oder zu wenig – meist durch <code>&lt;=</code> statt <code>&lt;</code> oder einen falschen Startwert. Bei Arrays endet das mit einem Absturz:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">zahlen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="w"> </span><span class="p">};</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">zahlen</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w">    </span><span class="c1">// &lt;= ist ein Durchlauf zu viel</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">zahlen</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w">           </span><span class="c1">// 4. Durchlauf: IndexOutOfRangeException</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="das-semikolon-nach-dem-schleifenkopf">Das Semikolon nach dem Schleifenkopf<a class="headerlink" href="#das-semikolon-nach-dem-schleifenkopf" title="Permanent link">&para;</a></h3>
+<p>Ein Semikolon direkt hinter der Bedingung ist ein <strong>leerer Rumpf</strong>. Der Block darunter gehört dann nicht mehr zur Schleife.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">                  </span><span class="c1">// Semikolon = leerer Rumpf → Endlosschleife</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">k</span><span class="p">);</span><span class="w">       </span><span class="c1">// wird nie erreicht</span>
+<span class="w">    </span><span class="n">k</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Visual Studio unterstreicht ein solches Semikolon grün – nimm diese Warnung ernst.</p>
+<div class="admonition info">
+<p class="admonition-title">Grenzfälle prüfen</p>
+<p>Frage dich bei jeder Schleife: Was ist der <strong>erste</strong> Wert, was der <strong>letzte</strong>? Was passiert bei <strong>null</strong> Durchläufen? Bei einem Array mit 3 Elementen sind die Indizes <code>0</code>, <code>1</code>, <code>2</code> – deshalb <code>i &lt; zahlen.Length</code>.</p>
+</div>
+<details class="info">
+<summary>Exkurs: Einer Schleife im Debugger zusehen</summary>
+<p>Wenn eine Schleife nicht tut, was sie soll, hilft Zusehen mehr als Grübeln:</p>
+<ol>
+<li>Klicke links neben die Zeile des Schleifenkopfs – ein roter Punkt erscheint (<strong>Haltepunkt</strong>, auch mit <span class="keys"><kbd class="key-f9">F9</kbd></span>).</li>
+<li>Starte mit <span class="keys"><kbd class="key-f5">F5</kbd></span>. Das Programm hält an dieser Zeile an.</li>
+<li>Mit <span class="keys"><kbd class="key-f10">F10</kbd></span> führst du jeweils <strong>eine</strong> Zeile aus. Im Fenster <strong>Lokal</strong> siehst du, wie sich die Zählvariable verändert.</li>
+<li>Mit <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-f5">F5</kbd></span> beendest du das Debuggen.</li>
+</ol>
+<p>So erkennst du sofort, ob die Schleife einmal zu oft läuft oder die Zählvariable sich gar nicht bewegt.</p>
+</details>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;bughunt&quot;, &quot;title&quot;: &quot;Drei Schleifen, drei Fehler&quot;, &quot;prompt&quot;: &quot;Jede der drei Schleifen enthält genau einen Fehler. Der Code lässt sich kompilieren – die Fehler zeigen sich erst beim Ausführen.&quot;, &quot;code&quot;: &quot;int i = 0;\nwhile (i &lt; 5);\n{\n    Console.WriteLine(i);\n    i++;\n}\n\nint[] werte = { 10, 20, 30 };\nfor (int k = 0; k &lt;= werte.Length; k++)\n{\n    Console.WriteLine(werte[k]);\n}\n\nint n = 10;\nwhile (n &gt; 0)\n{\n    Console.WriteLine(n);\n    n++;\n}\n&quot;, &quot;bugs&quot;: [{&quot;line&quot;: 2, &quot;explain&quot;: &quot;Das Semikolon hinter dem Schleifenkopf ist ein leerer Rumpf. Die Schleife wiederholt „nichts“, `i` bleibt 0 – eine Endlosschleife. Der Block darunter wird nie erreicht.&quot;}, {&quot;line&quot;: 9, &quot;explain&quot;: &quot;Off-by-one: Gültige Indizes sind 0, 1 und 2. Mit `&lt;=` wird auch `werte[3]` gelesen – das führt zu einer `IndexOutOfRangeException`. Richtig ist `k &lt; werte.Length`.&quot;}, {&quot;line&quot;: 18, &quot;explain&quot;: &quot;`n` wird größer statt kleiner – die Bedingung `n &gt; 0` bleibt wahr. Für einen Countdown muss es `n--` heißen.&quot;}], &quot;explain&quot;: &quot;Alle drei Fehler findet der Compiler nicht (beim Semikolon gibt es höchstens eine Warnung). Deshalb lohnt es sich, bei jeder Schleife Start, Ende und Veränderung bewusst zu prüfen.&quot;}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+<hr />
+<h2 id="86-welche-schleife-wann">8.6 Welche Schleife wann?<a class="headerlink" href="#86-welche-schleife-wann" title="Permanent link">&para;</a></h2>
+<p>Grundsätzlich lässt sich jede Schleife durch jede andere ersetzen – dieselbe Aufgabe, zwei Schreibweisen:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">for</label><label for="__tabbed_1_2">while</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="n">i</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<p>Die Wahl ist also keine Frage von richtig oder falsch, sondern der <strong>Lesbarkeit</strong>: Die passende Schleife zeigt dem Leser sofort, was gemeint ist.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Schleife</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anzahl der Durchläufe steht <strong>vorher fest</strong> („10-mal", „von 1 bis n")</td>
+<td><code>for</code></td>
+</tr>
+<tr>
+<td><strong>Jedes Element</strong> eines Arrays oder jedes Zeichen eines Textes</td>
+<td><code>foreach</code></td>
+</tr>
+<tr>
+<td>Wiederholen, <strong>solange</strong> etwas gilt – eventuell auch gar nicht</td>
+<td><code>while</code></td>
+</tr>
+<tr>
+<td><strong>Mindestens einmal</strong> ausführen, danach prüfen (Eingaben, Menüs)</td>
+<td><code>do-while</code></td>
+</tr>
+</tbody>
+</table>
+<p>Zwei Fragen führen fast immer zur richtigen Wahl: <strong>„Weiß ich vorher, wie oft?"</strong> – dann <code>for</code> oder <code>foreach</code>. Wenn nicht: <strong>„Muss der Rumpf mindestens einmal laufen?"</strong> – dann <code>do-while</code>, sonst <code>while</code>.</p>
+<p>Im Pseudocode erkennst du die Schleifen an ihren Schlüsselwörtern wieder: <code>SOLANGE bedingung … ENDE SOLANGE</code> wird zu <code>while</code>, <code>WIEDERHOLE … SOLANGE bedingung</code> zu <code>do-while</code> und <code>FÜR i VON 1 BIS n</code> zu <code>for</code>.</p>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> Zählen mit for</summary>
+<p>Schreibe ein Konsolenprogramm mit drei <code>for</code>-Schleifen:</p>
+<ol>
+<li>Gib die Zahlen von <strong>1 bis 10</strong> aus – jede in einer eigenen Zeile.</li>
+<li>Gib die Zahlen von <strong>10 bis 1</strong> rückwärts in <strong>einer</strong> Zeile aus, getrennt durch Leerzeichen. Schließe die Zeile danach mit <code>Console.WriteLine();</code> ab – ohne Text in den Klammern gibt das nur den Zeilenumbruch aus.</li>
+<li>Gib alle <strong>geraden</strong> Zahlen von 2 bis 20 aus.</li>
+</ol>
+<p>Prüfe vor dem Start im Kopf: Was ist jeweils der erste, was der letzte ausgegebene Wert?</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Rückwärts zählen: Startwert 10, Bedingung <code>i &gt;= 1</code>, Schritt <code>i--</code>. Für die geraden Zahlen kannst du die Schrittweite ändern (<code>i += 2</code>) – oder mit <code>i % 2 == 0</code> prüfen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 1. Vorwärts</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 2. Rückwärts in einer Zeile</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+
+<span class="c1">// 3. Gerade Zahlen</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Jede Schleife hat ihr eigenes <code>i</code> – die Zählvariable existiert nur innerhalb „ihrer" Schleife.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Summe bis zur Null</summary>
+<p>Schreibe ein Programm, das den Benutzer <strong>immer wieder</strong> nach einer ganzen Zahl fragt und alle Eingaben aufsummiert. Die Eingabe <strong>0</strong> beendet das Programm.</p>
+<p>Am Ende werden ausgegeben:</p>
+<ul>
+<li>die <strong>Summe</strong> aller Zahlen</li>
+<li>die <strong>Anzahl</strong> der eingegebenen Zahlen (ohne die abschließende 0)</li>
+<li>der <strong>Durchschnitt</strong> – aber nur, wenn mindestens eine Zahl eingegeben wurde</li>
+</ul>
+<p><strong>Zusatz:</strong> Ungültige Eingaben (z. B. <code>abc</code>) sollen das Programm nicht abstürzen lassen, sondern mit einem Hinweis übersprungen werden.</p>
+<p>Leite vor dem Programmieren <strong>drei Testfälle</strong> ab (Eingaben und erwartete Ausgabe).</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Eingabe muss mindestens einmal erfolgen – welche Schleife passt? Für den Durchschnitt brauchst du eine Kommazahl: <code>(double)summe / anzahl</code>. Für den Zusatz hilft <code>continue</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">anzahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+
+<span class="k">do</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Zahl (0 = Ende): &quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">zahl</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Das war keine ganze Zahl.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">zahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w">      </span><span class="c1">// irgendein Wert ungleich 0, damit die Schleife weiterläuft</span>
+<span class="w">        </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">zahl</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">summe</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">        </span><span class="n">anzahl</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">zahl</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Anzahl: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">anzahl</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">anzahl</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">durchschnitt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">summe</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">anzahl</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Durchschnitt: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">durchschnitt</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Es wurden keine Zahlen eingegeben.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Bei <code>continue</code> in einer <code>do-while</code>-Schleife springt das Programm zur <strong>Bedingung</strong> am Ende. <code>TryParse</code> setzt <code>zahl</code> bei einer ungültigen Eingabe auf 0 – deshalb wird hier bewusst ein anderer Wert zugewiesen, sonst würde die Schleife enden.</p>
+<p>Mögliche Testfälle:</p>
+<table>
+<thead>
+<tr>
+<th>Eingaben</th>
+<th>Erwartete Ausgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5, 10, 15, 0</td>
+<td>Summe 30, Anzahl 3, Durchschnitt 10</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Summe 0, Anzahl 0, „Es wurden keine Zahlen eingegeben."</td>
+</tr>
+<tr>
+<td>3, abc, 4, 0</td>
+<td>Hinweis bei <code>abc</code>, Summe 7, Anzahl 2, Durchschnitt 3,5</td>
+</tr>
+</tbody>
+</table>
+<p>Auf einem deutschen Windows erscheint der Durchschnitt mit <strong>Komma</strong> (<code>3,5</code>).</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Messwerte auswerten</summary>
+<p>Gegeben ist ein Array mit Temperaturmesswerten einer Woche:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">temperaturen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div></td></tr></table></div>
+<p>Schreibe ein Programm, das <strong>ohne fertige Hilfsmethoden</strong> (kein <code>Max()</code>, <code>Min()</code>, <code>Sum()</code>) Folgendes ermittelt und ausgibt:</p>
+<ol>
+<li>die <strong>höchste</strong> und die <strong>niedrigste</strong> Temperatur</li>
+<li>den <strong>Tag</strong> (1–7), an dem die höchste Temperatur gemessen wurde</li>
+<li>die <strong>Anzahl der Sommertage</strong> (25 Grad oder mehr)</li>
+<li>den <strong>ersten</strong> Tag, an dem es wärmer als 24 Grad war – danach soll nicht weitergesucht werden</li>
+</ol>
+<p>Begründe für jede Teilaufgabe kurz, warum du <code>for</code> oder <code>foreach</code> gewählt hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Starte Maximum und Minimum mit dem <strong>ersten</strong> Element (<code>temperaturen[0]</code>), nicht mit 0. Sobald du die Position brauchst (Teil 2 und 4), ist <code>for</code> mit Index die bessere Wahl. Für Teil 4 hilft <code>break</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">temperaturen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">27</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// 1 + 2: Maximum, Minimum und Tag des Maximums – Index nötig, daher for</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">tagMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">max</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">tagMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">         </span><span class="c1">// Index 0 ist Tag 1</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">min</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Höchste Temperatur: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Grad an Tag &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">tagMax</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Niedrigste Temperatur: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; Grad&quot;</span><span class="p">);</span>
+
+<span class="c1">// 3: Sommertage zählen – Position egal, daher foreach</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">sommertage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">temperatur</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperatur</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">25</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sommertage</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Sommertage: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sommertage</span><span class="p">);</span>
+
+<span class="c1">// 4: Erster Tag über 24 Grad – Suche mit break beenden</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">ersterTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">              </span><span class="c1">// 0 bedeutet: nicht gefunden</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">temperaturen</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">temperaturen</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">24</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ersterTag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ersterTag</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Erster Tag über 24 Grad: Tag &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ersterTag</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Kein Tag über 24 Grad.&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Erwartete Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>Höchste Temperatur: 30 Grad an Tag 5
+Niedrigste Temperatur: 16 Grad
+Sommertage: 3
+Erster Tag über 24 Grad: Tag 3
+</code></pre></div></td></tr></table></div>
+<p>Die erste Schleife darf bei <code>i = 1</code> beginnen, weil das Element 0 bereits als Startwert verwendet wird.</p>
+</details>
+</details>
+<hr />
+<h2 id="praxis-teil">Praxis-Teil<a class="headerlink" href="#praxis-teil" title="Permanent link">&para;</a></h2>
+<p><strong>Der Zahlen-Werkzeugkasten</strong> · ca. 3 Stunden</p>
+<p>Eine Grundschullehrerin wünscht sich ein kleines Konsolenprogramm für den Matheunterricht: Es zeigt ein Menü, führt die gewählte Aktion aus und läuft so lange, bis sie es ausdrücklich beendet. Du baust das Programm Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Du arbeitest <strong>allein und in deinem Tempo</strong>; Fragen stellst du im Chat. Am Ende liegen <strong>Pseudocode</strong>, ein <strong>ausgefülltes Testprotokoll</strong> und ein <strong>lauffähiges Programm</strong> vor.</p>
+<p>So soll das Menü aussehen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>=== Zahlen-Werkzeugkasten ===
+1 - Einmaleins-Reihe anzeigen
+2 - Summe von 1 bis n berechnen
+3 - Countdown
+0 - Beenden
+Deine Wahl:
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Menüpunkt</th>
+<th>Anforderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Einmaleins-Reihe</strong></td>
+<td>fragt nach einer Zahl von 1 bis 10 und gibt die Reihe aus (<code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code>)</td>
+</tr>
+<tr>
+<td><strong>2 Summe</strong></td>
+<td>fragt nach <code>n</code> (mindestens 1) und gibt die Summe <code>1 + 2 + … + n</code> aus</td>
+</tr>
+<tr>
+<td><strong>3 Countdown</strong></td>
+<td>fragt nach einem Startwert (1 bis 20), zählt bis 1 herunter und gibt am Ende <code>Los!</code> aus</td>
+</tr>
+<tr>
+<td><strong>0 Beenden</strong></td>
+<td>verabschiedet sich und beendet das Programm</td>
+</tr>
+<tr>
+<td><strong>Immer</strong></td>
+<td>Das Menü erscheint nach jeder Aktion erneut. Jede Zahleneingabe wird abgesichert: Bei ungültiger Eingabe wird erneut gefragt. Eine unbekannte Menüauswahl führt zu einem Hinweis.</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 1 – Ablauf planen und Testfälle ableiten · 40 min</summary>
+<p>Noch kein Visual Studio – erst der Plan.</p>
+<ol>
+<li>Schreibe <strong>Pseudocode</strong> für die Menüschleife: Menü ausgeben, Wahl einlesen, je nach Wahl verzweigen, wiederholen bis <code>0</code>. Schleifen notierst du im Pseudocode als <code>SOLANGE bedingung … ENDE SOLANGE</code> (Prüfung am Anfang) oder <code>WIEDERHOLE … SOLANGE bedingung</code> (Prüfung am Ende), eine Auswahl aus festen Werten als <code>FALLS wahl</code> mit einer Zeile je Wert.</li>
+<li>Lege für jede der folgenden Stellen die <strong>Schleifenart</strong> fest und begründe sie in einem Satz: (a) Menü wiederholen, (b) Eingabe so lange erfragen, bis sie gültig ist, (c) Einmaleins-Reihe, (d) Summe, (e) Countdown.</li>
+<li>Lege eine <strong>Testfalltabelle</strong> mit den Spalten <strong>Nr. · Eingaben · Erwartetes Ergebnis · Art · Tatsächlich · OK?</strong> an und trage mindestens <strong>8 Testfälle</strong> ein: Normalfälle, Grenzwerte (1, 10, 20) und Fehleingaben. Rechne die erwarteten Ergebnisse von Hand aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> dein Pseudocode das Beenden mit <code>0</code> enthält und die Tabelle für jeden Menüpunkt mindestens einen Normalfall und eine Fehleingabe hat.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Frage dich bei jeder Schleife: Steht die Anzahl der Durchläufe vorher fest (→ <code>for</code>)? Muss der Rumpf mindestens einmal laufen (→ <code>do-while</code>)? Oder wird erst geprüft und dann vielleicht gar nichts getan (→ <code>while</code>)?</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p><strong>Pseudocode der Menüschleife:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>WIEDERHOLE
+    Menü ausgeben
+    wahl einlesen
+    FALLS wahl
+        1: Einmaleins-Reihe
+        2: Summe
+        3: Countdown
+        0: Verabschiedung
+        sonst: Hinweis &quot;Ungültige Auswahl&quot;
+SOLANGE wahl ungleich 0
+</code></pre></div></td></tr></table></div>
+<p><strong>Schleifenarten:</strong> (a) <code>do-while</code> – das Menü muss mindestens einmal erscheinen · (b) <code>do-while</code> – erst fragen, dann prüfen · (c) <code>for</code> – genau 10 Durchläufe · (d) <code>for</code> – genau n Durchläufe · (e) <code>while</code> oder <code>for</code> rückwärts – beides ist vertretbar.</p>
+<p><strong>Testfälle:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Eingaben</th>
+<th>Erwartetes Ergebnis</th>
+<th>Art</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>1</code>, <code>7</code></td>
+<td>Reihe von <code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code>, Menü erscheint erneut</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>1</code>, <code>10</code></td>
+<td>Letzte Zeile <code>10 x 10 = 100</code></td>
+<td>Grenzwert</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>1</code>, <code>11</code>, <code>abc</code>, <code>3</code></td>
+<td>Zweimal Hinweis, dann 3er-Reihe</td>
+<td>Fehleingabe</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>2</code>, <code>1</code></td>
+<td>Summe 1</td>
+<td>Grenzwert</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>2</code>, <code>100</code></td>
+<td>Summe 5050</td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>3</code>, <code>3</code></td>
+<td><code>3</code>, <code>2</code>, <code>1</code>, <code>Los!</code></td>
+<td>Normalfall</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>9</code></td>
+<td>Hinweis „Ungültige Auswahl", Menü erscheint erneut</td>
+<td>Fehleingabe</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>x</code></td>
+<td>Hinweis „Ungültige Auswahl", Menü erscheint erneut</td>
+<td>Fehleingabe</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>0</code></td>
+<td>Verabschiedung, Programm endet</td>
+<td>Normalfall</td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 2 – Das Menügerüst · 30 min</summary>
+<p>Jetzt in Visual Studio: neues Konsolenprojekt <code>Werkzeugkasten</code>.</p>
+<ol>
+<li>Gib das Menü in einer <code>do-while</code>-Schleife aus und lies die Wahl mit <code>int.TryParse</code> ein. Ist die Eingabe keine Zahl, setze <code>wahl</code> auf <code>-1</code> – <code>TryParse</code> hinterlässt bei Misserfolg eine <code>0</code>, und die würde das Programm beenden. Deklariere <code>wahl</code> <strong>vor</strong> dem <code>do</code>, damit die Bedingung am Ende die Variable kennt (Abschnitt 8.1).</li>
+<li>Verzweige mit <code>switch</code>: Die Fälle 1, 2 und 3 geben vorerst nur einen Platzhalter aus (z. B. <code>Einmaleins – kommt noch.</code>), Fall 0 verabschiedet sich, <code>default</code> meldet eine ungültige Auswahl.</li>
+<li>Die Schleife läuft, <strong>solange</strong> <code>wahl</code> nicht 0 ist.</li>
+<li>Teste: <code>1</code>, <code>9</code>, <code>x</code>, <code>0</code>.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> das Menü nach jeder Eingabe wieder erscheint und nur <code>0</code> das Programm beendet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Das Gerüst: <code>int wahl;</code> – dann <code>do { Menü ausgeben, einlesen, switch } while (wahl != 0);</code>. Achtung beim Abschluss: Nach <code>while (wahl != 0)</code> steht bei <code>do-while</code> ein Semikolon.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Werkzeugkasten</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">wahl</span><span class="p">;</span>
+<span class="w">            </span><span class="k">do</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Zahlen-Werkzeugkasten ===&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;1 - Einmaleins-Reihe anzeigen&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;2 - Summe von 1 bis n berechnen&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;3 - Countdown&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;0 - Beenden&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Deine Wahl: &quot;</span><span class="p">);</span>
+
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">wahl</span><span class="p">))</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">wahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w">      </span><span class="c1">// ungültig, landet im default-Zweig</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">wahl</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Einmaleins – kommt noch.&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Summe – kommt noch.&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Countdown – kommt noch.&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bis zum nächsten Mal!&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                    </span><span class="k">default</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ungültige Auswahl – bitte 0, 1, 2 oder 3 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">wahl</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 3 – Menüpunkt 1 – die Einmaleins-Reihe · 30 min</summary>
+<p>Der erste Platzhalter wird durch echten Code ersetzt.</p>
+<ol>
+<li>Frage in <code>case 1</code> nach der Reihe (1 bis 10). Sichere die Eingabe mit dem Muster aus Abschnitt 8.1 ab: <code>do-while</code> mit <code>TryParse</code> – und erweitere die Prüfung mit <code>&amp;&amp;</code> um den <strong>erlaubten Bereich</strong>, wie dort unter dem Beispiel gezeigt.</li>
+<li>Gib bei ungültiger Eingabe einen Hinweis aus und frage erneut.</li>
+<li>Gib die Reihe mit einer <code>for</code>-Schleife aus: <code>1 x 7 = 7</code> bis <code>10 x 7 = 70</code>.</li>
+<li>Führe die Testfälle 1 bis 3 aus deiner Tabelle durch.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Eingaben <code>11</code> und <code>abc</code> abgelehnt werden und die 7er-Reihe mit <code>10 x 7 = 70</code> endet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>int.TryParse(…, out reihe) &amp;&amp; reihe &gt;= 1 &amp;&amp; reihe &lt;= 10</code> liefert genau dann <code>true</code>, wenn die Eingabe eine Zahl ist <strong>und</strong> im Bereich liegt. Bei <code>i + " x " + reihe + " = " + (i * reihe)</code> brauchst du die Klammern um die Multiplikation nicht zwingend – sie machen die Absicht aber sichtbar.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Neuer Inhalt von <code>case 1</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">reihe</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">reiheOk</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Welche Reihe (1-10)? &quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">reiheOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">reihe</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">reiheOk</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl von 1 bis 10 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">reiheOk</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; x &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; = &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">reihe</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 4 – Menüpunkte 2 und 3 – Summe und Countdown · 35 min</summary>
+<p>Die beiden übrigen Platzhalter folgen demselben Bauplan: erst abgesichert fragen, dann rechnen.</p>
+<ol>
+<li><strong>Summe:</strong> Frage nach <code>n</code> (mindestens 1) und berechne <code>1 + 2 + … + n</code> mit einer Schleife. Ausgabe: <code>Die Summe von 1 bis 100 ist 5050.</code></li>
+<li><strong>Countdown:</strong> Frage nach dem Startwert (1 bis 20), zähle bis 1 herunter und gib danach <code>Los!</code> aus.</li>
+<li>Sichere <strong>beide</strong> Eingaben genauso ab wie in Etappe 3. Wichtig: Alle <code>case</code>-Blöcke eines <code>switch</code> teilen sich einen Gültigkeitsbereich – Variablen, die du in verschiedenen <code>case</code>-Blöcken anlegst, brauchen deshalb unterschiedliche Namen (z. B. <code>reihe</code>, <code>n</code>, <code>start</code>).</li>
+<li>Probiere alle Menüpunkte nacheinander in <strong>einem</strong> Programmlauf aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die Summe bis 100 den Wert 5050 ergibt und der Countdown ab 3 die Zeilen <code>3</code>, <code>2</code>, <code>1</code>, <code>Los!</code> ausgibt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die Summenvariable muss <strong>vor</strong> der Schleife mit 0 starten. Meldet der Compiler, eine Variable sei „bereits definiert", hast du denselben Namen in zwei <code>case</code>-Blöcken verwendet.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Vollständiges Programm:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span>
+<span class="normal">92</span>
+<span class="normal">93</span>
+<span class="normal">94</span>
+<span class="normal">95</span>
+<span class="normal">96</span>
+<span class="normal">97</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">Werkzeugkasten</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Main</span><span class="p">(</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">wahl</span><span class="p">;</span>
+<span class="w">            </span><span class="k">do</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;=== Zahlen-Werkzeugkasten ===&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;1 - Einmaleins-Reihe anzeigen&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;2 - Summe von 1 bis n berechnen&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;3 - Countdown&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;0 - Beenden&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Deine Wahl: &quot;</span><span class="p">);</span>
+
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">wahl</span><span class="p">))</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">wahl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span><span class="w">      </span><span class="c1">// ungültig, landet im default-Zweig</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">wahl</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="w">                        </span><span class="kt">int</span><span class="w"> </span><span class="n">reihe</span><span class="p">;</span>
+<span class="w">                        </span><span class="kt">bool</span><span class="w"> </span><span class="n">reiheOk</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">do</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Welche Reihe (1-10)? &quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">reiheOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">reihe</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">reiheOk</span><span class="p">)</span>
+<span class="w">                            </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl von 1 bis 10 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">reiheOk</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; x &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">reihe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; = &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">reihe</span><span class="p">));</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span>
+<span class="w">                        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">                        </span><span class="kt">bool</span><span class="w"> </span><span class="n">nOk</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">do</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Summe von 1 bis n – n (mindestens 1)? &quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">nOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">nOk</span><span class="p">)</span>
+<span class="w">                            </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl ab 1 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">nOk</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="kt">int</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">summe</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Die Summe von 1 bis &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; ist &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">summe</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;.&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span>
+<span class="w">                        </span><span class="kt">int</span><span class="w"> </span><span class="n">start</span><span class="p">;</span>
+<span class="w">                        </span><span class="kt">bool</span><span class="w"> </span><span class="n">startOk</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">do</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Startwert (1-20)? &quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">startOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">start</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">                            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">startOk</span><span class="p">)</span>
+<span class="w">                            </span><span class="p">{</span>
+<span class="w">                                </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl von 1 bis 20 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">startOk</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">start</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="n">start</span><span class="p">);</span>
+<span class="w">                            </span><span class="n">start</span><span class="o">--</span><span class="p">;</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Los!&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bis zum nächsten Mal!&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">                    </span><span class="k">default</span><span class="p">:</span>
+<span class="w">                        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Ungültige Auswahl – bitte 0, 1, 2 oder 3 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">                        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">wahl</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 5 – Testprotokoll ausfüllen und Code selbst prüfen · 30 min</summary>
+<ol>
+<li>Führe <strong>alle</strong> Testfälle aus Etappe 1 durch und trage <strong>Tatsächlich</strong> und <strong>OK?</strong> ein.</li>
+<li>Weicht etwas ab: Behebe den Fehler und führe danach <strong>alle</strong> Testfälle erneut durch.</li>
+<li>Teste gezielt die <strong>Grenzen</strong>: Reihe 1 und 10, <code>n</code> = 1, Startwert 1 und 20, außerdem 0, 11 und 21.</li>
+<li><strong>Härtetest:</strong> Probiere an jeder Zahlenabfrage diese Eingaben aus und notiere, was passiert: leere Eingabe (nur <span class="keys"><kbd class="key-enter">Enter</kbd></span>), <code>1.5</code>, <code>-3</code> und <code>2</code> mit Leerzeichen davor und dahinter.</li>
+<li><strong>Selbst-Review:</strong> Geh jede Schleife durch und beantworte schriftlich: Warum genau diese Schleifenart? Wodurch wird die Bedingung irgendwann falsch – droht irgendwo eine Endlosschleife?</li>
+<li>Markiere in deinem Code alle Stellen, die sich <strong>fast wörtlich wiederholen</strong>, und zähle sie.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> in der Spalte <strong>OK?</strong> überall „ja" steht und du die wiederholten Blöcke gezählt hast.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Typische Funde: Off-by-one (<code>i &lt; 10</code> statt <code>i &lt;= 10</code>), die Summe wird nicht bei jedem Aufruf auf 0 gesetzt, oder der Countdown gibt auch die 0 aus.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Mit dem Programm aus Etappe 4 liefern alle neun Testfälle das erwartete Ergebnis.</p>
+<p>Ergänzende Grenzwert-Tests:</p>
+<table>
+<thead>
+<tr>
+<th>Eingaben</th>
+<th>Erwartetes Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code>, <code>1</code></td>
+<td>Reihe von <code>1 x 1 = 1</code> bis <code>10 x 1 = 10</code></td>
+</tr>
+<tr>
+<td><code>1</code>, <code>0</code>, <code>5</code></td>
+<td>einmal Hinweis, dann 5er-Reihe</td>
+</tr>
+<tr>
+<td><code>3</code>, <code>1</code></td>
+<td><code>1</code>, <code>Los!</code></td>
+</tr>
+<tr>
+<td><code>3</code>, <code>20</code></td>
+<td>zählt von 20 bis 1, dann <code>Los!</code></td>
+</tr>
+<tr>
+<td><code>3</code>, <code>21</code>, <code>2</code></td>
+<td>einmal Hinweis, dann <code>2</code>, <code>1</code>, <code>Los!</code></td>
+</tr>
+<tr>
+<td><code>2</code>, <code>0</code>, <code>4</code></td>
+<td>einmal Hinweis, dann <code>Die Summe von 1 bis 4 ist 10.</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Härtetest:</strong> leere Eingabe → Hinweis; <code>1.5</code> → Hinweis; <code>-3</code> → Hinweis; <code>2</code> mit Leerzeichen → wird akzeptiert, weil <code>TryParse</code> Leerzeichen am Rand ignoriert.</p>
+<p><strong>Beobachtung zu Schritt 6:</strong> Der Block „fragen, prüfen, wiederholen" steht <strong>dreimal</strong> fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du drei Stellen ändern. Genau dieses Problem lösen in Kapitel 9 die <strong>Methoden</strong>.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Etappe 6 – Abschluss-Check · 15 min</summary>
+<p>Prüfe dein Ergebnis selbst – Punkt für Punkt:</p>
+<ul>
+<li>Ein kompletter Durchlauf klappt: ein Menüpunkt mit gültiger Eingabe, einer mit Fehleingabe, dann beenden mit <code>0</code>.</li>
+<li>Das <strong>Testprotokoll</strong> ist vollständig, in der Spalte <strong>OK?</strong> steht überall „ja".</li>
+<li>Zu jeder Schleife kannst du in einem Satz sagen, warum du diese Schleifenart gewählt hast.</li>
+<li>Du hast notiert, wie oft der Block „fragen, prüfen, wiederholen" in deinem Programm steht.</li>
+</ul>
+<p>Schreibe danach <strong>2–3 Sätze</strong> auf: Was lief gut? Was war schwierig? Was würdest du als Nächstes verbessern?</p>
+<p><strong>Fertig, wenn:</strong> alle Punkte abgehakt sind und deine Sätze stehen.</p>
+<p><strong>Freiwillig:</strong> Wer mag, zeigt sein Ergebnis am Ende im Call.</p>
+<details class="success">
+<summary>Lösung</summary>
+<p>Ein gelungenes Ergebnis beantwortet drei Fragen: <strong>Was</strong> tut das Programm? <strong>Woher</strong> weißt du, dass es stimmt (Testprotokoll)? <strong>Wo</strong> würdest du es als Nächstes verbessern?</p>
+<p>Die Zahl aus dem letzten Punkt brauchst du morgen: Kapitel 9 beginnt genau mit diesem dreifach vorhandenen Block.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Menüpunkt 4 – Teiler einer Zahl · 20 min</summary>
+<p>Erweitere den Werkzeugkasten um einen vierten Menüpunkt.</p>
+<ol>
+<li>Ergänze im Menü die Zeile <code>4 - Teiler einer Zahl anzeigen</code> und passe den Hinweis im <code>default</code>-Zweig an.</li>
+<li>Frage abgesichert nach einer Zahl von 1 bis 100.</li>
+<li>Gib alle Teiler in <strong>einer Zeile</strong> aus und darunter ihre Anzahl. Verwende in der Schleife <code>continue</code>, um Nicht-Teiler zu überspringen. Die Zeile mit den Teilern schließt du mit <code>Console.WriteLine();</code> ab – ohne Text gibt das nur den Zeilenumbruch aus.</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> für die Zahl 12 die Zeile <code>1 2 3 4 6 12</code> und danach <code>Anzahl der Teiler: 6</code> erscheint.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p><code>zahl % i == 0</code> bedeutet: <code>i</code> teilt <code>zahl</code> ohne Rest. <code>Console.Write</code> bleibt in derselben Zeile.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="mi">4</span><span class="p">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">zahlOk</span><span class="p">;</span>
+<span class="w">    </span><span class="k">do</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;Welche Zahl (1-100)? &quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">zahlOk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">.</span><span class="n">TryParse</span><span class="p">(</span><span class="n">Console</span><span class="p">.</span><span class="n">ReadLine</span><span class="p">(),</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">zahl</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zahl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">zahlOk</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Bitte eine ganze Zahl von 1 bis 100 eingeben.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">zahlOk</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">anzahlTeiler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">zahl</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">zahl</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span><span class="w">       </span><span class="c1">// kein Teiler: weiter mit dem nächsten i</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">anzahlTeiler</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">(</span><span class="s">&quot;Anzahl der Teiler: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">anzahlTeiler</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Weitere Proben: 1 → <code>1</code>, Anzahl 1 · 7 → <code>1 7</code>, Anzahl 2 · 100 → <code>1 2 4 5 10 20 25 50 100</code>, Anzahl 9.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--4">Praxis</span> Bonus – Menüpunkt 5 – die ganze Einmaleins-Tabelle · 20 min</summary>
+<p>Eine Schleife <strong>in</strong> einer Schleife (verschachtelte Schleifen, Abschnitt 8.2): Gib das komplette kleine Einmaleins als Tabelle mit 10 Zeilen und 10 Spalten aus.</p>
+<ol>
+<li>Ergänze den Menüpunkt <code>5 - Einmaleins-Tabelle</code>.</li>
+<li>Die äußere Schleife läuft über die Zeilen, die innere über die Spalten; in jeder Zelle steht das Produkt aus Zeilen- und Spaltennummer.</li>
+<li>Trenne die Werte mit einem Tabulator: Der Text <code>"\t"</code> steht für das Tabulator-Zeichen, das die nächste Ausgabe an die nächste Spaltenposition rückt. Du hängst ihn wie jeden anderen Text an, z. B. <code>Console.Write(wert + "\t");</code>.</li>
+<li>Nach jeder Tabellenzeile folgt ein Zeilenumbruch (<code>Console.WriteLine();</code>).</li>
+</ol>
+<p><strong>Fertig, wenn:</strong> die erste Zeile mit <code>1</code> beginnt und mit <code>10</code> endet und die letzte Zeile mit <code>100</code> endet.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Die innere Schleife läuft für <strong>jeden</strong> Durchlauf der äußeren komplett durch: 10 · 10 = 100 Ausgaben. Gib den beiden Zählvariablen sprechende Namen wie <code>zeile</code> und <code>spalte</code>.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="mi">5</span><span class="p">:</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">zeile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">zeile</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">zeile</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">spalte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">spalte</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">spalte</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Console</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">zeile</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">spalte</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;\t&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Console</span><span class="p">.</span><span class="n">WriteLine</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+</details>
+</details>
+<hr />
+<h2 id="kapitel-quiz">Kapitel-Quiz<a class="headerlink" href="#kapitel-quiz" title="Permanent link">&para;</a></h2>
+<div class="ix" data-ix="{&quot;type&quot;: &quot;quiz&quot;, &quot;title&quot;: &quot;Kapitel 8 im Überblick&quot;, &quot;questions&quot;: [{&quot;q&quot;: &quot;Wie oft wird „Hallo“ ausgegeben?&quot;, &quot;code&quot;: &quot;for (int i = 0; i &lt; 4; i++)\n{\n    Console.WriteLine(\&quot;Hallo\&quot;);\n}\n&quot;, &quot;options&quot;: [&quot;3-mal&quot;, &quot;4-mal&quot;, &quot;5-mal&quot;], &quot;correct&quot;: 1, &quot;explain&quot;: &quot;`i` nimmt die Werte 0, 1, 2 und 3 an – das sind vier Durchläufe. Bei `i &lt;= 4` wären es fünf.&quot;}, {&quot;q&quot;: &quot;Was unterscheidet `do-while` von `while`?&quot;, &quot;options&quot;: [&quot;`do-while` prüft die Bedingung erst nach dem Rumpf und läuft deshalb mindestens einmal&quot;, &quot;`do-while` ist schneller&quot;, &quot;`do-while` kann nicht mit `break` verlassen werden&quot;], &quot;correct&quot;: 0, &quot;explain&quot;: &quot;`while` ist kopfgesteuert (eventuell kein Durchlauf), `do-while` fußgesteuert (mindestens ein Durchlauf).&quot;}, {&quot;q&quot;: &quot;Was bewirkt `continue` in einer Schleife?&quot;, &quot;options&quot;: [&quot;Die Schleife wird sofort komplett beendet&quot;, &quot;Das Programm wird beendet&quot;, &quot;Der Rest des aktuellen Durchlaufs wird übersprungen, die Schleife läuft mit dem nächsten Durchlauf weiter&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`continue` überspringt nur den aktuellen Durchlauf. Komplett verlassen wird die Schleife mit `break`.&quot;}, {&quot;q&quot;: &quot;Ein Array hat 5 Elemente: `int[] a = { 1, 2, 3, 4, 5 };`. Welche Schleifenköpfe durchlaufen es korrekt?&quot;, &quot;options&quot;: [&quot;`for (int i = 0; i &lt; a.Length; i++)`&quot;, &quot;`for (int i = 0; i &lt;= a.Length; i++)`&quot;, &quot;`foreach (int wert in a)`&quot;, &quot;`for (int i = 1; i &lt; a.Length; i++)`&quot;], &quot;correct&quot;: [0, 2], &quot;explain&quot;: &quot;Gültige Indizes sind 0 bis 4. `&lt;=` greift auf den nicht vorhandenen Index 5 zu, der Start bei 1 lässt das erste Element aus.&quot;}, {&quot;q&quot;: &quot;Was gibt dieses Programm aus?&quot;, &quot;code&quot;: &quot;int x = 1;\nwhile (x &lt; 20)\n{\n    x = x * 2;\n}\nConsole.WriteLine(x);\n&quot;, &quot;options&quot;: [&quot;16&quot;, &quot;20&quot;, &quot;32&quot;], &quot;correct&quot;: 2, &quot;explain&quot;: &quot;`x` wird 2, 4, 8, 16 – und weil `16 &lt; 20` noch wahr ist, ein weiteres Mal verdoppelt: 32. Erst dann ist die Bedingung falsch.&quot;}]}"><noscript>Dieser Baustein benötigt JavaScript.</noscript></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel7/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 7 – Verzweigungen">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 7 – Verzweigungen
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel9/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 9 – Methoden">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 9 – Methoden
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/interactive.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
