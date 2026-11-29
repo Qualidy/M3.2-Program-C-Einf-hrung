@@ -1,7 +1,7 @@
 titel: Der Zahlen-Werkzeugkasten
 dauer: ca. 3 Stunden
 intro: |
-  Eine Grundschullehrerin wünscht sich ein kleines Konsolenprogramm für den Matheunterricht: Es zeigt ein Menü, führt die gewählte Aktion aus und läuft so lange, bis sie es ausdrücklich beendet. Du baust das Programm Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Arbeite **allein oder zu zweit im Breakout-Raum**; zu zweit teilt eine Person den Bildschirm und tippt, die andere prüft, nach jeder Etappe wird getauscht. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+  Eine Grundschullehrerin wünscht sich ein kleines Konsolenprogramm für den Matheunterricht: Es zeigt ein Menü, führt die gewählte Aktion aus und läuft so lange, bis sie es ausdrücklich beendet. Du baust das Programm Etappe für Etappe – erst das Menügerüst, dann einen Menüpunkt nach dem anderen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
 
   So soll das Menü aussehen:
 
@@ -276,14 +276,15 @@ etappen:
           }
       }
       ```
-  - title: Testprotokoll ausfüllen und Code gegenlesen
+  - title: Testprotokoll ausfüllen und Code selbst prüfen
     dauer: 30 min
     question: |
       1. Führe **alle** Testfälle aus Etappe 1 durch und trage **Tatsächlich** und **OK?** ein.
       2. Weicht etwas ab: Behebe den Fehler und führe danach **alle** Testfälle erneut durch.
       3. Teste gezielt die **Grenzen**: Reihe 1 und 10, `n` = 1, Startwert 1 und 20, außerdem 0, 11 und 21.
-      4. **Code-Review** im Breakout-Raum (Bildschirm teilen oder Code in den Chat): Sind die Schleifenarten passend gewählt? Gibt es eine Stelle, an der eine Endlosschleife droht? Notiert zwei Rückmeldungen.
-      5. Markiere in deinem Code alle Stellen, die sich **fast wörtlich wiederholen**, und zähle sie.
+      4. **Härtetest:** Probiere an jeder Zahlenabfrage diese Eingaben aus und notiere, was passiert: leere Eingabe (nur ++enter++), `1.5`, `-3` und ` 2 ` mit Leerzeichen davor und dahinter.
+      5. **Selbst-Review:** Geh jede Schleife durch und beantworte schriftlich: Warum genau diese Schleifenart? Wodurch wird die Bedingung irgendwann falsch – droht irgendwo eine Endlosschleife?
+      6. Markiere in deinem Code alle Stellen, die sich **fast wörtlich wiederholen**, und zähle sie.
 
       **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du die wiederholten Blöcke gezählt hast.
     tip: |
@@ -302,22 +303,28 @@ etappen:
       | `3`, `21`, `2` | einmal Hinweis, dann `2`, `1`, `Los!` |
       | `2`, `0`, `4` | einmal Hinweis, dann `Die Summe von 1 bis 4 ist 10.` |
 
-      **Beobachtung zu Schritt 5:** Der Block „fragen, prüfen, wiederholen" steht **dreimal** fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du drei Stellen ändern. Genau dieses Problem lösen in Kapitel 9 die **Methoden**.
-  - title: Ergebnis im Hauptraum vorstellen
+      **Härtetest:** leere Eingabe → Hinweis; `1.5` → Hinweis; `-3` → Hinweis; ` 2 ` mit Leerzeichen → wird akzeptiert, weil `TryParse` Leerzeichen am Rand ignoriert.
+
+      **Beobachtung zu Schritt 6:** Der Block „fragen, prüfen, wiederholen" steht **dreimal** fast identisch im Code – nur Text und Grenzen unterscheiden sich. Soll die Fehlermeldung anders lauten, musst du drei Stellen ändern. Genau dieses Problem lösen in Kapitel 9 die **Methoden**.
+  - title: Abschluss-Check
     dauer: 15 min
     question: |
-      Zurück im Hauptraum stellen zwei bis drei Teams ihr Programm per **Bildschirmfreigabe** vor (je etwa 3 Minuten).
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
 
-      1. Führe einen kompletten Durchlauf vor: ein Menüpunkt mit gültiger Eingabe, einer mit Fehleingabe, dann beenden.
-      2. Zeige eine Schleife und begründe, warum du genau diese Schleifenart gewählt hast.
-      3. Berichte von **einem Fehler**, den dein Testprotokoll aufgedeckt hat.
-      4. Alle anderen schreiben eine Eingabe in den Chat, mit der sie das Programm aus dem Tritt bringen wollen – das vorstellende Team probiert sie live aus.
+      - Ein kompletter Durchlauf klappt: ein Menüpunkt mit gültiger Eingabe, einer mit Fehleingabe, dann beenden mit `0`.
+      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
+      - Zu jeder Schleife kannst du in einem Satz sagen, warum du diese Schleifenart gewählt hast.
+      - Du hast notiert, wie oft der Block „fragen, prüfen, wiederholen" in deinem Programm steht.
 
-      **Fertig, wenn:** du dein Programm gezeigt oder eine Test-Eingabe in den Chat geschrieben hast.
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du als Nächstes verbessern?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
     solution: |
-      Eine gute Vorstellung beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Wo** würdest du es als Nächstes verbessern?
+      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Wo** würdest du es als Nächstes verbessern?
 
-      Beliebte Angriffe aus dem Chat und was passieren sollte: leere Eingabe (einfach ++enter++) → Hinweis; `1.5` → Hinweis; `-3` → Hinweis; ` 2 ` mit Leerzeichen → wird akzeptiert, weil `TryParse` Leerzeichen am Rand ignoriert.
+      Die Zahl aus dem letzten Punkt brauchst du morgen: Kapitel 9 beginnt genau mit diesem dreifach vorhandenen Block.
   - title: Menüpunkt 4 – Teiler einer Zahl
     dauer: 20 min
     bonus: true

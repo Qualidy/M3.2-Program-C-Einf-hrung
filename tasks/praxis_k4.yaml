@@ -1,7 +1,7 @@
 titel: Mitgliedsausweis für den TSV Musterstadt
 dauer: ca. 3 Stunden
 intro: |
-  Der TSV Musterstadt möchte seine Mitgliederverwaltung digitalisieren. Du entwirfst das Datenmodell für ein Mitglied und baust daraus Schritt für Schritt ein Konsolenprogramm, das einen Mitgliedsausweis ausgibt. Arbeite **allein oder zu zweit im Breakout-Raum** – zu zweit teilt eine Person den Bildschirm, nach jeder Etappe wird gewechselt. Am Ende liegen eine begründete Typentabelle, ein lauffähiges Programm `Mitgliedsausweis` und ein kleines Fehlerprotokoll vor. Fragen stellst du jederzeit im Chat.
+  Der TSV Musterstadt möchte seine Mitgliederverwaltung digitalisieren. Du entwirfst das Datenmodell für ein Mitglied und baust daraus Schritt für Schritt ein Konsolenprogramm, das einen Mitgliedsausweis ausgibt. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen eine begründete Typentabelle, ein lauffähiges Programm `Mitgliedsausweis` und ein kleines Fehlerprotokoll vor.
 etappen:
   - title: Datenmodell planen
     dauer: 30 min
@@ -195,17 +195,25 @@ etappen:
       Console.WriteLine("Monat 2 und 3: " + summe);   // 25
       ```
 
-  - title: Code-Review und Vorstellung
+  - title: Selbst-Review und Abschluss-Check
     dauer: 25 min
     question: |
-      1. **Review (10 min):** Tauscht zu zweit im Breakout-Raum die Rollen – eine Person teilt den Bildschirm, die andere prüft den Code anhand der Checkliste und nennt **ein Lob und einen Verbesserungsvorschlag**. Wer allein gearbeitet hat, prüft den eigenen Code.
+      1. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, und prüfe ihn anhand der Checkliste. Notiere **eine Stelle, die dir gut gelungen ist, und eine, die du verbessern kannst** – und setze die Verbesserung um.
          - Sind alle Namen sprechend und in camelCase, Konstanten mit Großbuchstaben?
          - Stehen Postleitzahl und Telefonnummer in einem `string`, der Beitrag in `decimal`?
          - Gibt es „nackte" Zahlen im Code, die besser eine Konstante wären?
          - Baut das Programm ohne Warnungen?
-      2. **Vorstellung (15 min):** Zurück im Hauptraum zeigen zwei bis drei Teams per Bildschirmfreigabe ihr Programm und **eine** Typentscheidung, über die sie diskutiert haben. Alle anderen schreiben in den Chat, wo sie anders entschieden haben.
+      2. **Abschluss-Check (10 min):** Hake ab, was vorliegt:
+         - Typentabelle mit Begründung für jeden Typ
+         - lauffähiges Programm `Mitgliedsausweis`, das den Ausweis vollständig ausgibt
+         - Fehlerprotokoll mit sechs Einträgen
+         - eine Stelle im Code, an der du den Unterschied zwischen Wert- und Verweiskopie zeigen kannst
 
-      **Fertig, wenn:** du einen Verbesserungsvorschlag aus dem Review umgesetzt hast.
+      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+
+      **Fertig, wenn:** du eine Verbesserung aus deinem Selbst-Review umgesetzt und deine Reflexion notiert hast.
     solution: |
       Ein gutes Ergebnis erkennst du an diesen Punkten:
 

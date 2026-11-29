@@ -1,7 +1,7 @@
 titel: Versandkostenrechner für einen Online-Shop
 dauer: ca. 3 Stunden
 intro: |
-  Ein Online-Shop für Fahrradteile möchte die Versandkosten automatisch berechnen. Du baust den Rechner Schritt für Schritt: erst planen, dann Testfälle festlegen, dann programmieren und am Ende systematisch testen. Arbeite **allein oder zu zweit im Breakout-Raum** – zu zweit teilt eine Person den Bildschirm und tippt, die andere liest mit und prüft; nach jeder Etappe wird getauscht. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
+  Ein Online-Shop für Fahrradteile möchte die Versandkosten automatisch berechnen. Du baust den Rechner Schritt für Schritt: erst planen, dann Testfälle festlegen, dann programmieren und am Ende systematisch testen. Du arbeitest **allein und in deinem Tempo**; Fragen stellst du im Chat. Am Ende liegen **Pseudocode**, ein **ausgefülltes Testprotokoll** und ein **lauffähiges Programm** vor.
 
   Die Fachabteilung liefert diese Regeln (Gewicht und Warenwert sind **ganze Zahlen** in kg bzw. Euro):
 
@@ -62,7 +62,7 @@ etappen:
       1. Lege eine Tabelle mit den Spalten **Gewicht · Warenwert · Land · Express · Warum dieser Test? · Erwartete Ausgabe · Tatsächliche Ausgabe · OK?** an. Die letzten beiden Spalten bleiben noch leer.
       2. Trage mindestens **12 Testfälle** ein. Sie müssen abdecken: alle Gewichtsgrenzen (je einmal **auf** und **knapp über** der Grenze: 2/3, 10/11, 30/31), alle drei Ländergruppen, Express ja und nein, den Gratisversand (99 und 100 Euro, `DE` und nicht `DE`) und mindestens zwei ungültige Eingaben.
       3. Rechne jede erwartete Ausgabe **von Hand** aus.
-      4. Tauscht eure Tabellen im Breakout-Raum oder postet zwei Testfälle in den Chat: Findet jemand einen Fall, der bei euch fehlt?
+      4. Gegenprobe: Geh die Regeltabelle aus der Einleitung Zeile für Zeile durch und hake ab, welcher deiner Testfälle die Regel prüft. Ergänze, was fehlt.
 
       **Fertig, wenn:** jede Regel und jede Grenze durch mindestens einen Testfall abgedeckt ist.
     tip: |
@@ -212,7 +212,7 @@ etappen:
           Console.WriteLine("Versandkosten: " + gesamt + " Euro");
       }
       ```
-  - title: Testprotokoll ausfüllen und Code gegenlesen
+  - title: Testprotokoll ausfüllen und Code selbst prüfen
     dauer: 30 min
     question: |
       Jetzt zeigt sich, ob Plan und Programm zusammenpassen.
@@ -220,9 +220,9 @@ etappen:
       1. Führe **alle** Testfälle aus Etappe 2 durch und trage die **tatsächliche Ausgabe** und **OK?** ein.
       2. Weicht etwas ab: Entscheide zuerst, ob das **Programm** oder der **Testfall** falsch ist. Behebe den Fehler und führe danach **alle** Testfälle erneut durch – nicht nur den einen.
       3. Notiere mindestens **eine Abweichung**, die du gefunden hast, mit Ursache und Behebung.
-      4. **Code-Review:** Tauscht im Breakout-Raum die Programme (Bildschirm teilen oder Code in den Chat). Prüft gegenseitig: Sind die Namen sprechend? Ist die Einrückung sauber? Gibt es überflüssige oder überlappende Bedingungen? Notiert zwei Rückmeldungen.
+      4. **Selbst-Review:** Lies dein Programm von oben nach unten, als hätte es jemand anderes geschrieben, und beantworte schriftlich: Sind alle Namen sprechend? Ist die Einrückung sauber (++ctrl+k++, ++ctrl+d++)? Gibt es überflüssige oder überlappende Bedingungen? Ist jeder Zweig erreichbar? Halte **zwei Verbesserungen** fest und setze sie um.
 
-      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du zwei Rückmeldungen aus dem Review hast.
+      **Fertig, wenn:** in der Spalte **OK?** überall „ja" steht und du zwei Verbesserungen aus dem Selbst-Review umgesetzt hast.
     tip: |
       Typische Funde: `<` statt `<=` an einer Grenze, der Gratisversand wird **vor** der Gewichtsberechnung geprüft und danach wieder überschrieben, oder ein vergessenes `break`.
     solution: |
@@ -235,19 +235,23 @@ etappen:
       | 10 kg, 20 Euro, DE, n | 7 Euro | 15 Euro | `gewicht < 10` statt `gewicht <= 10` | Vergleichsoperator korrigiert, alle Tests wiederholt |
 
       **Review-Kriterien:** Pseudocode und Programm haben denselben Aufbau; `if` für Bereiche, `switch` für feste Werte; jede Variable hat einen sprechenden Namen; kein Zweig ist unerreichbar.
-  - title: Ergebnis im Hauptraum vorstellen
+  - title: Abschluss-Check
     dauer: 15 min
     question: |
-      Zurück im Hauptraum stellen zwei bis drei Teams ihr Ergebnis per **Bildschirmfreigabe** vor (je etwa 3 Minuten).
+      Prüfe dein Ergebnis selbst – Punkt für Punkt:
 
-      1. Führe das Programm einmal mit einem **Normalfall** und einmal mit einer **ungültigen Eingabe** vor.
-      2. Zeige die Stelle im Code, an der du dich zwischen `if` und `switch` entschieden hast, und begründe die Wahl.
-      3. Berichte von **einem Fehler**, den dein Testprotokoll aufgedeckt hat.
-      4. Alle anderen schreiben einen weiteren Testfall in den Chat – das vorstellende Team probiert ihn live aus.
+      - Der **Pseudocode** aus Etappe 1 und das Programm haben denselben Aufbau.
+      - Das **Testprotokoll** ist vollständig, in der Spalte **OK?** steht überall „ja".
+      - Das Programm läuft mit einem **Normalfall** und reagiert auf eine **ungültige Eingabe** mit einer Meldung statt mit einem Absturz.
+      - Du kannst an einer Stelle im Code begründen, warum dort `if` bzw. `switch` steht.
 
-      **Fertig, wenn:** du mindestens einen Testfall in den Chat geschrieben oder dein Programm gezeigt hast.
+      Schreibe danach **2–3 Sätze** auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Sätze stehen.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
     solution: |
-      Eine gute Vorstellung beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Was** würdest du beim nächsten Mal anders machen?
+      Ein gelungenes Ergebnis beantwortet drei Fragen: **Was** tut das Programm? **Woher** weißt du, dass es stimmt (Testprotokoll)? **Was** würdest du beim nächsten Mal anders machen?
 
       Zum Mitnehmen: Die offenen Fragen aus Etappe 1 (Kleinschreibung, unbekannte Express-Eingabe) sind **Lücken in den Anforderungen**. Die klärt man mit der Fachabteilung – nicht stillschweigend im Code.
   - title: Eingaben toleranter machen

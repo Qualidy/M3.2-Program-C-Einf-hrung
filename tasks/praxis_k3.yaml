@@ -3,7 +3,7 @@ dauer: ca. 3 Stunden
 intro: |
   Ein Kollege ist kurzfristig ausgefallen und hat dir sein Programm für die Getränkekasse des Sportvereins hinterlassen: Es soll abfragen, wie viele Flaschen Wasser (2 Euro) und Saft (3 Euro) gekauft werden, und den Betrag ausgeben. Leider lässt es sich nicht einmal erstellen – und schön zu lesen ist es auch nicht.
 
-  Du bringst das Programm in diesem Praxis-Teil Schritt für Schritt in Ordnung: erst das Grundgerüst verstehen, dann die Compilerfehler systematisch beheben, dann testen und aufräumen. Arbeite **allein oder zu zweit im Breakout-Raum**; wer zu zweit arbeitet, teilt den Bildschirm und wechselt nach jeder Etappe, wer tippt. Am Ende liegen ein Fehlerprotokoll, ein Testprotokoll und ein sauberes, laufendes Programm vor.
+  Du bringst das Programm in diesem Praxis-Teil Schritt für Schritt in Ordnung: erst das Grundgerüst verstehen, dann die Compilerfehler systematisch beheben, dann testen und aufräumen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen ein Fehlerprotokoll, ein Testprotokoll und ein sauberes, laufendes Programm vor.
 etappen:
   - title: Das Grundgerüst aus dem Kopf
     dauer: 30 min
@@ -173,35 +173,84 @@ etappen:
           }
       }
       ```
-  - title: Fehler-Pingpong im Tausch
+  - title: Zweiter Fall – die Pfandkasse
     dauer: 30 min
     question: |
-      Jetzt wechselst du die Seite und baust selbst Fehler ein.
+      Vom selben Vorgänger stammt ein zweites Programm. Diesmal bekommst du keine Hinweise – wende an, was du in den Etappen 2 bis 4 geübt hast.
 
-      1. Kopiere dein fertiges Programm und baue **fünf Fehler** ein: drei Compilerfehler unterschiedlicher Art und zwei, die du frei wählst (zum Beispiel ein Logikfehler oder ein irreführender Kommentar). Notiere dir die Stellen.
-      2. Schicke den fehlerhaften Code über den Chat an eine andere Person oder ein anderes Team – und nimm deren Code entgegen.
-      3. Finde und behebe die Fehler im fremden Code nach dem Vorgehen aus Abschnitt 3.4. Vergiss das Testen nicht: Nicht jeder Fehler steht in der Fehlerliste.
-      4. Vergleicht im Breakout-Raum per Bildschirmfreigabe: Wurden alle fünf gefunden? Welcher war am schwersten – und warum?
+      1. Lege ein neues Konsolenprojekt `Pfandkasse` an und ersetze den Inhalt von `Program.cs` durch diesen Code:
 
-      **Fertig, wenn:** der fremde Code wieder läuft, alle vier Testfälle stimmen und ihr eure Fehlerlisten verglichen habt.
+          ```csharp
+          namespace Pfandkasse
+          {
+              internal class Program
+              {
+                  static void Main(string[] args)
+                  {
+                      // Pfand in Euro pro Stück
+                      int pfandFlasche = 25;
+                      int pfandDose = 25;
+
+                      Console.Write("Wie viele Flaschen? ");
+                      int anzahlFlaschen = int.Parse(Console.ReadLine());
+                      Console.Write("Wie viele Dosen? ")
+                      int anzahlDosen = int.parse(Console.ReadLine());
+
+                      // Flaschen und Dosen werden addiert
+                      int pfand = anzahlFlaschen * pfandFlasche - anzahlDosen * pfandDose;
+
+                      Console.WriteLine("Pfand: " + Pfand + " Cent");
+                  }
+              }
+          }
+          ```
+
+      2. Im Programm stecken **fünf Fehler**: drei Compilerfehler, ein Logikfehler und ein irreführender Kommentar. Behebe zuerst die Compilerfehler nach dem Vorgehen aus Abschnitt 3.4.
+      3. Lege eine Testtabelle mit **vier Testfällen** und von Hand berechneten Erwartungswerten an (25 Cent Pfand pro Stück) und finde damit den Logikfehler.
+      4. Lies den Code Zeile für Zeile und finde den Kommentar, der nicht stimmt.
+      5. Notiere zu jedem der fünf Fehler, **wodurch** du ihn gefunden hast: Fehlerliste, Test oder Lesen.
+
+      **Fertig, wenn:** das Programm läuft, alle vier Testfälle stimmen und zu jedem der fünf Fehler notiert ist, wie du ihn gefunden hast.
     tip: |
-      Gemeine, aber faire Fehler: ein Semikolon hinter dem Methodenkopf von `Main`, vertauschte Preise, ein Komma statt eines Punkts hinter `Console`.
+      Nicht jeder Fehler steht in der Fehlerliste. Ein Testfall mit **mehr Dosen als Flaschen** ist besonders verräterisch.
     solution: |
-      Es gibt keine einheitliche Lösung. Typische Erkenntnisse aus dem Vergleich:
+      | Nr. | Zeile | Fehler | Behebung | Gefunden durch |
+      |---|---|---|---|---|
+      | 1 | 13 | Semikolon fehlt (CS1002) | `Console.Write("Wie viele Dosen? ");` | Fehlerliste |
+      | 2 | 14 | `int.parse` – die Methode heißt `Parse` mit großem P | `int.Parse(…)` | Fehlerliste |
+      | 3 | 19 | Der Name `Pfand` ist nicht vorhanden (CS0103) – die Variable heißt `pfand` | `pfand` | Fehlerliste |
+      | 4 | 17 | Logikfehler: Dosen werden **abgezogen** statt addiert | `+` statt `-` | Test |
+      | 5 | 7 | Kommentar sagt „Euro", gerechnet und ausgegeben wird in **Cent** | `// Pfand in Cent pro Stück` | Lesen |
 
-      - **Compilerfehler** sind schnell gefunden – die Fehlerliste zeigt die Zeile.
-      - **Logikfehler** (z. B. vertauschte Preise) findet nur, wer mit bekannten Erwartungswerten **testet**.
-      - **Falsche Kommentare** findet nur, wer den Code wirklich liest – der Compiler ignoriert sie.
-  - title: Vorstellung im Hauptraum
+      Testtabelle:
+
+      | Nr. | Flaschen | Dosen | Erwartet | Vor der Korrektur |
+      |---|---|---|---|---|
+      | 1 | 2 | 3 | 125 Cent | -25 Cent |
+      | 2 | 0 | 0 | 0 Cent | 0 Cent |
+      | 3 | 4 | 0 | 100 Cent | 100 Cent |
+      | 4 | 0 | 2 | 50 Cent | -50 Cent |
+
+      Die Testfälle 2 und 3 hätten den Logikfehler **nicht** aufgedeckt – deshalb braucht es mehrere, unterschiedliche Testfälle.
+
+      Die Erkenntnis: **Compilerfehler** zeigt die Fehlerliste. **Logikfehler** findet nur, wer mit bekannten Erwartungswerten **testet**. **Falsche Kommentare** findet nur, wer den Code wirklich liest – der Compiler ignoriert sie.
+  - title: Abschluss-Check
     dauer: 15 min
     question: |
-      1. Teile im Hauptraum deinen Bildschirm und zeige dein aufgeräumtes Programm.
-      2. Zeige einen Eintrag aus deinem Fehlerprotokoll, bei dem die gemeldete Zeile **nicht** die Zeile der Ursache war.
-      3. Stelle den Fehler aus dem Pingpong vor, der am schwersten zu finden war.
+      Prüfe dein Ergebnis anhand dieser Checkliste:
 
-      **Fertig, wenn:** du vorgestellt oder zu einer anderen Vorstellung eine Frage in den Chat geschrieben hast.
+      - Das Fehlerprotokoll der Getränkekasse ist vollständig – zu jedem Fehler stehen Meldung, Ursache und Behebung.
+      - Beide Programme lassen sich ohne Fehler erstellen, und alle Testfälle liefern die erwarteten Werte.
+      - Die Getränkekasse hat sprechende Namen und nur noch Kommentare, die stimmen und weiterhelfen.
+      - Du kannst für Compilerfehler, Logikfehler und Laufzeitfehler je ein Beispiel von heute nennen.
+
+      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Welcher Fehler war am schwersten zu finden – und warum? Was machst du beim nächsten Mal anders?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion unter dem Fehlerprotokoll steht.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
     solution: |
-      Ein gutes Beispiel für Schritt 2 ist das fehlende Semikolon: Der Compiler bemerkt es oft erst am Beginn der Folgezeile. Für Schritt 3 lautet die Erkenntnis fast immer: Der schwerste Fehler war einer, den die Fehlerliste nicht kennt.
+      Ein gutes Beispiel für die Reflexion ist das fehlende Semikolon: Der Compiler bemerkt es oft erst am Beginn der Folgezeile, die gemeldete Zeile ist also nicht immer die Zeile der Ursache. Und fast immer gilt: Der schwerste Fehler war einer, den die Fehlerliste nicht kennt.
   - title: Dasselbe Programm in Kurzform
     dauer: 15 min
     bonus: true
@@ -237,9 +286,9 @@ etappen:
 
       1. Eine Tabelle mit den Spalten **Meldung**, **bedeutet meistens**, **zuerst nachschauen**.
       2. Nimm mindestens fünf Meldungen auf, die dir heute begegnet sind.
-      3. Teile den Spickzettel im Chat.
+      3. Lege den Spickzettel dort ab, wo du ihn beim Programmieren schnell findest.
 
-      **Fertig, wenn:** dein Spickzettel fünf Einträge hat und im Chat steht.
+      **Fertig, wenn:** dein Spickzettel fünf Einträge hat.
     solution: |
       | Meldung | Bedeutet meistens | Zuerst nachschauen |
       |---|---|---|

@@ -1,7 +1,7 @@
 titel: Fahrtkostenrechner, der nicht abstürzt
 dauer: ca. 3 Stunden
 intro: |
-  Eine Fahrgemeinschaft möchte wissen, was eine Fahrt pro Person kostet. Das Programm wird von Menschen bedient, die sich vertippen – am Ende darf es bei **keiner Texteingabe abstürzen**. Du planst zuerst, leitest Testfälle ab und baust das Programm dann in drei Ausbaustufen: erst mit `Parse`, dann robust mit `TryParse`, zuletzt mit optionalen Angaben und `null`. Arbeite **allein oder zu zweit im Breakout-Raum**; zu zweit wechselt ihr nach jeder Etappe, wer den Bildschirm teilt. Rückfragen kommen in den Chat.
+  Eine Fahrgemeinschaft möchte wissen, was eine Fahrt pro Person kostet. Das Programm wird von Menschen bedient, die sich vertippen – am Ende darf es bei **keiner Texteingabe abstürzen**. Du planst zuerst, leitest Testfälle ab und baust das Programm dann in drei Ausbaustufen: erst mit `Parse`, dann robust mit `TryParse`, zuletzt mit optionalen Angaben und `null`. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat.
 etappen:
   - title: Ablauf und Datentypen planen
     dauer: 25 min
@@ -251,15 +251,23 @@ etappen:
 
       Testfälle 4 und 5: jeweils `5 Liter`, `10 EUR` gesamt, `10 EUR` pro Person bei 1 Person; `Mitfahrende angegeben: False`.
 
-  - title: Testprotokoll, Grenzfälle und Vorstellung
+  - title: Testprotokoll, Grenzfälle und Abschluss-Check
     dauer: 30 min
     question: |
-      1. **Testen (15 min):** Führe alle sechs Testfälle noch einmal mit dem fertigen Programm durch und fülle die Spalte „tatsächliches Ergebnis" vollständig aus. Zu zweit: Eine Person tippt, die andere liest die Eingaben aus der Tabelle vor und vergleicht.
+      1. **Testen (15 min):** Führe alle sechs Testfälle noch einmal mit dem fertigen Programm durch und fülle die Spalte „tatsächliches Ergebnis" vollständig aus. Vergleiche jede Ausgabe Zeichen für Zeichen mit deiner Erwartung.
       2. Ergänze zwei Grenzfälle und probiere sie aus: Mitfahrende `-1` und Strecke `0`. Was passiert? Notiere, ob das ein Fehler des Programms ist.
       3. Beantworte schriftlich: Bei `6.4` rechnet das Programm mit 64. Ist das ein Programmfehler? Nenne zwei Möglichkeiten, die Benutzer davor zu schützen.
-      4. **Vorstellung (15 min):** Im Hauptraum führen zwei bis drei Teams per Bildschirmfreigabe **einen** Testfall vor, der sie überrascht hat. Alle anderen schlagen im Chat weitere „gemeine" Eingaben vor.
+      4. **Abschluss-Check (15 min):** Denke dir drei weitere „gemeine" Eingaben aus, probiere sie aus und trage sie ins Protokoll ein. Hake danach ab:
+         - Bei keiner Texteingabe stürzt das Programm ab.
+         - Jede Meldung sagt, **welche** Eingabe ungültig war.
+         - Das Testprotokoll ist vollständig; jede Abweichung ist erklärt.
+         - Das Programm baut ohne Warnungen.
 
-      **Fertig, wenn:** dein Testprotokoll vollständig ist und jede Abweichung zwischen erwartet und tatsächlich erklärt ist.
+      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+
+      **Fertig, wenn:** dein Testprotokoll vollständig ist, jede Abweichung zwischen erwartet und tatsächlich erklärt ist und deine Reflexion notiert ist.
     solution: |
       **Zu 2:**
 
@@ -267,6 +275,8 @@ etappen:
       - Strecke `0`: `0 Liter` und Kosten von 0 Euro – rechnerisch korrekt, fachlich sinnlos, aber kein Absturz.
 
       **Zu 3:** Das Programm arbeitet korrekt nach den Regeln der deutschen Kultur – für die Benutzer ist das Ergebnis trotzdem falsch. Schutzmöglichkeiten: das Format in der Eingabeaufforderung nennen („z. B. 6,4"), den gelesenen Wert zur Kontrolle wieder ausgeben oder Werte auf Plausibilität prüfen (ein Verbrauch über 30 l/100 km ist unrealistisch).
+
+      **Zu 4:** Lohnende „gemeine" Eingaben sind zum Beispiel nur Leerzeichen, ein Minuszeichen allein oder eine Zahl mit Einheit (`240 km`). `TryParse` lehnt sie alle ab, ohne dass das Programm abstürzt.
 
       **Merke:** „Stürzt nicht ab" und „rechnet das Richtige" sind zwei verschiedene Qualitätsziele. Für beide brauchst du Testfälle.
 

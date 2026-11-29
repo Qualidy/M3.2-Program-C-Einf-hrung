@@ -1,7 +1,7 @@
 titel: Wechselgeld-Rechner für einen Getränkeautomaten
 dauer: ca. 3 Stunden
 intro: |
-  Ein Getränkeautomat soll Wechselgeld mit möglichst wenigen Münzen herausgeben. Du entwickelst die Rechenlogik als Konsolenprogramm – und brauchst dafür fast jeden Operator aus diesem Kapitel: `/` und `%` für die Münzen, `+=` und `%=` zum Mitzählen, Vergleiche und logische Operatoren für die Statusanzeigen. Arbeite **allein oder zu zweit im Breakout-Raum**; zu zweit wechselt ihr nach jeder Etappe, wer den Bildschirm teilt. Am Ende liegen Pseudocode, eine ausgefüllte Testtabelle und ein lauffähiges Programm `Wechselgeld` vor. Verzweigungen brauchst du noch nicht – Wahrheitswerte gibst du einfach aus.
+  Ein Getränkeautomat soll Wechselgeld mit möglichst wenigen Münzen herausgeben. Du entwickelst die Rechenlogik als Konsolenprogramm – und brauchst dafür fast jeden Operator aus diesem Kapitel: `/` und `%` für die Münzen, `+=` und `%=` zum Mitzählen, Vergleiche und logische Operatoren für die Statusanzeigen. Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Am Ende liegen Pseudocode, eine ausgefüllte Testtabelle und ein lauffähiges Programm `Wechselgeld` vor. Verzweigungen brauchst du noch nicht – Wahrheitswerte gibst du einfach aus.
 etappen:
   - title: Von Hand rechnen und Ablauf planen
     dauer: 25 min
@@ -214,19 +214,23 @@ etappen:
 
       Zu 7: In `wechselgeld > 0 && wechselgeld % 100 == 0` wird zuerst `%` ausgewertet (Rang 3), dann `>` (Rang 5), dann `==` (Rang 6) und zuletzt `&&` (Rang 7) – „Rechnen vor Vergleichen vor Logik".
 
-  - title: Grenzfall, Code-Review und Vorstellung
+  - title: Grenzfall, Selbst-Review und Abschluss-Check
     dauer: 35 min
     question: |
       1. **Grenzfall (10 min):** Führe Testfall 6 durch (Preis 200, eingeworfen 150). Notiere die komplette Ausgabe. Welche Zeilen sind fachlich unsinnig – und welches Lämpchen zeigt trotzdem zuverlässig an, dass etwas nicht stimmt?
       2. Erkläre mit den Regeln für `/` und `%`, wie die negative Münzanzahl zustande kommt.
-      3. **Review (10 min):** Tauscht zu zweit die Rollen und prüft den Code der anderen Person:
+      3. **Selbst-Review (15 min):** Lies deinen Code einmal von oben nach unten, als hätte ihn jemand anderes geschrieben, prüfe ihn anhand der Checkliste und behebe, was dir auffällt:
          - Wird ausschließlich mit ganzen Zahlen gerechnet?
          - Stimmen in jedem Münzblock **beide** Zahlen überein (z. B. `/ 50` und `%= 50`)?
          - Sind die `bool`-Variablen so benannt, dass man die Bedeutung ohne Kommentar versteht?
          - Ist die Testtabelle vollständig ausgefüllt?
-      4. **Vorstellung (15 min):** Im Hauptraum zeigen zwei bis drei Teams per Bildschirmfreigabe ihr Programm mit einem Testfall, den die Gruppe im Chat vorgibt.
+      4. **Abschluss-Check (10 min):** Denke dir einen siebten Testfall aus, rechne ihn zuerst von Hand und prüfe dann das Programm. Hake danach ab: Pseudocode liegt vor, die Testtabelle ist vollständig, das Programm `Wechselgeld` läuft und baut ohne Warnungen.
 
-      **Fertig, wenn:** deine Testtabelle sechs ausgefüllte Zeilen hat und du Testfall 6 erklären kannst.
+      **Reflexion:** Schreibe 2–3 Sätze auf: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
+
+      **Fertig, wenn:** deine Testtabelle sieben ausgefüllte Zeilen hat, du Testfall 6 erklären kannst und deine Reflexion notiert ist.
     solution: |
       Ausgabe für Preis 200, eingeworfen 150:
 

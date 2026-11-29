@@ -3,7 +3,7 @@ dauer: ca. 2,5 Stunden
 intro: |
   Du arbeitest in einem kleinen Softwarehaus. Bevor programmiert wird, müssen Kunden beraten werden: Welche Sprache passt zu welchem Vorhaben – und warum? In diesem Praxis-Teil baust du dir Schritt für Schritt die Grundlage dafür auf und gibst am Ende eine begründete Empfehlung ab.
 
-  Arbeite **allein oder zu zweit im Breakout-Raum**. Lege ein gemeinsames Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende stellt ihr euer Ergebnis im Hauptraum vor. Eine Entwicklungsumgebung brauchst du heute noch nicht.
+  Du arbeitest allein und in deinem Tempo; Fragen stellst du im Chat. Lege ein Dokument an (Textdokument oder Folien) – jede Etappe füllt darin eine Seite. Am Ende liegt eine überarbeitete, begründete Empfehlung für drei Kunden vor. Eine Entwicklungsumgebung brauchst du heute noch nicht.
 etappen:
   - title: Sprach-Steckbriefe recherchieren
     dauer: 30 min
@@ -127,32 +127,45 @@ etappen:
       | C | **PowerShell** | Administrative Automatisierung unter Windows: direkter Zugriff auf die Benutzerverwaltung, wenige Zeilen genügen | C# – für ein kurzes nächtliches Skript überdimensioniert |
 
       Sinnvolle Rückfragen zielen auf Rahmenbedingungen: vorhandene Systeme, Kenntnisse im Haus, Budget, Betriebssystem, wer die Lösung später pflegt.
-  - title: Empfehlungen gegenlesen
+  - title: Die eigenen Empfehlungen auf die Probe stellen
     dauer: 20 min
     question: |
-      Tausche dein Dokument mit einer anderen Person oder einem anderen Team (Link im Chat oder Bildschirm teilen).
+      Mach eine kurze Pause und lies deine drei Empfehlungen danach so, als hätte sie jemand anderes geschrieben.
 
-      1. Lies die drei Empfehlungen der anderen. Prüfe je Kunde: Sind **zwei Kriterien** genannt? Ist die Begründung **nachvollziehbar** oder nur behauptet?
-      2. Schreibe zu jeder Empfehlung **eine Stärke** und **eine Nachfrage** als Kommentar.
-      3. Überarbeite danach deine eigenen Empfehlungen anhand der Rückmeldungen, die du bekommen hast.
+      1. Prüfe je Kunde: Sind **zwei Kriterien** genannt? Ist die Begründung **nachvollziehbar** oder nur behauptet („ist besser", „ist moderner")?
+      2. Schlüpfe in die Rolle des Kunden: Schreibe zu jeder Empfehlung **ein Gegenargument** oder **eine kritische Nachfrage** auf.
+      3. Überarbeite deine Empfehlungen so, dass sie diese Einwände beantworten oder offen benennen.
 
-      **Fertig, wenn:** du drei Rückmeldungen gegeben und deine eigene Fassung mindestens an einer Stelle verbessert hast.
+      **Fertig, wenn:** zu jeder Empfehlung ein Einwand notiert ist und du deine Fassung mindestens an einer Stelle verbessert hast.
     tip: |
-      Gute Rückmeldung ist konkret: nicht „passt", sondern „Die Wartbarkeit ist gut begründet – aber warum ist die Plattform hier wichtig?"
+      Gute Einwände sind konkret: nicht „zu teuer?", sondern „Wer im Betrieb kann die Anwendung in fünf Jahren noch pflegen?"
     solution: |
-      Bewertungskriterien für die Rückmeldung: Sie bezieht sich auf eine konkrete Textstelle, benennt eine Stärke, stellt eine echte Nachfrage und bleibt sachlich. Für die Überarbeitung: Jede Empfehlung nennt jetzt zwei Kriterien, und Behauptungen wie „ist besser" sind durch eine Begründung ersetzt.
-  - title: Kurzvortrag im Hauptraum
+      Kriterien für die Selbstprüfung: Jede Empfehlung nennt zwei Kriterien, und Behauptungen wie „ist besser" sind durch eine Begründung ersetzt.
+
+      Typische Einwände:
+
+      | Kunde | Möglicher Einwand | Mögliche Antwort |
+      |---|---|---|
+      | A | „C# kennt bei uns niemand." | Die Anwendung pflegt das Softwarehaus; entscheidend ist die langfristige Wartbarkeit |
+      | B | „Unsere Leute arbeiten nur mit Excel." | Python liest Excel-Dateien direkt; für einfache Auswertungen kann Excel vorerst genügen – als Rückfrage festhalten |
+      | C | „Läuft das auch auf unseren Linux-Servern?" | PowerShell gibt es auch für Linux; reine Linux-Umgebungen nutzen eher Bash – als Rückfrage festhalten |
+  - title: Abschluss-Check
     dauer: 15 min
     question: |
-      Stellt im Hauptraum **eine** eurer drei Empfehlungen vor – der Dozent teilt die Kunden zu.
+      Prüfe dein Dokument anhand dieser Checkliste:
 
-      1. Teile deinen Bildschirm und zeige die Seite mit der Empfehlung.
-      2. Trage in **höchstens zwei Minuten** vor: Kunde, Empfehlung, zwei Kriterien, verworfene Alternative.
-      3. Beantworte eine Rückfrage aus dem Chat.
+      - Die Steckbriefe aus Etappe 1 sind vollständig.
+      - Der Codevergleich aus Etappe 2 nennt Unterschiede **und** Gemeinsamkeiten.
+      - Das Schaubild aus Etappe 3 kommt ohne unerklärte Fachbegriffe aus.
+      - Jede der drei Empfehlungen nennt Sprache, zwei Kriterien, eine verworfene Alternative und eine Rückfrage.
 
-      **Fertig, wenn:** du vorgetragen und zu einem anderen Vortrag eine Frage in den Chat geschrieben hast.
+      Schreibe zum Schluss **2–3 Sätze**: Was lief gut? Was war schwierig? Was würdest du beim nächsten Mal anders machen?
+
+      **Fertig, wenn:** alle Punkte abgehakt sind und deine Reflexion im Dokument steht.
+
+      **Freiwillig:** Wer mag, zeigt sein Ergebnis am Ende im Call.
     solution: |
-      Ein guter Kurzvortrag nennt zuerst die Empfehlung, dann die Begründung – nicht umgekehrt. Er kommt ohne unerklärte Fachbegriffe aus und sagt offen, was noch geklärt werden muss.
+      Eine gute Empfehlung nennt zuerst die Empfehlung, dann die Begründung – nicht umgekehrt. Sie kommt ohne unerklärte Fachbegriffe aus und sagt offen, was noch geklärt werden muss.
   - title: Ein vierter Kunde
     dauer: 20 min
     bonus: true
