@@ -136,7 +136,7 @@ etappen:
     question: |
       Der erste Platzhalter wird echt.
 
-      1. Implementiere `LiesGanzzahlImBereich` mit dem Muster aus Abschnitt 9.4: `do-while` mit `int.TryParse` – erweitert um die Prüfung auf `min` und `max`. Der Hinweistext nennt die erlaubten Grenzen.
+      1. Implementiere `LiesGanzzahlImBereich` mit dem Muster aus Abschnitt 9.5: `do-while` mit `int.TryParse` – erweitert um die Prüfung auf `min` und `max`. Der Hinweistext nennt die erlaubten Grenzen.
       2. Ergänze in `Main` die `for`-Schleife, die jede Note einliest, zur Summe addiert und beste sowie schlechteste Note fortschreibt.
       3. Gib **vorübergehend** eine Kontrollzeile aus: Summe, beste und schlechteste Note.
       4. Teste mit den Noten 2, 3, 1 und mit den Fehleingaben aus deinen Testfällen 5 und 6.
